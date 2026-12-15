@@ -1359,13 +1359,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1592,5 +1585,12 @@
       ]
     }
   ],
-  "footerNote": "AI Quiz Generator is an independent site and is not affiliated with any school, publisher or quiz platform. The free quiz maker runs entirely in your browser; on paid plans, AI-drafted questions process your text in the cloud only after your explicit consent."
+  "footerNote": "AI Quiz Generator is an independent site and is not affiliated with any school, publisher or quiz platform. The free quiz maker runs entirely in your browser; on paid plans, AI-drafted questions process your text in the cloud only after your explicit consent.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

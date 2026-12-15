@@ -23,6 +23,14 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 <a key={cta.href} href={cta.href} className={cta.primary ? "a-q-cta-strong" : undefined}>{cta.label}</a>
               ))}
             </p>
+            <figure className="a-q-example-figure">
+              <figcaption>An example of what comes back: a cloze question with the excerpt it came from</figcaption>
+              <div className="quiz-card">
+                <p className="quiz-card-meta"><span>Question 1 · Cloze</span><span>1 of 8</span></p>
+                <p>The mitochondrion is the <span className="blank">organelle</span> where most of the cell&apos;s ATP is produced.</p>
+                <p className="quiz-source"><span className="quiz-source-label">From your notes</span><mark>“Mitochondria generate most of the cell&apos;s supply of ATP, used as chemical energy.”</mark></p>
+              </div>
+            </figure>
           </div>
         </section>
         <div className="a-q-container">
