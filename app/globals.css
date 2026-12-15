@@ -51,6 +51,7 @@ main { display: block; }
 .a-q-hero-links { display: flex; gap: 24px; justify-content: center; margin-top: 14px; }
 .a-q-hero-links a { color: #F4F3EA; font-weight: 600; text-underline-offset: 3px; }
 .a-q-hero-links a:hover { color: var(--secondary); }
+.a-q-hero.a-q-narrow { max-width: 1120px; margin: 0 auto 32px; padding: 26px 20px 34px; border-radius: 0 0 var(--radius-control) var(--radius-control); }
 
 /* Tool internals */
 .quiz-input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

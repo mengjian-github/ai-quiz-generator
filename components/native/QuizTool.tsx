@@ -154,7 +154,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
   };
   return (
     <ToolFrame id={toolId} label={strings.tool.resultTitle} state={toolState} error={stage === "error" && error ? errorCode(error) : undefined}>
-      <div className="quiz-input-grid">
+      <div className="quiz-input-grid" data-capability="make-quiz" data-operation="make-quiz">
         <div className="quiz-notes-field">
           <label htmlFor={`${toolId}-notes`}>{t.pasteNotes}</label>
           <textarea id={`${toolId}-notes`} ref={notesRef} data-input="notes" value={notes} onChange={(event) => { setNotes(event.target.value); setFile(null); setError(""); if (stage === "error") setStage("idle"); }} placeholder="Paste your notes here…" rows={6} aria-describedby={`${toolId}-notes-hint`} />
