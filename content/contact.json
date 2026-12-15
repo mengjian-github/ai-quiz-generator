@@ -1,0 +1,75 @@
+{
+  "title": "Contact – AI Quiz Generator",
+  "description": "Write to the owner of AI Quiz Generator through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+  "h1": "Contact AI Quiz Generator",
+  "heroText": "The message form below goes straight to the person who runs this site. Tell me what you were doing and what you expected, and I will read and answer every message.",
+  "ctas": [
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Four kinds of message reach me usefully here.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "A question with a bad blank, a grading mismatch, an answer key that does not match its source excerpt — all worth hearing about."
+        },
+        {
+          "title": "A missing feature or file type",
+          "body": "If a document you teach from is not handled well, say what it is."
+        },
+        {
+          "title": "Billing questions",
+          "body": "A charge, a renewal, a plan change or a refund question about your subscription."
+        },
+        {
+          "title": "Privacy requests",
+          "body": "Questions about what the tool reads, or a request about data connected to a purchase."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "The more exact the message, the faster it can be acted on.",
+      "items": [
+        {
+          "title": "For a wrong result",
+          "body": "The text or file you used and the result you expected, so it can be reproduced."
+        },
+        {
+          "title": "For billing",
+          "body": "The email address you paid with and roughly when the charge happened."
+        },
+        {
+          "title": "For anything else",
+          "body": "What you tried, on which browser and device."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this site cannot help with",
+      "body": "Said once, so nobody waits on it: I cannot produce quizzes from material you do not have the rights to use, I cannot take calls or meetings, and I cannot recover work a browser session lost — save or print your quiz before closing the tab. Who runs the site and how the tool works are on the [about page](/about/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact AI Quiz Generator",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Quiz Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Quiz Generator"
+    }
+  }
+}

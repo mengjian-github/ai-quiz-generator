@@ -1,0 +1,190 @@
+{
+  "title": "AI Quiz Generator – Free, Offline, from Your Notes",
+  "description": "Make a quiz from your notes, a text PDF or a TXT file. Free, rule-based and on-device — works offline after the first load, and nothing is uploaded.",
+  "h1": "AI Quiz Generator",
+  "heroText": "Paste your notes, open a text-based PDF or a TXT file, and this AI quiz generator turns them into an editable quiz right in your browser: cloze questions and term-definition questions with an answer key that quotes the source excerpt every answer comes from. The free mode is rule-based and runs on your device — no account, nothing uploaded — and it keeps working offline after the first page load. From there you grade answers, retry your mistakes, flip through flashcards or print the whole quiz.",
+  "ctas": [
+    {
+      "label": "Try a sample",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the paid AI mode",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "workflow",
+      "title": "From notes to printed quiz",
+      "body": "The whole loop happens on one page, in order. Here is what each step gives you.",
+      "steps": [
+        {
+          "title": "Add your material",
+          "body": "Paste notes straight from your lesson plan or document, or choose a TXT file or a text-based PDF from your device. Everything is read locally in your browser."
+        },
+        {
+          "title": "Generate the questions",
+          "body": "The rule engine reads your sentences and writes cloze questions and term-definition questions from them, each with the source excerpt it came from."
+        },
+        {
+          "title": "Edit before you teach",
+          "body": "Every generated question is editable. Reword the stem, swap the blank, fix an answer or delete a question — editable questions stay editable during practice too."
+        },
+        {
+          "title": "Practice and grade",
+          "body": "Answer the quiz and get automatic grading against the answer key. Retry your mistakes only, until the ones you missed are the ones you know."
+        },
+        {
+          "title": "Print or drill",
+          "body": "Turn the same set into flashcards, or print it as a printable PDF with the answer key on its own page for the class set."
+        }
+      ]
+    },
+    {
+      "id": "modes-and-privacy",
+      "title": "Two ways questions are written",
+      "body": "The same quiz page runs in two modes, and it tells you plainly which one made your questions.",
+      "items": [
+        {
+          "title": "Free: rule-based, on your device",
+          "body": "The free mode finds patterns in your text and builds questions from them. All of it is on-device processing: your notes never leave the browser, and after the first load you can disconnect and keep working."
+        },
+        {
+          "title": "Paid: AI-drafted, with your consent",
+          "body": "With an active subscription you can draft questions with a stronger cloud model for richer wording and written explanations. That one mode sends your text to the site's server, and only after you agree for that quiz."
+        },
+        {
+          "title": "Labelled honestly",
+          "body": "Free results are marked as rule-based, never passed off as AI-generated. If a quiz was made by rules, the page says so."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What the free mode cannot do",
+      "body": "The free engine is a real quiz maker with real ceilings. Knowing them saves you a surprise.",
+      "items": [
+        {
+          "title": "Two question types",
+          "body": "Cloze questions and term-definition questions. If your lesson needs open-response prompts or multi-step reasoning, the free rules will not write them."
+        },
+        {
+          "title": "It needs real text",
+          "body": "A scan or a photo of a page has no text layer, and nothing here reads images remotely. Those files are named for what they are, with a next step."
+        },
+        {
+          "title": "Short or thin text",
+          "body": "A few lines cannot carry a quiz. When a document has too little to work with, you get the specific reason and what would fix it — never an empty quiz dressed up as a result."
+        },
+        {
+          "title": "Recall-level difficulty",
+          "body": "Rule-based questions test recall of what your text says. They are good for vocabulary and fact drills; they do not infer ideas your notes never state."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask first",
+      "body": "Short answers to the things visitors check before pasting anything."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it work without an internet connection?",
+      "answer": "Yes. Once the page has loaded the first time, the entire free loop — reading your file, writing questions, editing, grading, flashcards and printing — runs offline. Disconnecting mid-quiz loses nothing. The only mode that needs a connection is the paid AI drafting."
+    },
+    {
+      "question": "Are my notes uploaded anywhere?",
+      "answer": "Not in the free mode. Your file and your text are processed on your own device and never leave it, and there is no account to create. Only the paid AI mode sends text anywhere, to this site's server, and only when you agree to it for that quiz."
+    },
+    {
+      "question": "What can I make a quiz from?",
+      "answer": "Three inputs: notes you paste in, TXT files, and text-based PDFs — PDFs that already carry selectable text. A scan has no text layer, so it cannot be read here; use the original text file or copy the text out instead."
+    },
+    {
+      "question": "Can I change the questions it generates?",
+      "answer": "All of them. Open any question and rewrite the stem, the blank or the answer, and your edits flow through grading, the flashcards and the printed PDF, so the version you hand out is the version you approved."
+    },
+    {
+      "question": "Why is there a paid plan at all?",
+      "answer": "The free rules cover recall practice on any text you already have, at no cost to you or to us. AI drafting is different: it runs on a paid cloud model, so it is sold as a subscription instead of being given away thin. The free loop stays complete for what it does."
+    },
+    {
+      "question": "Who is this for?",
+      "answer": "Teachers who write weekly quizzes from their own handouts, and students revising from their own notes. Both get the same tool: paste the material, get an answer key you can defend, and print what the lesson needs."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Quiz Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "Rule-based quiz generator that runs on your device: paste notes or open a text-based PDF or TXT file, get editable cloze and term-definition questions with answer keys, source excerpts, grading, flashcards and a printable PDF. Works offline after the first load.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does it work without an internet connection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once the page has loaded the first time, the entire free loop — reading your file, writing questions, editing, grading, flashcards and printing — runs offline. The only mode that needs a connection is the paid AI drafting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my notes uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not in the free mode. Your file and your text are processed on your own device and never leave it. Only the paid AI mode sends text anywhere, to this site's server, and only when you agree to it for that quiz."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can I make a quiz from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Notes you paste in, TXT files, and text-based PDFs that already carry selectable text. A scan has no text layer, so it cannot be read here."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I change the questions it generates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All of them. Rewrite the stem, the blank or the answer, and your edits flow through grading, the flashcards and the printed PDF."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is there a paid plan at all?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free rules cover recall practice on any text you already have. AI drafting runs on a paid cloud model, so it is sold as a subscription instead of being given away thin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is this for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Teachers who write weekly quizzes from their own handouts, and students revising from their own notes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "title": "Pricing – AI Quiz Generator",
+  "description": "The local quiz loop is free on your own device. Paid plans add AI-drafted questions: Pro at $3 for your first month, Studio for department-sized prep. Cancel anytime.",
+  "h1": "AI quiz generator pricing",
+  "heroText": "Choose by how many AI quizzes you need a month. Every plan includes the full local quiz loop, which is free either way — plans only add AI-drafted questions, their allowances and how heavy your prep week is.",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Pro — first month $3",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Prices in USD. Monthly and yearly sit side by side; every paid plan renews until you cancel. Checkout is handled by Stripe — secure checkout, cancel anytime.",
+      "items": [
+        {
+          "title": "Free — for trying it and for students",
+          "body": "$0. Unlimited rule-based quizzes on your device, with editable cloze and term-definition questions, answer keys with source excerpts, automatic grading, retry-your-mistakes, flashcards and a printable PDF. No account, nothing uploaded."
+        },
+        {
+          "title": "Pro — for a teacher who quizzes every week",
+          "body": "$3 for your first month (new customers only), then $9/mo. ~~Regular price $9/mo~~. 100 AI quizzes a month, each up to 6,000 words. AI-drafted questions stay editable and keep a traceable source passage."
+        },
+        {
+          "title": "Pro yearly — same plan, billed once a year",
+          "body": "$7.50/mo, save 17%, billed $90 yearly. The same 100 AI quizzes a month and 6,000-word documents as monthly Pro."
+        },
+        {
+          "title": "Studio — for departments and exam-season prep",
+          "body": "$29/mo. 400 AI quizzes a month, each up to 20,000 words, with priority AI generation during peak weeks. Everything in Pro."
+        },
+        {
+          "title": "Studio yearly — the same headroom, cheaper per month",
+          "body": "$24.17/mo, save 17%, billed $290 yearly. The same 400 AI quizzes a month and 20,000-word documents as monthly Studio."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One row per thing that actually differs.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "AI quizzes per month",
+              "0",
+              "100"
+            ]
+          },
+          {
+            "cells": [
+              "Longest document per AI quiz",
+              "—",
+              "6,000 words"
+            ]
+          },
+          {
+            "cells": [
+              "Question types",
+              "Rule-based cloze and term-definition",
+              "AI-drafted types with written explanations"
+            ]
+          },
+          {
+            "cells": [
+              "Priority AI generation",
+              "—",
+              "—"
+            ]
+          },
+          {
+            "cells": [
+              "Works offline after first load",
+              "Yes",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Editable questions and printable PDF",
+              "Yes",
+              "Yes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The terms behind the cards."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What exactly does the $3 first month apply to?",
+      "answer": "It is Pro's first month for new customers, once per customer. After that month the plan renews at $9/mo unless you cancel, and the $3 price does not return on a later purchase."
+    },
+    {
+      "question": "What counts as one AI quiz?",
+      "answer": "One AI quiz is one set of AI-drafted questions generated from one document, so a 20-page handout counts once no matter how many questions it produces. The allowance resets at the start of each calendar month, and the [free rule-based tool](/) never counts against it."
+    },
+    {
+      "question": "What happens when I use up my monthly allowance?",
+      "answer": "AI drafting pauses until your next allowance or a larger plan, and the page tells you plainly which of the two is next. The free rule-based loop is untouched and keeps working offline."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel anytime and the plan runs to the end of the period you have paid for, then stops. If a billing question needs a person, write through the [contact form](/contact/) and include the email you paid with."
+    },
+    {
+      "question": "What is the refund policy?",
+      "answer": "Refunds follow the terms on the [refunds page](/refunds/); the hosted checkout states any tax before you pay. Yearly plans are a bigger sum once a year, so read the terms there first if you are unsure how long you will need the plan."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "AI Quiz Generator — paid plans",
+        "description": "Subscriptions that add AI-drafted quiz questions to the free on-device quiz tool.",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI Quiz Generator"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "description": "100 AI quizzes a month, documents up to 6,000 words. First month $3 for new customers."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "90.00",
+            "priceCurrency": "USD",
+            "description": "100 AI quizzes a month, billed $90 yearly."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "29.00",
+            "priceCurrency": "USD",
+            "description": "400 AI quizzes a month, documents up to 20,000 words, priority generation."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "290.00",
+            "priceCurrency": "USD",
+            "description": "400 AI quizzes a month, billed $290 yearly."
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Quiz Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any modern web browser"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What exactly does the $3 first month apply to?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is Pro's first month for new customers, once per customer. After that month the plan renews at $9/mo unless you cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as one AI quiz?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One set of AI-drafted questions generated from one document. The allowance resets at the start of each calendar month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I use up my monthly allowance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI drafting pauses until your next allowance or a larger plan. The free rule-based loop keeps working offline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel anytime and the plan runs to the end of the period you have paid for, then stops."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "About AI Quiz Generator",
+  "description": "Who runs AI Quiz Generator, how the offline quiz maker turns your notes into quizzes on your own device, and what it honestly cannot do.",
+  "h1": "About AI Quiz Generator",
+  "heroText": "AI Quiz Generator is an offline quiz maker for teachers and students. You paste notes or open a TXT file or text-based PDF, and it builds practice questions that stay on your own device.",
+  "ctas": [
+    {
+      "label": "Make a quiz from my notes",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How a quiz is made",
+      "body": "Everything runs in your browser. The tool reads the text you give it, and rule-based generation turns real sentences from your material into cloze questions and term-definition questions, each with an answer key that quotes the source excerpt it came from. Nothing is uploaded and no server sees your file."
+    },
+    {
+      "id": "what-you-get",
+      "title": "What you get",
+      "body": "A quiz you can edit before you use it, automatic grading when you answer, a retry of just the mistakes you got wrong, flashcards for quick recall, and a printable PDF for the classroom."
+    },
+    {
+      "id": "limits",
+      "title": "What it cannot do",
+      "body": "A scanned PDF with no selectable text gives the tool nothing to work with, and it says so honestly instead of guessing. Very short notes may produce fewer questions than you hoped. The free mode follows rules, not a language model, so wording stays close to your source."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "AI Quiz Generator is an independent site run by its owner. There is no company behind it and no account system for the free tool. If a result looks wrong or a feature you need is missing, write through the form on the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "AI Quiz Generator",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

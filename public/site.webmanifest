@@ -1,0 +1,16 @@
+{
+  "name": "AI Quiz Generator",
+  "short_name": "AI Quiz Generator",
+  "description": "Turn your notes, a text PDF or a TXT file into an editable quiz with an answer key, source excerpts, grading, flashcards and a printable PDF. Free and offline.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eceee6",
+  "theme_color": "#eceee6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

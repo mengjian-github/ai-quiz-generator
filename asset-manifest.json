@@ -1,0 +1,14 @@
+{
+  "available": [
+    "/images/marking-desk.png",
+    "/images/printed-quiz-sheets.png",
+    "/images/vision-manifest.json",
+    "/images/entities/ai-quizzes-per-month.svg",
+    "/images/entities/longest-document-per-ai-quiz.svg",
+    "/images/entities/question-types.svg",
+    "/images/entities/priority-ai-generation.svg",
+    "/images/entities/works-offline-after-first-load.svg",
+    "/images/entities/editable-questions-and-printable-pdf.svg"
+  ],
+  "missing": []
+}

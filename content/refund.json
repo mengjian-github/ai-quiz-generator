@@ -1,0 +1,38 @@
+{
+  "title": "Refund Request – AI Quiz Generator",
+  "description": "Ask for an AI Quiz Generator refund through the contact form: include the receipt email, the charge date and what went wrong, and the policy terms.",
+  "h1": "Refund Request",
+  "heroText": "To ask for a refund, send a short message through the form on the [contact page](/contact/) with three things: the email on the receipt, the date and amount of the charge, and what went wrong.",
+  "ctas": [
+    {
+      "label": "Open the contact form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A receipt email or the last four digits plus the charge date is enough to find the payment. Say plainly whether you are cancelling, reporting a duplicate charge, or disputing a charge made in error, and we reply with the outcome. The rules that decide each case are in the [refund and cancellation policy](/refunds/)."
+    },
+    {
+      "id": "timing",
+      "title": "How long it takes",
+      "body": "Duplicate and error charges are usually refunded within a few business days to the card that paid. Cases that need judgment are answered first, then refunded once agreed, also to the original payment method."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund Request",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Quiz Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Quiz Generator"
+    }
+  }
+}

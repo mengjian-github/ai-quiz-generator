@@ -1,0 +1,43 @@
+{
+  "title": "Refunds and Cancellation – AI Quiz Generator",
+  "description": "How to cancel an AI Quiz Generator plan and when a refund is given: cancel anytime, the plan runs to the end of the paid period, billing errors are refunded.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "You can cancel a paid plan at any time. Cancelling stops the next charge and keeps your plan active until the end of the period you already paid for.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/refund/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-cancel",
+      "title": "How to cancel",
+      "body": "Cancel through the payment provider's own subscription link in your receipt email, or ask us to cancel it for you through the [contact page](/contact/). Your plan and its monthly cloud quiz allowance stay active until the period ends; after that it does not renew."
+    },
+    {
+      "id": "when-refunded",
+      "title": "When you get a refund",
+      "body": "If you were charged twice, charged after cancelling, or a purchase was made in clear error, we refund it in full. Refunds of a plan you have already used are decided case by case, and the first month's intro price is refunded pro rata if you cancel within it. Ask through the [refund request page](/refund/) so we have what we need to act."
+    },
+    {
+      "id": "free-mode",
+      "title": "The free tool",
+      "body": "Nothing is charged for the free tool, which runs entirely on your own device, so there is nothing to refund there."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refunds and Cancellation",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Quiz Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Quiz Generator"
+    }
+  }
+}
