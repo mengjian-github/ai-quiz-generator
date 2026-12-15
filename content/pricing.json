@@ -98,7 +98,7 @@
   ],
   "faq": [
     {
-      "question": "What exactly does the $3 first month apply to?",
+      "question": "What exactly does the intro first month apply to?",
       "answer": "It is Pro's first month for new customers, once per customer. Cancel before it ends and you are never billed the regular monthly price, and the intro price does not return on a later purchase."
     },
     {
@@ -171,7 +171,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What exactly does the $3 first month apply to?",
+            "name": "What exactly does the intro first month apply to?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "It is Pro's first month for new customers, once per customer. Cancel before it ends and you are never billed the regular monthly price, and the intro price does not return on a later purchase."

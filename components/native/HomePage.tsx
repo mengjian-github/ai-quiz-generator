@@ -39,7 +39,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <section className="a-q-closing">
             <h2>Make a quiz from your own notes</h2>
             <p>Paste a lesson or drop a file, and the first questions are on screen in seconds — nothing leaves your device.</p>
-            <a className="a-q-button a-q-button-primary" href="#quiz">Make the quiz</a>
+            <a className="a-q-button a-q-button-primary" href="#quiz">Add your notes and make the quiz</a>
           </section>
         </div>
       </main>
