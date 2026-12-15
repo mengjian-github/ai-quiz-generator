@@ -21,7 +21,7 @@ export const uiStrings = {
   tool: {
     pasteNotes: "Your notes",
     pasteHint: "Paste a lesson, article or study notes. Nothing is uploaded.",
-    chooseFile: "Choose a text or PDF file",
+    chooseFile: "Choose file",
     fileHint: "TXT, Markdown or text-based PDF, up to 10 MB.",
     fileReady: "{name} · {size}",
     replaceFile: "Choose a different file",

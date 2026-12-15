@@ -119,10 +119,8 @@ main { display: block; }
 .primary-button:hover { background: var(--accent-deep); }
 .primary-button:active { background: var(--accent-pressed); }
 .primary-button[aria-disabled="true"] { cursor: not-allowed; }
-/* Before there is anything to run, the available step (choose a file or paste
-   notes) carries the emphasis; once input is in, the primary action takes it. */
-.quiz-primary.quiz-primary-idle { background: var(--surface-alt); color: var(--ink); box-shadow: inset 0 0 0 2px var(--control-line); font-weight: 600; }
-.quiz-primary.quiz-primary-idle:hover, .quiz-primary.quiz-primary-idle:active { background: var(--surface-alt); }
+/* The one primary action keeps its solid accent fill in every state; the file
+   picker beside it stays the secondary step. */
 .quiz-file-field.is-ready .secondary-button { border-color: var(--control-line); color: #4A5748; font-weight: 500; }
 .quiz-file-field.is-ready .secondary-button:hover { border-color: var(--accent); color: var(--accent); }
 .quiet-action { background: none; border: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; padding: 6px 4px; min-height: 24px; cursor: pointer; }
