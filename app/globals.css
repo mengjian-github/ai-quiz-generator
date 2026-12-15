@@ -86,9 +86,9 @@ main { display: block; }
 .quiz-answer-label input { width: 100%; padding: 10px 12px; }
 .quiz-edit-fields { display: grid; gap: 10px; margin-bottom: 12px; }
 .quiz-edit-fields label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
-.quiz-source { margin-top: 12px; }
-.quiz-source summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); }
-.quiz-source p { font-size: 14px; color: #4A5748; border-left: 3px solid var(--line); padding-left: 12px; margin: 8px 0 0; }
+.quiz-source { margin-top: 12px; font-size: 14px; }
+.quiz-source-label { display: block; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+.quiz-source mark { font-size: 14px; color: var(--ink); background: #FBDE6C; border-radius: 3px; padding: 2px 4px; }
 .quiz-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 12px; }
 .quiz-grade-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .quiz-result-bottom { display: flex; justify-content: space-between; margin-top: 16px; }

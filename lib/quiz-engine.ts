@@ -42,6 +42,14 @@ function wordsIn(sentence: string): string[] {
 function keywords(sentence: string): string[] {
   const words = wordsIn(sentence);
   const candidates: { word: string; score: number; index: number }[] = [];
+  // Multi-word proper phrases ("Peruvian Andes", "South America") are the
+  // strongest cloze answers: they name one thing, so blank the whole phrase.
+  const phrase = /\b[A-Z][a-zA-Z0-9'-]+(?:\s+(?:of\s+|the\s+)?[A-Z][a-zA-Z0-9'-]+)+\b/g;
+  for (const match of sentence.matchAll(phrase)) {
+    const text = match[0].replace(/\s+/g, " ").trim();
+    if (text.length > 64 || STOP_WORDS.has(text.toLocaleLowerCase())) continue;
+    candidates.push({ word: text, score: 40 + Math.min(text.length, 20), index: match.index ?? 0 });
+  }
   words.forEach((word, index) => {
     const bare = word.replace(/^['’]|['’]$/g, "");
     const lower = bare.toLocaleLowerCase();
@@ -144,6 +152,17 @@ export function generateQuiz(source: string, requestedCount = 8, shuffle = false
   if (!questions.length) {
     const fallback = sentences.map((sentence) => makeCloze(sentence, new Set())).find(Boolean);
     if (fallback) questions.push(fallback);
+  }
+  // A short note with fewer sentences than the requested count still earns a
+  // full quiz: later passes reuse each sentence's next-strongest keywords.
+  while (questions.length < count) {
+    let added = false;
+    for (const sentence of sentences) {
+      if (questions.length >= count) break;
+      const question = makeCloze(sentence, usedAnswers);
+      if (question) { questions.push(question); added = true; }
+    }
+    if (!added) break;
   }
   if (!questions.length) throw new Error("no_keywords");
 

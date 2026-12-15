@@ -24,11 +24,11 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       <SkipLink label="Skip to main content" />
       <SiteHeader config={config} route={route} />
       <main id="main">
-        <section className="a-q-hero a-q-narrow" aria-labelledby="page-title">
-          <h1 id="page-title">{content.h1}</h1>
-          <Prose text={content.heroText} />
-        </section>
         <div className="a-q-container">
+          <section className="a-q-hero" aria-labelledby="page-title">
+            <h1 id="page-title">{content.h1}</h1>
+            <Prose text={content.heroText} />
+          </section>
           <section id="plans" className="a-q-section" aria-labelledby="plans-title">
             <h2 id="plans-title">{plans.title}</h2>
             <div className="a-q-plans">

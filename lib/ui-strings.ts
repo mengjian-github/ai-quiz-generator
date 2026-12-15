@@ -80,7 +80,7 @@ export const uiStrings = {
   },
   errors: {
     missingInput: "Paste notes or choose a file first.",
-    sourceTooShort: "Add a little more source text — at least a complete sentence.",
+    sourceTooShort: "Add more text — at least a complete sentence.",
     noSentences: "Use sentences with at least a few words so questions can be grounded in the source.",
     noKeywords: "No usable terms were found. Add more descriptive notes and try again.",
     fileTooLarge: "Choose a file smaller than 10 MB.",

@@ -140,7 +140,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
     setAnswers({ ...answers }); setActiveIds(ids); setCurrent(0); setGraded(false); setTab("quiz");
   };
 
-  const toolState: "idle" | "working" | "result" | "error" = stage;
+  const toolState: "idle" | "working" | "success" | "error" = stage === "result" ? "success" : stage;
   const errorCode = (message: string): string => {
     if (message === e.fileTooLarge) return "too_large";
     if (message === e.fileType) return "unsupported_format";
@@ -154,14 +154,15 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
   };
   return (
     <ToolFrame id={toolId} label={strings.tool.resultTitle} state={toolState} error={stage === "error" && error ? errorCode(error) : undefined}>
-      <div className="quiz-input-grid" data-capability="make-quiz" data-operation="make-quiz">
+      <div data-capability="make-quiz" data-operation="make-quiz" data-state={toolState}>
+      <div className="quiz-input-grid">
         <div className="quiz-notes-field">
           <label htmlFor={`${toolId}-notes`}>{t.pasteNotes}</label>
-          <textarea id={`${toolId}-notes`} ref={notesRef} data-input="notes" value={notes} onChange={(event) => { setNotes(event.target.value); setFile(null); setError(""); if (stage === "error") setStage("idle"); }} placeholder="Paste your notes here…" rows={6} aria-describedby={`${toolId}-notes-hint`} />
+          <textarea id={`${toolId}-notes`} ref={notesRef} data-tool-input="notes" value={notes} onChange={(event) => { setNotes(event.target.value); setFile(null); setError(""); if (stage === "error") setStage("idle"); }} placeholder="Paste your notes here…" rows={6} aria-describedby={`${toolId}-notes-hint`} />
           <div className="quiz-field-under"><span id={`${toolId}-notes-hint`}>{t.pasteHint}</span><button className="quiet-action" type="button" onClick={() => { setNotes(SAMPLE); setFile(null); setError(""); setStage("idle"); }}>{t.sample}</button></div>
         </div>
         <div className={`quiz-file-field${dragging ? " is-dragging" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); chooseFile(event.dataTransfer.files[0] ?? null); }}>
-          <input ref={fileRef} className="quiz-file-input" type="file" accept=".txt,.md,.markdown,.pdf,text/plain,text/markdown,application/pdf" aria-label={t.chooseFile} onChange={(event) => chooseFile(event.target.files?.[0] ?? null)} />
+          <input ref={fileRef} className="quiz-file-input" data-tool-input="source-file" type="file" accept=".txt,.md,.markdown,.pdf,text/plain,text/markdown,application/pdf" aria-label={t.chooseFile} onChange={(event) => chooseFile(event.target.files?.[0] ?? null)} />
           <svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <button className="secondary-button" type="button" onClick={() => fileRef.current?.click()}>{file ? t.replaceFile : t.chooseFile}</button>
           <span className="quiz-file-meta">{file ? t.fileReady.replace("{name}", file.name).replace("{size}", fileSize(file.size)) : t.fileHint}</span>
@@ -171,13 +172,13 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
       <details className="quiz-options">
         <summary>{t.moreOptions}</summary>
         <div className="quiz-options-row">
-          <label htmlFor={`${toolId}-count`}>{t.questionCount}<select id={`${toolId}-count`} data-input="question-count" value={count} onChange={(event) => setCount(event.target.value)}>{["4", "6", "8", "10", "12", "16", "20"].map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
+          <label htmlFor={`${toolId}-count`}>{t.questionCount}<select id={`${toolId}-count`} data-tool-input="question-count" value={count} onChange={(event) => setCount(event.target.value)}>{["4", "6", "8", "10", "12", "16", "20"].map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
           <span>{t.questionCountHint}</span>
           <label className="quiz-check"><input type="checkbox" checked={shuffle} onChange={(event) => setShuffle(event.target.checked)} />{t.shuffle}</label>
         </div>
       </details>
       <div className="quiz-run-row">
-        <button type="button" className="primary-button quiz-primary" data-action="generate" aria-disabled={!ready || stage === "working"} aria-busy={stage === "working"} onClick={run}>{stage === "working" ? t.making : ready ? t.makeQuiz : t.addInput}</button>
+        <button type="button" className="primary-button quiz-primary" data-action="generate" data-jtbd-action="make" aria-disabled={!ready || stage === "working"} aria-busy={stage === "working"} onClick={run}>{stage === "working" ? t.making : ready ? t.makeQuiz : t.addInput}</button>
         <span className="quiz-privacy"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v10H5z" fill="none" stroke="currentColor" strokeWidth="1.7" /></svg>{t.localOnly}</span>
       </div>
       {stage === "working" && <div className="quiz-working" role="status"><span>{phase}</span><div className="quiz-progress" role="progressbar" aria-label={t.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={phase === t.readingFile ? 30 : phase === t.findingPassages ? 60 : 85}><span style={{ width: phase === t.readingFile ? "30%" : phase === t.findingPassages ? "60%" : "85%" }} /></div></div>}
@@ -189,20 +190,21 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
           <button className="secondary-button" type="button" data-export="pdf" aria-busy={pdfBusy} onClick={download}>{pdfBusy ? t.preparingPdf : t.downloadPdf}</button>
         </div>
 
-        {tab === "quiz" && question && <div className="quiz-card">
+        {question && <div className="quiz-card" hidden={tab !== "quiz"}>
           <div className="quiz-card-meta"><span>{t.questionOf.replace("{current}", String(current + 1)).replace("{total}", String(activeQuestions.length))}</span><span>{question.type === "cloze" ? t.typeCloze : t.typeDefinition}</span></div>
           {editing ? <div className="quiz-edit-fields"><label>{t.editPrompt}<textarea value={question.prompt} rows={3} onChange={(event) => setQuestions(questions.map((q) => q.id === question.id ? { ...q, prompt: event.target.value } : q))} /></label><label>{t.editAnswer}<input value={question.answer} onChange={(event) => setQuestions(questions.map((q) => q.id === question.id ? { ...q, answer: event.target.value } : q))} /></label></div> : <p className="quiz-question">{question.prompt}</p>}
           <label className="quiz-answer-label">{t.yourAnswer}<input data-answer={question.id} value={answers[question.id] ?? ""} onChange={(event) => setAnswers({ ...answers, [question.id]: event.target.value })} placeholder={t.answerPlaceholder} autoComplete="off" /></label>
           {graded && <p className={`quiz-answer-state ${isAnswerCorrect(question, answers[question.id] ?? "") ? "is-correct" : "is-wrong"}`}>{!(answers[question.id] ?? "").trim() ? t.incomplete : isAnswerCorrect(question, answers[question.id] ?? "") ? t.correct : t.incorrect}</p>}
-          <details className="quiz-source"><summary>{t.source}</summary><p>{question.source}</p></details>
+          <div className="quiz-source"><span className="quiz-source-label">{t.source}</span><mark>{question.source}</mark></div>
           <div className="quiz-card-footer"><button type="button" className="quiet-action" onClick={() => setEditing(!editing)}>{editing ? t.saveEdit : t.edit}</button><div><button type="button" className="icon-button" aria-label={t.previous} disabled={current === 0} onClick={() => setCurrent(Math.max(0, current - 1))}>←</button><button type="button" className="icon-button" aria-label={t.next} disabled={current >= activeQuestions.length - 1} onClick={() => setCurrent(Math.min(activeQuestions.length - 1, current + 1))}>→</button></div></div>
         </div>}
 
-        {tab === "answers" && <ol className="answer-key">{questions.map((q, index) => <li key={q.id}><div><strong>{q.prompt}</strong><p>{t.answer}: <b>{q.answer}</b></p><details><summary>{t.source}</summary><p>{q.source}</p></details></div><span aria-hidden="true">{index + 1}</span></li>)}</ol>}
-        {tab === "cards" && question && <div className="flashcard-wrap"><button type="button" className={`flashcard${revealed ? " is-revealed" : ""}`} onClick={() => setRevealed(!revealed)}><span>{t.questionOf.replace("{current}", String(current + 1)).replace("{total}", String(activeQuestions.length))}</span><strong>{revealed ? question.answer : question.prompt}</strong><small>{revealed ? t.hideAnswer : t.flashcardFront}</small><u>{revealed ? t.hideAnswer : t.reveal}</u></button><div className="flashcard-nav"><button type="button" className="icon-button" aria-label={t.previous} disabled={current === 0} onClick={() => { setCurrent(Math.max(0, current - 1)); setRevealed(false); }}>←</button><button type="button" className="icon-button" aria-label={t.next} disabled={current >= activeQuestions.length - 1} onClick={() => { setCurrent(Math.min(activeQuestions.length - 1, current + 1)); setRevealed(false); }}>→</button></div></div>}
+        {<ol className="answer-key" hidden={tab !== "answers"}>{questions.map((q, index) => <li key={q.id}><div><strong>{q.prompt}</strong><p>{t.answer}: <b>{q.answer}</b></p><details><summary>{t.source}</summary><p>{q.source}</p></details></div><span aria-hidden="true">{index + 1}</span></li>)}</ol>}
+        {<div className="flashcard-wrap" hidden={tab !== "cards"}><button type="button" className={`flashcard${revealed ? " is-revealed" : ""}`} onClick={() => setRevealed(!revealed)}><span>{t.questionOf.replace("{current}", String(current + 1)).replace("{total}", String(activeQuestions.length))}</span><strong>{revealed ? question.answer : question.prompt}</strong><small>{revealed ? t.hideAnswer : t.flashcardFront}</small><u>{revealed ? t.hideAnswer : t.reveal}</u></button><div className="flashcard-nav"><button type="button" className="icon-button" aria-label={t.previous} disabled={current === 0} onClick={() => { setCurrent(Math.max(0, current - 1)); setRevealed(false); }}>←</button><button type="button" className="icon-button" aria-label={t.next} disabled={current >= activeQuestions.length - 1} onClick={() => { setCurrent(Math.min(activeQuestions.length - 1, current + 1)); setRevealed(false); }}>→</button></div></div>}
         {tab === "quiz" && <div className="quiz-grade-row"><div><button type="button" className="primary-button" data-action="grade" onClick={() => setGraded(true)}>{t.checkAnswers}</button>{graded && <button type="button" className="quiet-action" onClick={retryMistakes}>{t.retryMistakes}</button>}</div>{graded && <p role="status"><strong>{t.checkedScore.replace("{correct}", String(correctCount)).replace("{total}", String(questions.length))}</strong>{unanswered > 0 && <span> {t.unanswered.replace("{count}", String(unanswered))}</span>}</p>}</div>}
         <div className="quiz-result-bottom"><button type="button" className="quiet-action" onClick={() => window.print()}>{t.print}</button><button type="button" className="quiet-action" onClick={() => { setQuestions([]); setNotes(""); setFile(null); setAnswers({}); setStage("idle"); setGraded(false); }}>{t.startOver}</button></div>
       </div>}
+        </div>
     </ToolFrame>
   );
 }
