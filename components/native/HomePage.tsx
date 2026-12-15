@@ -1,0 +1,41 @@
+import { QuizTool } from "./QuizTool";
+import { Sections, Prose, PageLinks } from "./ContentBlocks";
+import { SiteHeader, SiteFooter, SkipLink } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+
+export default function HomePage({ route, content, config }: NativeRouteProps) {
+  const strings = uiStringsFor();
+  return (
+    <>
+      <SkipLink label="Skip to main content" />
+      <SiteHeader config={config} route={route} />
+      <main id="main">
+        <section className="a-q-hero" aria-labelledby="page-title">
+          <h1 id="page-title">{content.h1}</h1>
+          <div id="quiz" className="a-q-tool-slot">
+            <QuizTool strings={strings} />
+          </div>
+          <div className="a-q-hero-intro">
+            <Prose text={content.heroText} />
+            <p className="a-q-hero-links">
+              {content.ctas.map((cta) => (
+                <a key={cta.href} href={cta.href} className={cta.primary ? "a-q-cta-strong" : undefined}>{cta.label}</a>
+              ))}
+            </p>
+          </div>
+        </section>
+        <div className="a-q-container">
+          <PageLinks content={content} />
+          <Sections content={content} />
+          <section className="a-q-closing">
+            <h2>Make a quiz from your own notes</h2>
+            <p>Paste a lesson or drop a file, and the first questions are on screen in seconds — nothing leaves your device.</p>
+            <a className="a-q-button a-q-button-primary" href="#quiz">Make the quiz</a>
+          </section>
+        </div>
+      </main>
+      <SiteFooter config={config} route={{ path: "/" }} />
+    </>
+  );
+}

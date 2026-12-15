@@ -1,54 +1,124 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+export const uiStrings = {
+  common: {
+    free: "Free",
+    signIn: "Sign in",
+    signOut: "Sign out",
+    signingIn: "Signing in…",
+    account: "Your account",
+    openingAccount: "Opening account…",
+    contact: "Contact",
+    contactAction: "Contact us",
+    paidPlan: "Paid plan",
+    planThisMonth: "{plan} · {remaining} this month",
+    unlimited: "Unlimited",
+    menu: "Menu",
+    closeMenu: "Close menu",
+    navigation: "Main navigation",
+    skip: "Skip to main content",
+    builtWith: "Built with ShipSite",
+    home: "AI Quiz Generator home",
+  },
+  tool: {
+    pasteNotes: "Your notes",
+    pasteHint: "Paste a lesson, article or study notes. Nothing is uploaded.",
+    chooseFile: "Choose a text or PDF file",
+    fileHint: "TXT, Markdown or text-based PDF, up to 10 MB.",
+    fileReady: "{name} · {size}",
+    replaceFile: "Choose a different file",
+    sample: "Try a sample",
+    sampleLoaded: "Sample notes added. Replace them with your own whenever you like.",
+    moreOptions: "More options",
+    questionCount: "Number of questions",
+    questionCountHint: "The generator uses as many useful source passages as it finds.",
+    shuffle: "Shuffle question order",
+    addInput: "Add notes or choose a file",
+    makeQuiz: "Make the quiz",
+    making: "Making your quiz…",
+    readingFile: "Reading your file…",
+    findingPassages: "Finding useful passages…",
+    writingQuestions: "Writing questions and answer key…",
+    progress: "Quiz generation progress",
+    localOnly: "Private by design: generation happens in this browser.",
+    sourceWords: "{count} source words",
+    questionsReady: "{count} questions ready",
+    resultTitle: "Your practice quiz",
+    quizTab: "Take quiz",
+    answersTab: "Answer key",
+    cardsTab: "Flashcards",
+    questionOf: "Question {current} of {total}",
+    yourAnswer: "Your answer",
+    answerPlaceholder: "Type the missing word or term",
+    checkAnswers: "Check answers",
+    checkedScore: "You answered {correct} of {total} correctly.",
+    unanswered: "{count} still unanswered",
+    retryMistakes: "Retry mistakes",
+    retryAll: "Try the whole quiz again",
+    previous: "Previous question",
+    next: "Next question",
+    edit: "Edit question",
+    saveEdit: "Save question",
+    editPrompt: "Question text",
+    editAnswer: "Correct answer",
+    source: "Source passage",
+    answer: "Answer",
+    typeCloze: "Fill in the blank",
+    typeDefinition: "Term and definition",
+    flashcardFront: "Recall the answer, then reveal it.",
+    reveal: "Reveal answer",
+    hideAnswer: "Hide answer",
+    downloadPdf: "Download PDF",
+    preparingPdf: "Preparing PDF…",
+    print: "Print",
+    startOver: "Start a new quiz",
+    newQuizConfirm: "Clear these notes and answers?",
+    pdfName: "ai-quiz.pdf",
+    pdfTitle: "AI Quiz Generator — Practice quiz",
+    pdfAnswerKey: "Answer key",
+    correct: "Correct",
+    incorrect: "Not quite — check the answer key.",
+    incomplete: "Answer this question to include it in your score.",
+  },
+  errors: {
+    missingInput: "Paste notes or choose a file first.",
+    sourceTooShort: "Add a little more source text — at least a complete sentence.",
+    noSentences: "Use sentences with at least a few words so questions can be grounded in the source.",
+    noKeywords: "No usable terms were found. Add more descriptive notes and try again.",
+    fileTooLarge: "Choose a file smaller than 10 MB.",
+    fileType: "Choose a TXT, Markdown or PDF file.",
+    pdfRead: "This PDF could not be read. It may be scanned or protected; paste its text instead.",
+    fileRead: "The file could not be read. Try another file or paste the text.",
+    pdfMake: "The PDF could not be prepared. Use Print and choose Save as PDF instead.",
+    generic: "The quiz could not be made. Check the notes and try again.",
+  },
+  contact: {
+    emailLabel: "Email for our reply",
+    messageLabel: "Message",
+    messageHint: "Include your receipt email and charge date for a billing question.",
+    submit: "Send message",
+    sending: "Sending…",
+    sent: "Your message was stored. We will reply to the email you provided.",
+    failed: "Your message was not stored. Check the fields and try again.",
+    invalid: "Enter a valid email and a message of at least 10 characters.",
+  },
+  pricing: {
+    billing: "Billing period",
+    monthly: "Monthly",
+    annual: "Yearly",
+    startFree: "Start free",
+    freePrice: "$0",
+    freeForever: "Free, with no account",
+    recommended: "For regular prep",
+    notOnSale: "Paid plans are not on sale yet",
+    planned: "Planned",
+    fullFreeTool: "Use the complete free tool",
+    planStatus: "These paid allowances describe the planned service. Checkout opens only when the launch terms are ready; no payment is taken now.",
+    perMonth: "/month",
+    billedYearly: "billed yearly",
+  },
+} as const;
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+export type UiStrings = typeof uiStrings;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
-
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+export function uiStringsFor(_language?: string): UiStrings {
+  return uiStrings;
 }

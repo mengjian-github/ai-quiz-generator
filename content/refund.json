@@ -1,38 +1,25 @@
 {
-  "title": "Refund Request – AI Quiz Generator",
-  "description": "Ask for an AI Quiz Generator refund through the contact form: include the receipt email, the charge date and what went wrong, and the policy terms.",
-  "h1": "Refund Request",
-  "heroText": "To ask for a refund, send a short message through the form on the [contact page](/contact/) with three things: the email on the receipt, the date and amount of the charge, and what went wrong.",
-  "ctas": [
-    {
-      "label": "Open the contact form",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Refund Policy — AI Quiz Generator",
+  "description": "Refund Policy for AI Quiz Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for AI Quiz Generator. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-to-include",
-      "title": "What to include",
-      "body": "A receipt email or the last four digits plus the charge date is enough to find the payment. Say plainly whether you are cancelling, reporting a duplicate charge, or disputing a charge made in error, and we reply with the outcome. The rules that decide each case are in the [refund and cancellation policy](/refunds/)."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "timing",
-      "title": "How long it takes",
-      "body": "Duplicate and error charges are usually refunded within a few business days to the card that paid. Cases that need judgment are answered first, then refunded once agreed, also to the original payment method."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refund Request",
-    "author": {
-      "@type": "Organization",
-      "name": "AI Quiz Generator"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Quiz Generator"
-    }
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-15"
   }
 }

@@ -1,38 +1,25 @@
 {
-  "title": "Cookie Notice – AI Quiz Generator",
-  "description": "AI Quiz Generator uses essential cookies only: no advertising or tracking cookies, because the quiz tool runs on your device.",
-  "h1": "Cookie Notice",
-  "heroText": "This site sets only the cookies it needs to run. There are no advertising cookies and no cross-site tracking.",
-  "ctas": [
-    {
-      "label": "Try the quiz maker",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — AI Quiz Generator",
+  "description": "Cookie Policy for AI Quiz Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI Quiz Generator. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "essential",
-      "title": "Essential cookies",
-      "body": "A small number of cookies keep a signed-in session working after you buy a plan and remember checkout state during a purchase. The free offline quiz maker needs none of them: with cookies blocked entirely, it still builds quizzes from your notes."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "no-trackers",
-      "title": "What is not here",
-      "body": "No analytics scripts, no ad networks, no social media pixels. Your quiz content is never included in any cookie because it never leaves your device. Details on the other data the site handles are in the [privacy policy](/privacy/); questions go to the [contact page](/contact/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Notice",
-    "author": {
-      "@type": "Organization",
-      "name": "AI Quiz Generator"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Quiz Generator"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-15"
   }
 }
