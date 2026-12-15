@@ -34,7 +34,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. What happens to a file is decided by the switch beside the upload control.\n\nSwitch on (the default): a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically — with the deletion checked.\n\nSwitch off: the file is deleted as soon as the job finishes.\n\nProcessing that runs on your device uploads no file.\n\nThe site records only an anonymous summary of each job (its length, format and whether it succeeded), never a file's content or name."
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. What happens to a file is decided by the switch beside the upload control.\n\n**Switch on (the default):** a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically — with the deletion checked.\n\n**Switch off:** the file is deleted as soon as the job finishes.\n\nProcessing that runs on your device uploads no file.\n\nThe site records only an anonymous summary of each job (its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
