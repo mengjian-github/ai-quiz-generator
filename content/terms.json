@@ -1,0 +1,53 @@
+{
+  "title": "Terms of Service – AI Quiz Generator",
+  "description": "The terms for using AI Quiz Generator: free on-device use, paid cloud plans at $9 and $29 a month, fair use, and no warranty of fitness for a particular exam.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover the free on-device tool and the paid cloud plans. By using the site you accept them.",
+  "ctas": [
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service is",
+      "body": "AI Quiz Generator turns your own study material into cloze and term-definition questions with an answer key, automatic grading, flashcards and a printable PDF. The free tool runs in your browser; cloud generation is sold as a paid plan."
+    },
+    {
+      "id": "plans",
+      "title": "Paid plans",
+      "body": "Pro costs $9 a month or $90 a year and includes 100 cloud quizzes a month. Studio costs $29 a month or $290 a year and includes 400 a month. New subscribers' first Pro month is $3. Cloud quiz counts reset each month and unused ones do not roll over."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Fair use",
+      "body": "Use the tool with material you have the right to use. You may print and share the quizzes you make with your own classes or study groups. You may not resell the service or scrape the site."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No guarantee of exam results",
+      "body": "The tool generates practice questions from your text and can misjudge an answer. Check the answer key against your source before you teach or test from it. The service is provided as is, without warranty."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and liability",
+      "body": "Plans and prices may change with notice on the pricing page. To the extent the law allows, the owner's liability is limited to what you paid in the last twelve months. These terms sit beside the [privacy policy](/privacy/) and the [refund policy](/refunds/); billing questions go through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Quiz Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Quiz Generator"
+    }
+  }
+}

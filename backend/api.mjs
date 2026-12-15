@@ -1,0 +1,613 @@
+// AI Quiz Generator — Worker API (backend contract: .shipsite/plan/backend-contract.md).
+// All routes are same-origin JSON; D1 bound as DB. No platform layer, no
+// third-party runtime: the Worker owns sign-in, payments, AI queue and contact.
+const SESSION_COOKIE = "aq_session";
+const OAUTH_STATE_COOKIE = "aq_oauth_state";
+const SESSION_TTL_DAYS = 30;
+
+// ---------- small helpers ----------
+
+const json = (body, status = 200, headers = {}) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
+  });
+
+const fail = (code, status, extra = {}) => json({ error: code, ...extra }, status);
+
+const redirect = (location, status = 302) =>
+  new Response(null, { status, headers: { location, "cache-control": "no-store" } });
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+const randomId = () => crypto.randomUUID();
+const nowIso = () => new Date().toISOString();
+
+async function hmacHexAsync(keyText, message) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(keyText), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function parseCookies(request) {
+  const out = {};
+  const raw = request.headers.get("cookie") ?? "";
+  for (const part of raw.split(";")) {
+    const at = part.indexOf("=");
+    if (at > 0) out[part.slice(0, at).trim()] = part.slice(at + 1).trim();
+  }
+  return out;
+}
+
+function cookieHeader(name, value, maxAgeSeconds, extra = "") {
+  const base = `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAgeSeconds}`;
+  return extra ? `${base}; ${extra}` : base;
+}
+
+// ---------- rate limiting (rate_limits fixed window, cleaned by expiry) ----------
+
+async function rateLimit(env, key, limit, windowMs) {
+  const windowStart = Math.floor(Date.now() / windowMs) * windowMs;
+  const keyHash = await sha256Hex(key);
+  await env.DB.prepare(
+    `INSERT INTO rate_limits(key_hash, window_start, count, expires_at) VALUES (?, ?, 1, ?)
+     ON CONFLICT(key_hash, window_start) DO UPDATE SET count = count + 1`,
+  ).bind(keyHash, windowStart, windowStart + windowMs * 2).run();
+  const row = await env.DB.prepare(
+    "SELECT count FROM rate_limits WHERE key_hash = ? AND window_start = ?",
+  ).bind(keyHash, windowStart).first();
+  return (row?.count ?? 0) > limit;
+}
+
+const clientIp = (request) =>
+  request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+
+// ---------- sessions ----------
+
+async function userForRequest(env, request) {
+  const token = parseCookies(request)[SESSION_COOKIE];
+  if (!token) return null;
+  const tokenHash = await sha256Hex(token);
+  const row = await env.DB.prepare(
+    `SELECT u.id, u.email, u.name, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id
+     WHERE s.token_hash = ? AND s.expires_at > ?`,
+  ).bind(tokenHash, nowIso()).first();
+  if (!row) return null;
+  return { id: row.id, email: row.email, name: row.name, sessionExpiresAt: row.expires_at };
+}
+
+async function createSession(env, userId) {
+  const token = crypto.randomUUID() + "." + crypto.randomUUID();
+  const expires = new Date(Date.now() + SESSION_TTL_DAYS * 86400000).toISOString();
+  await env.DB.prepare("INSERT INTO sessions(token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)")
+    .bind(await sha256Hex(token), userId, expires, nowIso()).run();
+  return { token, expires };
+}
+
+// ---------- entitlement ----------
+
+async function activeOrders(env, userId) {
+  const { results } = await env.DB.prepare(
+    `SELECT o.*, p.ai_limit, p.max_input_words, p.priority AS plan_priority, p.billing_period
+     FROM orders o JOIN plans p ON p.id = o.plan_id
+     WHERE o.user_id = ? AND o.status = 'active' AND o.current_period_end > ?
+     ORDER BY p.plan_priority DESC, o.current_period_end DESC`,
+  ).bind(userId, nowIso()).all();
+  return results ?? [];
+}
+
+async function usageForPeriod(env, userId, jobId) {
+  // Successful jobs + queued/running jobs still hold their quota slot until
+  // they settle; failed jobs release it (quota_counted set to 0 on failure).
+  const periodStart = new Date(Date.now() - (Date.now() % (30 * 86400000))).toISOString();
+  const row = await env.DB.prepare(
+    `SELECT
+       (SELECT COALESCE(SUM(success_count), 0) FROM usage_counters WHERE account_id = ? AND route = 'ai' AND period_start >= ?) AS successes,
+       (SELECT COUNT(*) FROM ai_jobs WHERE account_id = ? AND quota_counted = 1 AND status IN ('queued', 'running')) AS in_flight`,
+  ).bind(userId, periodStart, userId).first();
+  return { periodStart, used: (row?.successes ?? 0) + (row?.in_flight ?? 0) };
+}
+
+const oauthReady = (env) => Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+const payKey = (env) => env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || null;
+const payConnected = (env) => Boolean(payKey(env));
+
+async function stripe(env, path, params) {
+  const body = new URLSearchParams(params);
+  const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${payKey(env)}`,
+      "content-type": "application/x-www-form-urlencoded",
+    },
+    body,
+  });
+  const data = await response.json();
+  return { ok: response.ok, data };
+}
+
+// ---------- signed OAuth state (HMAC, single use via rate_limits table) ----------
+
+async function signState(env, nonce) {
+  return `${nonce}.${await hmacHexAsync(env.GOOGLE_CLIENT_SECRET ?? "state-key", nonce)}`;
+}
+
+async function issueState(env) {
+  const nonce = randomId();
+  const signed = await signState(env, nonce);
+  // single-use record, 10 minutes
+  const windowStart = Date.now();
+  await env.DB.prepare(
+    `INSERT INTO rate_limits(key_hash, window_start, count, expires_at) VALUES (?, ?, 0, ?)
+     ON CONFLICT(key_hash, window_start) DO NOTHING`,
+  ).bind("state:" + (await sha256Hex(nonce)), windowStart, windowStart + 600000).run();
+  return signed;
+}
+
+async function consumeState(env, state) {
+  if (!state || !state.includes(".")) return false;
+  const at = state.lastIndexOf(".");
+  const nonce = state.slice(0, at);
+  const sig = state.slice(at + 1);
+  const expected = await hmacHexAsync(env.GOOGLE_CLIENT_SECRET ?? "state-key", nonce);
+  if (sig !== expected) return false;
+  const keyHash = "state:" + (await sha256Hex(nonce));
+  const row = await env.DB.prepare(
+    `SELECT window_start FROM rate_limits WHERE key_hash = ? AND expires_at > ? LIMIT 1`,
+  ).bind(keyHash, Date.now()).first();
+  if (!row) return false;
+  await env.DB.prepare("DELETE FROM rate_limits WHERE key_hash = ?").bind(keyHash).run();
+  return true;
+}
+
+const safeReturnPath = (value) => {
+  const path = typeof value === "string" && value.startsWith("/") && !value.startsWith("//") ? value : "/";
+  return path.length > 256 ? "/" : path;
+};
+
+const sameOrigin = (request) => new URL(request.url).origin;
+
+// ---------- routing ----------
+
+export async function handleApi(request, env, ctx) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, "");
+  const method = request.method.toUpperCase();
+
+  try {
+    // ----- auth config -----
+    if (method === "GET" && path === "/api/auth/config") {
+      if (await rateLimit(env, "authconfig:" + clientIp(request), 60, 60000)) return fail("rate_limited", 429);
+      return json({ sign_in_ready: oauthReady(env) });
+    }
+
+    // ----- Google OAuth start -----
+    if (method === "GET" && path === "/api/auth/google/start") {
+      if (await rateLimit(env, "gstart:" + clientIp(request), 10, 60000)) return fail("rate_limited", 429);
+      const next = safeReturnPath(url.searchParams.get("next"));
+      if (!oauthReady(env)) {
+        const target = `${sameOrigin(request)}/?sign_in=google_auth_not_configured`;
+        if ((request.headers.get("accept") ?? "").includes("text/html")) return redirect(target);
+        return json({ error: "google_auth_not_configured", redirect: "/?sign_in=google_auth_not_configured" }, 409);
+      }
+      const state = await issueState(env);
+      const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+      authUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+      authUrl.searchParams.set("redirect_uri", `${sameOrigin(request)}/api/auth/google/callback`);
+      authUrl.searchParams.set("response_type", "code");
+      authUrl.searchParams.set("scope", "openid email profile");
+      authUrl.searchParams.set("state", state);
+      authUrl.searchParams.set("prompt", "select_account");
+      const target = authUrl.toString();
+      const nextCookie = cookieHeader("aq_oauth_next", encodeURIComponent(next), 600);
+      if ((request.headers.get("accept") ?? "").includes("text/html")) {
+        return redirect(target, 302, { "set-cookie": nextCookie });
+      }
+      return json({ redirect: target }, 307, { location: target, "set-cookie": nextCookie });
+    }
+
+    // ----- Google OAuth callback -----
+    if (method === "GET" && path === "/api/auth/google/callback") {
+      if (await rateLimit(env, "gcb:" + clientIp(request), 10, 60000)) return fail("rate_limited", 429);
+      const origin = sameOrigin(request);
+      if (!oauthReady(env)) return redirect(`${origin}/?sign_in=google_auth_not_configured`);
+      const code = url.searchParams.get("code");
+      const state = url.searchParams.get("state");
+      if (!code || !state || !(await consumeState(env, state))) {
+        if ((request.headers.get("accept") ?? "").includes("text/html")) return redirect(`${origin}/?sign_in=invalid_state`);
+        return fail("invalid_state", 400);
+      }
+      const exchange = await fetch("https://oauth2.googleapis.com/token", {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          code,
+          client_id: env.GOOGLE_CLIENT_ID,
+          client_secret: env.GOOGLE_CLIENT_SECRET,
+          redirect_uri: `${origin}/api/auth/google/callback`,
+          grant_type: "authorization_code",
+        }),
+      });
+      const tokens = await exchange.json().catch(() => ({}));
+      if (!exchange.ok || !tokens.id_token) {
+        if ((request.headers.get("accept") ?? "").includes("text/html")) return redirect(`${origin}/?sign_in=oauth_exchange_failed`);
+        return fail("oauth_exchange_failed", 401);
+      }
+      const infoResponse = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+        headers: { authorization: `Bearer ${tokens.access_token}` },
+      });
+      const info = await infoResponse.json().catch(() => ({}));
+      if (!info.sub || !info.email) {
+        if ((request.headers.get("accept") ?? "").includes("text/html")) return redirect(`${origin}/?sign_in=oauth_exchange_failed`);
+        return fail("oauth_exchange_failed", 401);
+      }
+      const now = nowIso();
+      let user = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?").bind(info.sub).first();
+      if (user) {
+        await env.DB.prepare("UPDATE users SET email = ?, name = ?, updated_at = ? WHERE id = ?")
+          .bind(info.email, info.name ?? null, now, user.id).run();
+      } else {
+        user = { id: randomId() };
+        await env.DB.prepare("INSERT INTO users(id, google_sub, email, name, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)")
+          .bind(user.id, info.sub, info.email, info.name ?? null, now, now).run();
+      }
+      const session = await createSession(env, user.id);
+      const cookies = [
+        cookieHeader(SESSION_COOKIE, session.token, SESSION_TTL_DAYS * 86400),
+        cookieHeader(OAUTH_STATE_COOKIE, "", 0),
+        cookieHeader("aq_oauth_next", "", 0),
+      ];
+      let nextPath = "/";
+      const nextCookie = parseCookies(request).aq_oauth_next;
+      if (nextCookie) {
+        try { nextPath = safeReturnPath(decodeURIComponent(nextCookie)); } catch { /* keep default */ }
+      }
+      return redirect(`${origin}${nextPath === "/" ? "/?sign_in=success" : nextPath}${nextPath.includes("?") ? "&" : "?"}sign_in=success`.replace(/sign_in=success&/, "?").replace(/&&/, "&"), 302,
+        { "set-cookie": cookies.join(", ") });
+    }
+
+    // ----- me -----
+    if (method === "GET" && path === "/api/auth/me") {
+      if (await rateLimit(env, "me:" + clientIp(request), 60, 60000)) return fail("rate_limited", 429);
+      const user = await userForRequest(env, request);
+      if (!user) return json({ authenticated: false, user: null });
+      const orders = await activeOrders(env, user.id);
+      return json({
+        authenticated: true,
+        user: { id: user.id, email: user.email, name: user.name },
+        plan: orders[0]
+          ? { tier: orders[0].plan_id, billing_period: orders[0].billing_period, status: "active", current_period_end: orders[0].current_period_end }
+          : { tier: "free", billing_period: "none", status: "free" },
+      });
+    }
+
+    // ----- logout -----
+    if (method === "POST" && path === "/api/auth/logout") {
+      if (await rateLimit(env, "logout:" + clientIp(request), 30, 60000)) return fail("rate_limited", 429);
+      const token = parseCookies(request)[SESSION_COOKIE];
+      if (token) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await sha256Hex(token)).run();
+      return json({ ok: true }, 200, { "set-cookie": cookieHeader(SESSION_COOKIE, "", 0) });
+    }
+
+    // ----- pay checkout -----
+    if (method === "GET" && path === "/api/pay/checkout") {
+      if (await rateLimit(env, "checkout:" + clientIp(request), 10, 60000)) return fail("rate_limited", 429);
+      const planId = url.searchParams.get("plan");
+      const plan = planId ? await env.DB.prepare("SELECT * FROM plans WHERE id = ?").bind(planId).first() : null;
+      if (!plan || plan.price_cents <= 0) return fail("invalid_plan", 400, { plan: planId ?? null });
+      const user = await userForRequest(env, request);
+      if (!user) return redirect(`${sameOrigin(request)}/api/auth/google/start?next=${encodeURIComponent(`/api/pay/checkout?plan=${plan.id}`)}`);
+      const orders = await activeOrders(env, user.id);
+      const held = orders.find((o) => o.plan_id === plan.id);
+      if (held) return redirect(`${sameOrigin(request)}/api/pay/portal`);
+      if (!payConnected(env)) return fail("payment_not_connected", 503);
+      const origin = sameOrigin(request);
+      const created = await stripe(env, "checkout/sessions", {
+        mode: "subscription",
+        "line_items[0][price_data][currency]": "usd",
+        "line_items[0][price_data][unit_amount]": String(plan.price_cents),
+        "line_items[0][price_data][recurring][interval]": plan.billing_period,
+        "line_items[0][price_data][product_data][name]": `AI Quiz Generator — ${plan.id}`,
+        "line_items[0][quantity]": "1",
+        client_reference_id: user.id,
+        success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${origin}/pricing/?checkout=cancelled`,
+        "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+        "metadata[shipsite_tier_id]": plan.id,
+        "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+        "subscription_data[metadata][shipsite_tier_id]": plan.id,
+      });
+      if (!created.ok) return fail("payment_not_connected", 503, { detail: "checkout_create_failed" });
+      const session = created.data;
+      const now = nowIso();
+      await env.DB.prepare(
+        `INSERT INTO orders(id, user_id, plan_id, checkout_session_id, status, amount_cents, currency, created_at, updated_at)
+         VALUES (?, ?, ?, ?, 'pending', ?, 'USD', ?, ?)
+         ON CONFLICT(checkout_session_id) DO UPDATE SET updated_at = excluded.updated_at`,
+      ).bind(randomId(), user.id, plan.id, session.id, plan.price_cents, now, now).run();
+      return redirect(session.url, 302);
+    }
+
+    // ----- pay return -----
+    if (method === "GET" && path === "/api/pay/return") {
+      if (await rateLimit(env, "payreturn:" + clientIp(request), 60, 60000)) return fail("rate_limited", 429);
+      const sessionId = url.searchParams.get("session_id");
+      if (!sessionId || !/^[A-Za-z0-9_-]{8,256}$/.test(sessionId)) return fail("invalid_checkout", 400);
+      return redirect(`${sameOrigin(request)}/?checkout=return`);
+    }
+
+    // ----- pay plan (visitor's own entitlement snapshot) -----
+    if (method === "GET" && path === "/api/pay/plan") {
+      if (await rateLimit(env, "payplan:" + clientIp(request), 60, 60000)) return fail("rate_limited", 429);
+      const user = await userForRequest(env, request);
+      if (!user) return json({ tier: "free", billing_period: "none", ai_limit: 0, ai_used: 0, ai_remaining: 0, reset_at: null, max_input_words: 0, priority: false });
+      const orders = await activeOrders(env, user.id);
+      const order = orders[0];
+      if (!order) return json({ tier: "free", billing_period: "none", ai_limit: 0, ai_used: 0, ai_remaining: 0, reset_at: null, max_input_words: 0, priority: false });
+      const { used } = await usageForPeriod(env, user.id);
+      return json({
+        tier: order.plan_id,
+        billing_period: order.billing_period,
+        ai_limit: order.ai_limit,
+        ai_used: used,
+        ai_remaining: Math.max(0, order.ai_limit - used),
+        reset_at: order.current_period_end,
+        max_input_words: order.max_input_words,
+        priority: order.plan_priority > 0,
+      });
+    }
+
+    // ----- pay portal -----
+    if (method === "POST" && path === "/api/pay/portal") {
+      if (await rateLimit(env, "portal:" + clientIp(request), 10, 60000)) return fail("rate_limited", 429);
+      const user = await userForRequest(env, request);
+      if (!user) return redirect(`${sameOrigin(request)}/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`);
+      const orders = await activeOrders(env, user.id);
+      if (!orders.length) return fail("no_purchase", 403);
+      if (!payConnected(env) || !orders[0].provider_customer_id) return fail("payment_not_connected", 503);
+      const origin = sameOrigin(request);
+      const created = await stripe(env, "billing_portal/sessions", {
+        customer: orders[0].provider_customer_id,
+        return_url: `${origin}/api/pay/plan`,
+      });
+      if (!created.ok || !created.data.url) return fail("payment_not_connected", 503, { detail: "portal_create_failed" });
+      return redirect(created.data.url, 302);
+    }
+
+    // ----- pay webhook -----
+    if (method === "POST" && path === "/api/pay/webhook") {
+      if (await rateLimit(env, "webhook:" + clientIp(request), 120, 60000)) return fail("rate_limited", 429);
+      const secret = env.PAYMENT_WEBHOOK_SECRET || env.PAYMENT_SECRET_KEY || null;
+      if (!secret) return fail("payment_not_connected", 503);
+      const payload = await request.text();
+      let event;
+      try { event = JSON.parse(payload); } catch { return fail("invalid_payload", 400); }
+      if (!event?.id || !event?.type) return fail("invalid_payload", 400);
+      const sigHeader = request.headers.get("stripe-signature") ?? "";
+      const parts = Object.fromEntries(sigHeader.split(",").map((p) => p.split("=", 2)));
+      const expected = await hmacHexAsync(secret, `${parts.t ?? ""}.${payload}`);
+      if (!parts.v1 || parts.v1 !== expected) return fail("invalid_signature", 401);
+      const inserted = await env.DB.prepare(
+        "INSERT OR IGNORE INTO payment_events(provider_event_id, processed_at) VALUES (?, ?)",
+      ).bind(event.id, nowIso()).run();
+      if (!inserted.meta.changes) return json({ ok: true, deduped: true });
+      const object = event.data?.object ?? {};
+      const now = nowIso();
+      if (event.type === "checkout.session.completed") {
+        await env.DB.prepare(
+          `UPDATE orders SET status = CASE
+             WHEN ? = 'paid' THEN 'active' ELSE 'pending' END,
+             provider_customer_id = COALESCE(?, provider_customer_id),
+             provider_subscription_id = COALESCE(?, provider_subscription_id),
+             updated_at = ?
+           WHERE checkout_session_id = ?`,
+        ).bind(object.payment_status ?? "", object.customer ?? null, object.subscription ?? null, now, object.id).run();
+      } else if (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
+        const status = event.type === "customer.subscription.deleted" ? "canceled" : (object.status === "active" ? "active" : "past_due");
+        await env.DB.prepare(
+          `UPDATE orders SET status = ?, current_period_start = ?, current_period_end = ?, cancel_at_period_end = ?, updated_at = ?
+           WHERE provider_subscription_id = ?`,
+        ).bind(status,
+          object.current_period_start ? new Date(object.current_period_start * 1000).toISOString() : null,
+          object.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null,
+          object.cancel_at_period_end ? 1 : 0, now, object.id).run();
+      }
+      return json({ ok: true });
+    }
+
+    // ----- AI quiz -----
+    if (path === "/api/ai/quiz" || /^\/api\/ai\/quiz\/[^/]+$/.test(path)) {
+      const user = await userForRequest(env, request);
+      if (!user) return fail("google_auth_required", 401);
+      const orders = await activeOrders(env, user.id);
+      const order = orders[0];
+      if (!order) return fail("plan_required", 403, { detail: "paid_plan_required" });
+
+      if (method === "POST") {
+        if (await rateLimit(env, "aiquiz:" + user.id, 6, 60000)) return fail("rate_limited", 429);
+        let body;
+        try { body = await request.json(); } catch { return fail("invalid_payload", 400); }
+        const source = typeof body?.source_text === "string" ? body.source_text.trim() : "";
+        const questionCount = Number.isInteger(body?.question_count) ? body.question_count : 10;
+        const consent = body?.consent === true;
+        if (!source) return fail("source_required", 400);
+        if (!consent) return fail("consent_required", 400);
+        if (questionCount < 1 || questionCount > 20) return fail("invalid_question_count", 400);
+        const words = source.split(/\s+/).filter(Boolean).length;
+        if (words > order.max_input_words) {
+          return fail("too_long", 413, { max_input_words: order.max_input_words, word_count: words, workaround: "Trim the source to fit the limit, then try again." });
+        }
+        if (!env.LLM_API_KEY) return fail("api_key_missing", 503);
+        const idempotencyKey = typeof body?.idempotency_key === "string" && body.idempotency_key ? body.idempotency_key : null;
+        if (idempotencyKey) {
+          const existing = await env.DB.prepare("SELECT * FROM ai_jobs WHERE account_id = ? AND idempotency_key = ?")
+            .bind(user.id, idempotencyKey).first();
+          if (existing) {
+            const same = existing.word_count === words && existing.question_count === questionCount;
+            return same
+              ? json({ id: existing.id, status: existing.status, poll_url: `/api/ai/quiz/${existing.id}`, reused: true }, existing.status === "done" ? 200 : 202)
+              : fail("idempotency_key_conflict", 409);
+          }
+        }
+        const { used } = await usageForPeriod(env, user.id);
+        if (used >= order.ai_limit) return fail("quota_exhausted", 403, { ai_limit: order.ai_limit, reset_at: order.current_period_end });
+        const now = nowIso();
+        const jobId = randomId();
+        await env.DB.prepare(
+          `INSERT INTO ai_jobs(id, account_id, status, idempotency_key, source_text, question_count, word_count, consent_at,
+             priority, quota_counted, lease_until, created_at, updated_at, expires_at, purge_at)
+           VALUES (?, ?, 'queued', ?, ?, ?, ?, ?, ?, 1, NULL, ?, ?, ?, ?)`,
+        ).bind(jobId, user.id, idempotencyKey, source, questionCount, words, now, order.plan_priority, now, now,
+          new Date(Date.now() + 7 * 86400000).toISOString(), new Date(Date.now() + 30 * 86400000).toISOString()).run();
+        ctx?.waitUntil?.(processQueue(env).catch(() => {}));
+        return json({ id: jobId, status: "queued", poll_url: `/api/ai/quiz/${jobId}` }, 202);
+      }
+
+      if (method === "GET") {
+        if (await rateLimit(env, "aijob:" + user.id, 60, 60000)) return fail("rate_limited", 429);
+        const jobId = path.split("/").pop();
+        const job = await env.DB.prepare("SELECT * FROM ai_jobs WHERE id = ? AND account_id = ?").bind(jobId, user.id).first();
+        if (!job) return fail("job_not_found", 404);
+        const response = { id: job.id, status: job.status, question_count: job.question_count, created_at: job.created_at };
+        if (job.status === "done") {
+          response.result = safeParse(job.result_json);
+          if (job.expires_at < nowIso()) response.expired = true;
+        } else if (job.status === "failed") {
+          response.error = job.error_code ?? "generation_failed";
+        }
+        return json(response);
+      }
+      return fail("method_not_allowed", 405);
+    }
+
+    // ----- contact -----
+    if (method === "POST" && path === "/api/_site/contact") {
+      if (await rateLimit(env, "contact:" + clientIp(request), 5, 3600000)) return fail("rate_limited", 429);
+      let body;
+      try { body = await request.json(); } catch { return fail("invalid_payload", 400); }
+      const name = typeof body?.name === "string" ? body.name.trim() : "";
+      const email = typeof body?.email === "string" ? body.email.trim() : "";
+      const message = typeof body?.message === "string" ? body.message.trim() : "";
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("invalid_email", 400);
+      if (!message || message.length < 2) return fail("message_required", 400);
+      if (message.length > 5000) return fail("too_long", 413);
+      const idempotencyKey = typeof body?.idempotency_key === "string" && body.idempotency_key ? body.idempotency_key : "";
+      const keyHash = idempotencyKey ? await sha256Hex(idempotencyKey) : null;
+      if (keyHash) {
+        const existing = await env.DB.prepare("SELECT id FROM shipsite_contact_messages WHERE idempotency_key_hash = ?").bind(keyHash).first();
+        if (existing) return json({ ok: true, id: existing.id, deduped: true });
+      }
+      const id = randomId();
+      const result = await env.DB.prepare(
+        `INSERT INTO shipsite_contact_messages(id, name, email, message, idempotency_key_hash, created_at)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+      ).bind(id, name || "visitor", email, message, keyHash, nowIso()).run();
+      if (!result.meta.changes) return fail("duplicate_message", 409);
+      return json({ ok: true, id }, 201);
+    }
+
+    // ----- product events (the kit's funnel/analytics beacon) -----
+    if (method === "POST" && path === "/api/_site/events") {
+      if (!env.DB) return fail("storage_unavailable", 503);
+      let body;
+      try { body = await request.json(); } catch { return fail("invalid_payload", 400); }
+      const name = typeof body?.name === "string" ? body.name.slice(0, 64) : "";
+      const pathValue = typeof body?.path === "string" ? body.path.slice(0, 256) : "";
+      if (!name) return fail("invalid_payload", 400);
+      const sid = typeof body?.sid === "string" && body.sid ? body.sid.slice(0, 64) : "";
+      const props = body?.props && typeof body?.props === "object"
+        ? JSON.stringify(body.props).slice(0, 4000)
+        : "{}";
+      // Aggregate events (empty sid) are stored without any identifier.
+      await env.DB.prepare(
+        `INSERT INTO shipsite_events(id, name, path, sid, props, created_at)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+      ).bind(randomId(), name, pathValue, sid || null, sid ? props : "{}", nowIso()).run();
+      return json({ ok: true }, 202);
+    }
+
+    return fail("not_found", 404);
+  } catch (error) {
+    console.error("api_error", path, error?.message ?? error);
+    return fail("internal_error", 500);
+  }
+}
+
+const safeParse = (text) => {
+  try { return JSON.parse(text); } catch { return null; }
+};
+
+// ---------- AI queue worker (scheduled; Studio first, FIFO within a tier) ----------
+
+const AI_JOB_TIMEOUT_MS = 120000;
+
+export async function processQueue(env) {
+  const jobs = await env.DB.prepare(
+    `SELECT * FROM ai_jobs WHERE status = 'queued'
+     ORDER BY priority DESC, created_at ASC LIMIT 5`,
+  ).all();
+  for (const job of jobs.results ?? []) {
+    const now = Date.now();
+    const lease = await env.DB.prepare(
+      `UPDATE ai_jobs SET status = 'running', lease_until = ?, updated_at = ?
+       WHERE id = ? AND status IN ('queued', 'running')
+       AND (lease_until IS NULL OR lease_until < ?)`,
+    ).bind(new Date(now + AI_JOB_TIMEOUT_MS).toISOString(), nowIso(), job.id, nowIso()).run();
+    if (!lease.meta.changes) continue;
+    try {
+      if (!env.LLM_API_KEY) throw Object.assign(new Error("api_key_missing"), { code: "api_key_missing" });
+      const result = await generateWithLlm(env, job.source_text, job.question_count);
+      await env.DB.prepare(
+        `UPDATE ai_jobs SET status = 'done', result_json = ?, error_code = NULL, lease_until = NULL, updated_at = ? WHERE id = ?`,
+      ).bind(JSON.stringify(result), nowIso(), job.id).run();
+      const periodStart = new Date(now - (now % (30 * 86400000))).toISOString();
+      await env.DB.prepare(
+        `INSERT INTO usage_counters(id, visitor_id, account_id, route, period_start, period_end, success_count)
+         VALUES (?, ?, ?, 'ai', ?, ?, 1)
+         ON CONFLICT(visitor_id, account_id, route, period_start) DO UPDATE SET success_count = success_count + 1`,
+      ).bind(randomId(), "account:" + job.account_id, job.account_id, periodStart, job.updated_at).run();
+    } catch (error) {
+      await env.DB.prepare(
+        `UPDATE ai_jobs SET status = 'failed', error_code = ?, quota_counted = 0, lease_until = NULL, updated_at = ? WHERE id = ?`,
+      ).bind(String(error?.code ?? "generation_failed"), nowIso(), job.id).run();
+    }
+  }
+}
+
+async function generateWithLlm(env, sourceText, questionCount) {
+  const base = env.LLM_BASE_URL || "https://api.openai.com/v1";
+  const model = env.LLM_MODEL || "gpt-4o-mini";
+  const response = await fetch(`${base.replace(/\/$/, "")}/chat/completions`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.LLM_API_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      model,
+      temperature: 0.3,
+      messages: [
+        { role: "system", content: `You write study quizzes. Return strict JSON: {"questions":[{"question","answer"," distractors":[three wrong answers],"type":"mcq"|"short-answer"}]} with exactly ${questionCount} questions grounded in the source. No commentary.`.replace('" distractors"', '"distractors"') },
+        { role: "user", content: sourceText.slice(0, 60000) },
+      ],
+    }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw Object.assign(new Error("llm_error_" + response.status), { code: "generation_failed" });
+  const text = data?.choices?.[0]?.message?.content ?? "";
+  const match = text.match(/\{[\s\S]*\}/);
+  let parsed;
+  try { parsed = JSON.parse(match ? match[0] : text); } catch { throw Object.assign(new Error("llm_parse"), { code: "generation_failed" }); }
+  const questions = Array.isArray(parsed.questions) ? parsed.questions.filter((q) => q && typeof q.question === "string") : [];
+  if (!questions.length) throw Object.assign(new Error("llm_empty"), { code: "generation_failed" });
+  return { generated_at: nowIso(), model, questions: questions.slice(0, questionCount) };
+}
+
+// ---------- scheduled entry ----------
+
+export async function handleScheduled(env, ctx) {
+  // purge expired sessions
+  await env.DB.prepare("DELETE FROM sessions WHERE expires_at < ?").bind(nowIso()).run();
+  await env.DB.prepare("DELETE FROM rate_limits WHERE expires_at < ?").bind(Date.now()).run();
+  await ctx.waitUntil?.(processQueue(env).catch(() => {}));
+}

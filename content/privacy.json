@@ -1,0 +1,53 @@
+{
+  "title": "Privacy Policy – AI Quiz Generator",
+  "description": "AI Quiz Generator works on your device: your notes are never uploaded, no accounts track content, and cookies are essential only. Read the short policy.",
+  "h1": "Privacy Policy",
+  "heroText": "This site is built so there is very little to protect. Your notes and quizzes never leave your device, and the site does not track content.",
+  "ctas": [
+    {
+      "label": "Use the free offline quiz maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "content-stays-local",
+      "title": "Your notes stay on your device",
+      "body": "The free quiz maker parses pasted text, TXT files and text-based PDFs inside your browser. No file is uploaded, no server processes your content, and no analytics tool reads what you paste. Closing the tab clears your notes and quiz."
+    },
+    {
+      "id": "cloud-lane",
+      "title": "When you buy cloud quizzes",
+      "body": "Cloud quiz generation is a paid feature. When you use it, the notes you submit are sent to the site's server to produce that quiz. They are used to generate your result and are not sold or shared."
+    },
+    {
+      "id": "accounts",
+      "title": "Accounts and payments",
+      "body": "The free tool needs no account. Purchases run through a payment provider, which handles your payment details under its own privacy policy; the site never stores card numbers."
+    },
+    {
+      "id": "contact",
+      "title": "Questions",
+      "body": "If you have a privacy or deletion request, use the form on the [contact page](/contact/). This policy sits beside the [terms of service](/terms/) and the [cookie notice](/cookies/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Quiz Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Quiz Generator"
+    }
+  }
+}

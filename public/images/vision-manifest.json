@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-15T17:55:31.721Z",
+  "assets": {
+    "/images/marking-desk.png": {
+      "path": "/images/marking-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A woman in a green cardigan sits at a desk in a classroom, writing with a pencil on printed quiz worksheets near a window with blinds.",
+      "subjectTags": [
+        "teacher",
+        "classroom",
+        "desk",
+        "worksheets",
+        "writing",
+        "education"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-15T17:55:31.721Z",
+      "sourceEtag": "ac0a56f5e6298d0ee99711a7886584fe"
+    },
+    "/images/printed-quiz-sheets.png": {
+      "path": "/images/printed-quiz-sheets.png",
+      "width": 1880,
+      "height": 1245,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A close-up stack of aged paper sheets with a handwritten letter resting against them, set against a dark green background.",
+      "subjectTags": [
+        "paper",
+        "stack",
+        "handwriting",
+        "documents",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-15T17:55:31.721Z",
+      "sourceEtag": "2268defe09a80fd4ac0b167e867b5387"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-15T17:55:31.721Z"
+  }
+}

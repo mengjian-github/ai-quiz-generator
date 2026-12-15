@@ -1,0 +1,1596 @@
+{
+  "title": "AI Quiz Generator – Free, Offline, from Your Notes",
+  "description": "Turn your notes, a text PDF or a TXT file into an editable quiz with an answer key, source excerpts, grading, flashcards and a printable PDF. Free and offline.",
+  "brandName": "AI Quiz Generator",
+  "domain": "ai-quiz-generator.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Quiz Generator – Free, Offline, from Your Notes",
+      "description": "Make a quiz from your notes, a text PDF or a TXT file. Free, rule-based and on-device — works offline after the first load, and nothing is uploaded.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Quiz Generator",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "30da6678ae919cebd20ab8e9582313da8e48b07d064bbff9a6020493ef878d21",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:313e3dbbbfda5e32c5f491caef4fcfbc10af7f0f793aa631c9f0b3f70e7c7eda",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – AI Quiz Generator",
+      "description": "The local quiz loop is free on your own device. Paid plans add AI-drafted questions: Pro at $3 for your first month, Studio for department-sized prep. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "ea7ae6d1207265c2ffaa8680f69fc7e0e0b20261f5c5efad77ecf698fc693cfc",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:b406fe923040f660e08f631ba21ef1b87565669c5e4d47f69554608b8ecea891",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About AI Quiz Generator",
+      "description": "Who runs AI Quiz Generator, how the offline quiz maker turns your notes into quizzes on your own device, and what it honestly cannot do.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4b3af2b6560672a367a291a9c5d464871d4345595a8c1735afea9797b6c2a9cd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:00e000e3bdd6f54bfc8ff5e620f529e105f47fbc3c9ba7c7d163893c13eaa3fe",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact – AI Quiz Generator",
+      "description": "Write to the owner of AI Quiz Generator through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "99e8539b3fd0ecf38527f2120fd5b867b69b9e120b99d77641bdc7d1f755be00",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:89d7e4c3a7c193c128ea136762c20e0b228a6777d9fa69e74354a32a9099bd9c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – AI Quiz Generator",
+      "description": "AI Quiz Generator works on your device: your notes are never uploaded, no accounts track content, and cookies are essential only. Read the short policy.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "19d2399f042fc028d6187e2c930efc3b8a1a4e6a51c3a000c7cfa1975608306f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d3cb428b195e688eea45415ee6da3c0a9ef80a271fe7abbe66192ae37ad53b96",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – AI Quiz Generator",
+      "description": "The terms for using AI Quiz Generator: free on-device use, paid cloud plans at $9 and $29 a month, fair use, and no warranty of fitness for a particular exam.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d741d9831b5d0aca099859b252f0825f4028f2c9b365e7902e15238c93a8acde",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c9df98f0dde5361c192c7aa5abf4d55dad299041fe5ec902ce698f0836d9a516",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "Refunds and Cancellation – AI Quiz Generator",
+      "description": "How to cancel an AI Quiz Generator plan and when a refund is given: cancel anytime, the plan runs to the end of the paid period, billing errors are refunded.",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d892e3285701d6832ae1b8ed91cd58363aa39073bc993512530d9c7622373a0b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f5e4b69ab6e656b5b3b01e05571e1fd7515ff3acdc35cdda773b9b0a6fec1223",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Notice – AI Quiz Generator",
+      "description": "AI Quiz Generator uses essential cookies only: no advertising or tracking cookies, because the quiz tool runs on your device.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Notice – AI Quiz Generator",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6317a9850d67fa275e33efd7a20687b89db31ba15647089de960db9d0eb77a15",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:af449e015bca61bf5ac5363dd7c25fcfd0b90dfa58633fbd0f4760ffe17adbc6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Request – AI Quiz Generator",
+      "description": "Ask for an AI Quiz Generator refund through the contact form: include the receipt email, the charge date and what went wrong, and the policy terms.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Request – AI Quiz Generator",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d84ad52ab9639dcad57037407396f6eb8231a9ce432d35d1623b25f38f2d84bb",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:53ff825a5582a54fc74d59317238aedf0260b04bce70bd06b71323ab01aa1dea",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Quiz Generator",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#eceee6",
+    "surface": "#ffffff",
+    "text": "#1f2923",
+    "accent": "#175e4d",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool-stage",
+      "workflow",
+      "modes-and-privacy",
+      "limitations",
+      "faq",
+      "closing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.33,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1180,
+    "colors": {
+      "background": "#eceee6",
+      "surface": "#ffffff",
+      "text": "#1f2923",
+      "accent": "#175e4d",
+      "secondary": "#f2c230",
+      "gradient": {
+        "angle": 195,
+        "from": "#d2ddd4",
+        "to": "#acc3b8"
+      },
+      "font": "'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif",
+      "headingFont": "'Bitter',Georgia,'Times New Roman',serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "cards": "",
+      "faq": "",
+      "form": "",
+      "media": "",
+      "table": "",
+      "actions": "",
+      "toast": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.1
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.6,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your notes already know the answers.",
+      "lede": "Paste your notes or open a text PDF and get an editable quiz with an answer key — free, offline, nothing uploaded."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "label": "tool-stage",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "tool-title: 一行紧凑 H1，压在黑板绿色场上，无导语、无徽章、无图片压在工具上方",
+                  "emphasis": "lead",
+                  "collapse": "stack"
+                },
+                {
+                  "type": "tool",
+                  "variant": "worksheet-card: 白色作业纸工作卡横贯内容宽度——粘贴井、文件入口、Try a sample 安静文字、一",
+                  "collapse": "stack",
+                  "capability": "make-quiz",
+                  "motion": "结果以 blank-draw 与 highlight-sweep 母题进入，prefers-reduced-motion"
+                },
+                {
+                  "type": "toast",
+                  "variant": "卡底一行 role=status 活文本：报阶段、报文件名、报错误，错误转红笔色"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "真实顺序编号，数字在左窄列与正文同字号，标题在上、一句话在下",
+                  "source": "workflow"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "不加框的成品卷子照片填满本栏，14px 墨色图注在下方左对齐",
+                  "source": "workflow"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "无框定义行：标题在上、一句正文在下，两列排布，无图标砖",
+                  "source": "modes-and-privacy"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "阅读栏 + 右侧一句 aside：诚实说明文本不足与扫描件的处理方式",
+                  "source": "limitations"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "faq",
+                  "variant": "单列问上答下，无框无底色，条目间清楚留白",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "label": "closing",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "收尾唯一一个下划线工具动词，href=#tool，可点区 ≥44px",
+                  "label": "Make a quiz from my notes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "页标题一行加一句导语，左对齐到内容边；标题下一行是月付/年付切换（默认月付）"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三张计划卡并排：Free 永久 $0、Pro（首月 $3 大字，正价 $9 划线并注明 then $9/mo）、Stud",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "分组行表：首列是行身份，推荐列以绿色微底 tint；手机重排为带标签的行卡，不横向滚动",
+                    "source": "comparison"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "单列折叠问答，无框",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "页标题一行加一句导语，左对齐"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "真实顺序编号，数字在左窄列",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "旁栏补一段规则方法的诚实说明",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无框定义行两列",
+                    "source": "what-you-get"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "阅读栏：如实列出做不到的事",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "一段站长自述，落款处直接给出联系方式链接到 /contact/",
+                    "source": "who-runs-it"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "批改桌面的照片，不加框，图注在下",
+                    "source": "who-runs-it"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "页标题一行加一句导语"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "form",
+                    "variant": "联系表单：姓名、邮箱、消息三字段 + 状态行；字段同族、可见边框、发送回执、失败保留输入",
+                    "capability": "send-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your name",
+                        "name": "name",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Your email",
+                        "name": "email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Your message",
+                        "name": "message",
+                        "required": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "旁栏：写什么、何时回信",
+                    "source": "what-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无框定义行",
+                    "source": "what-to-include"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "阅读栏：哪些请求不在此渠道处理",
+                    "source": "not-covered"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "页标题一行"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "content-stays-local"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "cloud-lane"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "accounts"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "contact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "页标题一行"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "the-service"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "plans"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "acceptable-use"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "no-warranty"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "changes"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "页标题一行"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-to-cancel"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "when-refunded"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "free-mode"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "页标题一行"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "essential"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "no-trackers"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "页标题一行"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-include"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "timing"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "form",
+                    "variant": "退款申请走同一张联系表单，状态行回报结果",
+                    "capability": "send-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your name",
+                        "name": "name",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Your email",
+                        "name": "email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Your message",
+                        "name": "message",
+                        "required": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "label": "tool-stage",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "tool-title: 一行紧凑 H1，压在黑板绿色场上，无导语、无徽章、无图片压在工具上方",
+                    "emphasis": "lead",
+                    "collapse": "stack"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "worksheet-card: 白色作业纸工作卡横贯内容宽度——粘贴井、文件入口、Try a sample 安静文字、一",
+                    "collapse": "stack",
+                    "capability": "make-quiz",
+                    "motion": "结果以 blank-draw 与 highlight-sweep 母题进入，prefers-reduced-motion"
+                  },
+                  {
+                    "type": "toast",
+                    "variant": "卡底一行 role=status 活文本：报阶段、报文件名、报错误，错误转红笔色"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "真实顺序编号，数字在左窄列与正文同字号，标题在上、一句话在下",
+                    "source": "workflow"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "不加框的成品卷子照片填满本栏，14px 墨色图注在下方左对齐",
+                    "source": "workflow"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无框定义行：标题在上、一句正文在下，两列排布，无图标砖",
+                    "source": "modes-and-privacy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "阅读栏 + 右侧一句 aside：诚实说明文本不足与扫描件的处理方式",
+                    "source": "limitations"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "单列问上答下，无框无底色，条目间清楚留白",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "label": "closing",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "收尾唯一一个下划线工具动词，href=#tool，可点区 ≥44px",
+                    "label": "Make a quiz from my notes"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "tidy-notes",
+      "title": "Tidy the pasted notes",
+      "summary": "出题前把粘贴文本修剪规整：去首尾空白、压缩多余空白，供规则引擎使用。",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "notes"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "文本只在本页内存中处理。",
+      "inputs": [
+        {
+          "id": "notes",
+          "kind": "text",
+          "label": "Paste your notes"
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Tidied notes"
+        }
+      ],
+      "states": {
+        "idle": "粘贴井为空",
+        "working": "整理文本",
+        "success": "显示整理后的字数",
+        "error": "文本为空时提示",
+        "empty": "无输入"
+      },
+      "validation": [
+        {
+          "id": "non-empty",
+          "rule": "至少一段文字",
+          "message": "Paste a few sentences first."
+        }
+      ],
+      "limits": {
+        "notes": "免费层全部本地执行。"
+      },
+      "telemetry": [
+        "task-start"
+      ]
+    },
+    {
+      "id": "send-message",
+      "title": "Send a message",
+      "summary": "把联系表单的消息经站点联系端点送达站长，表单下状态行回报发送结果。",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "消息仅用于回复来访者的邮件，不进入任何营销列表。",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "value",
+          "label": "Delivery status line"
+        }
+      ],
+      "states": {
+        "idle": "字段为空、发送按钮可用",
+        "working": "发送中",
+        "success": "状态行确认已发送并给出回复时限",
+        "error": "状态行给出失败原因并保留输入",
+        "empty": "空表单"
+      },
+      "validation": [
+        {
+          "id": "email-shape",
+          "rule": "邮箱须含 @ 与域名",
+          "message": "Add a valid email so we can reply."
+        }
+      ],
+      "limits": {
+        "notes": "平台联系端点投递。"
+      },
+      "telemetry": [
+        "cta-click"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "make-quiz",
+      "title": "Quiz from your notes",
+      "jtbd": "Turn pasted notes or the text layer of a local .txt or text-based PDF into an editable rule-based quiz of cloze and term-definition questions with an answer key that quotes each question's source excerpt, then grade the answers, retry just",
+      "inputs": [
+        {
+          "id": "notes",
+          "kind": "text",
+          "label": "Paste your notes",
+          "placeholder": "Paste the text you want a quiz from…",
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "300–2,000 words of lesson notes, a chapter or a glossary"
+          }
+        },
+        {
+          "id": "source-file",
+          "kind": "file",
+          "label": "Or open a .txt or text-based PDF",
+          "required": true
+        },
+        {
+          "id": "question-count",
+          "kind": "number",
+          "label": "Questions"
+        }
+      ],
+      "output": {
+        "label": "Editable quiz with answer key",
+        "description": "Numbered cloze and term-definition questions, each with its source excerpt under a marker-yellow highlight; automatic grading with a score, a retry-mistakes pass, a flashcard flip view and a printable"
+      },
+      "acceptance": [
+        {
+          "id": "cloze-and-key",
+          "given": {
+            "notes": "The Amazon River carries more water than any other river on Earth. Its basin covers about 40 percent of South America. The river begins high in the Peruvian Andes.",
+            "question-count": "8"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Amazon River"
+            },
+            {
+              "kind": "contains",
+              "value": "Answer key"
+            },
+            {
+              "kind": "contains",
+              "value": "Peruvian Andes"
+            }
+          ]
+        },
+        {
+          "id": "term-definition",
+          "given": {
+            "notes": "A simile is a comparison that uses the words like or as. A metaphor says one thing is another thing. Personification gives human qualities to objects.",
+            "question-count": "8"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "simile"
+            },
+            {
+              "kind": "contains",
+              "value": "comparison"
+            },
+            {
+              "kind": "contains",
+              "value": "Answer key"
+            }
+          ]
+        },
+        {
+          "id": "too-short-is-honest",
+          "given": {
+            "notes": "Hello world.",
+            "question-count": "8"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "more text"
+            },
+            {
+              "kind": "not-contains",
+              "value": "Answer key"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "生成、判分、重练、闪卡与打印全部在访客浏览器内完成，笔记与文件不出设备；免费模式如实标注 rule-based，AI 仅在已核验付费权益并经逐次同意后运行。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform",
+      "text-transform"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "d35cb5109c745f227abbcf86dba25897f7501071ee325d97155d5c1e3b973490",
+  "assetPlan": [
+    {
+      "path": "/images/marking-desk.png",
+      "subject": "A teacher's desk with printed quiz sheets and a red pen mid-mark",
+      "purpose": "",
+      "alt": "A teacher's desk with printed quiz sheets and a red marking pen",
+      "source": "https://images.pexels.com/photos/8363162/pexels-photo-8363162.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-woman-in-green-long-sleeve-shirt-sitting-at-the-table-holding-a-pencil-on-paper-8363162/",
+      "license": "pexels-license",
+      "attribution": "RDNE Stock project via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/about/",
+      "sectionId": "who-runs-it",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "caption": "Printed quiz sheets and a red pen on a teacher's desk."
+    },
+    {
+      "path": "/images/printed-quiz-sheets.png",
+      "subject": "A fresh stack of printed quiz sheets on a desk",
+      "purpose": "",
+      "alt": "A stack of freshly printed quiz sheets on a desk",
+      "source": "https://images.pexels.com/photos/51191/stack-letters-letter-handwriting-family-letters-51191.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/white-stacked-worksheets-on-table-51191/",
+      "license": "pexels-license",
+      "attribution": "Pixabay via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "workflow",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "caption": "A fresh stack of printed quiz sheets."
+    },
+    {
+      "path": "/images/entities/ai-quizzes-per-month.svg",
+      "subject": "AI quizzes per month",
+      "purpose": "",
+      "alt": "AI quizzes per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "AI quizzes per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/longest-document-per-ai-quiz.svg",
+      "subject": "Longest document per AI quiz",
+      "purpose": "",
+      "alt": "Longest document per AI quiz",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Longest document per AI quiz",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/question-types.svg",
+      "subject": "Question types",
+      "purpose": "",
+      "alt": "Question types",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Question types",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/priority-ai-generation.svg",
+      "subject": "Priority AI generation",
+      "purpose": "",
+      "alt": "Priority AI generation",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Priority AI generation",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/works-offline-after-first-load.svg",
+      "subject": "Works offline after first load",
+      "purpose": "",
+      "alt": "Works offline after first load",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Works offline after first load",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/editable-questions-and-printable-pdf.svg",
+      "subject": "Editable questions and printable PDF",
+      "purpose": "",
+      "alt": "Editable questions and printable PDF",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Editable questions and printable PDF",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#ECEEE6;--surface:#FFFFFF;--surface-alt:#F7F8F3;--text:#1F2923;--ink:#1F2923;--accent:#175E4D;--accent-deep:#0F4A3C;--accent-pressed:#0A3B2F;--on-accent:#FFFFFF;--secondary:#F2C230;--mark:#F2C230;--pen-red:#B3342B;--line:#D7DBCF;--control-line:#6F7B6E;--radius:14px;--radius-control:9px;--radius-chip:6px;--font-heading:'Bitter',Georgia,'Times New Roman',serif;--font-body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;}\nbody{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.62;}\nh1,h2,h3,h4{font-family:var(--font-heading);font-weight:700;letter-spacing:-0.01em;color:var(--ink);}\n \n.ss-hero{background:var(--accent);color:#F4F3EA;}\n.ss-hero h1{color:#F4F3EA;}\n \n.ss-tool{background:var(--surface);color:var(--ink);border-radius:var(--radius);}\n.ss-tool .ss-field-label{color:var(--ink);}\n.ss-drop{border:2px dashed #9AA79B;border-radius:var(--radius-control);background:var(--surface-alt);}\n.ss-drop:hover,.ss-drop.is-dragover{border-color:var(--accent);background:#FFFFFF;}\n \nbutton.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-control);}\nbutton.ss-primary:hover{background:var(--accent-deep);}\nbutton.ss-primary:active{background:var(--accent-pressed);}\nbutton.ss-primary[aria-disabled=\"true\"]{background:var(--accent);opacity:.45;cursor:not-allowed;}\nbutton.ss-primary:focus-visible,button.ss-secondary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--secondary);outline-offset:2px;}\nbutton.ss-secondary{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-control);}\nbutton.ss-secondary:hover{background:var(--surface-alt);}\nbutton.ss-secondary:active{background:#E4E9DD;}\n \ntextarea,input:not([type=button]):not([type=submit]):not([type=range]),select{font-family:var(--font-body);font-size:16px;color:var(--ink);background:var(--surface-alt);border:1.5px solid var(--control-line);border-radius:var(--radius-control);}\ntextarea:hover,input:not([type=button]):not([type=submit]):not([type=range]):hover,select:hover{border-color:var(--accent);background:#FFFFFF;}\ntextarea:disabled,input:disabled,select:disabled{opacity:.45;cursor:not-allowed;border-color:#9AA79B;}\nselect{appearance:none;-webkit-appearance:none;padding:.6em 2.2em .6em .8em;}\n.ss-field-select{position:relative;display:inline-flex;}\n.ss-field-select::after{content:\"\";position:absolute;right:.9em;top:50%;width:.5em;height:.5em;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none;}\n \ninput[type=range]{accent-color:var(--accent);height:44px;}\ninput[type=range]::-webkit-slider-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:2.5px solid #FFFFFF;box-shadow:0 0 0 1.5px var(--accent);}\ninput[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:2.5px solid #FFFFFF;box-shadow:0 0 0 1.5px var(--accent);}\n.range-value{font-variant-numeric:tabular-nums;}\n \n.blank{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--ink);vertical-align:baseline;}\n.mark{background:var(--mark);color:var(--ink);padding:0 .15em;border-radius:3px;}\n.mark-sweep{transform-origin:left center;animation:mark-sweep .45s cubic-bezier(.3,0,.2,1) both;}\n@keyframes mark-sweep{from{transform:scaleX(0);}to{transform:scaleX(1);}}\n.blank-draw{animation:blank-draw .4s ease-out both;}\n@keyframes blank-draw{from{transform:scaleX(.2);opacity:0;}to{transform:scaleX(1);opacity:1;}}\n.pen-note{color:var(--pen-red);font-family:var(--font-heading);}\n@media (prefers-reduced-motion:reduce){.mark-sweep,.blank-draw{animation:none;transform:none;}}\n \ntable{border-collapse:collapse;}th{border-bottom:2px solid var(--ink);}td,th{padding:.55em .75em;text-align:left;}td.num{text-align:right;font-variant-numeric:tabular-nums;}\n.toast-line{color:#F4F3EA;}\n.toast-line.is-error{color:#F2A69B;}\n \n.ss-prose{max-width:72ch;}\na{color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:2px;}\n::selection{background:var(--mark);color:var(--ink);}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "tidy-notes",
+      "send-message",
+      "make-quiz"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/printed-quiz-sheets.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Quiz Generator",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refunds and Cancellation",
+          "href": "/refunds/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Quiz Generator is an independent site and is not affiliated with any school, publisher or quiz platform. The free quiz maker runs entirely in your browser; on paid plans, AI-drafted questions process your text in the cloud only after your explicit consent."
+}

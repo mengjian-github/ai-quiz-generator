@@ -1,0 +1,52 @@
+import type { ReactNode } from "react";
+import { Faq, Points } from "@/components/Layout";
+import type { PageContent, PageSection } from "@/lib/content";
+
+export function InlineCopy({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).filter(Boolean);
+  return <>{parts.map((part, index) => {
+    if (part.startsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link) return <a key={index} href={link[2]}>{link[1]}</a>;
+    return <span key={index}>{part}</span>;
+  })}</>;
+}
+
+export function Prose({ text, className = "" }: { text: string; className?: string }) {
+  return <div className={`a-q-prose ${className}`}>
+    {text.split(/\n\s*\n/).map((paragraph, index) => <p key={index}><InlineCopy text={paragraph} /></p>)}
+  </div>;
+}
+
+export function SectionBody({ section }: { section: PageSection }) {
+  return <section id={section.id} className="a-q-section" aria-labelledby={`${section.id}-title`}>
+    <h2 id={`${section.id}-title`}>{section.title}</h2>
+    {section.body && <Prose text={section.body} />}
+    {section.items?.length ? <Points items={section.items} /> : null}
+    {section.steps?.length ? <ol className="a-q-steps">{section.steps.map((step, index) => <li key={step.title}>
+      <span className="a-q-step-number" aria-hidden="true">{index + 1}</span><div><h3>{step.title}</h3><p><InlineCopy text={step.body} /></p></div>
+    </li>)}</ol> : null}
+    {section.table ? <div className="ss-scroll a-q-table-wrap">
+      <table>
+        {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+        <thead><tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
+        <tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.cells.map((cell, cellIndex) => cellIndex === 0 ? <th key={cellIndex} scope="row"><InlineCopy text={cell} /></th> : <td key={cellIndex}><InlineCopy text={cell} /></td>)}</tr>)}</tbody>
+      </table>
+      {section.table.lastCheckedAt ? <p className="a-q-checked">Data last checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>.</p> : null}
+    </div> : null}
+  </section>;
+}
+
+export function Sections({ content, faq, faqLabel = "Questions people ask" }: { content: PageContent; faq?: { question: string; answer: string }[]; faqLabel?: string }): ReactNode {
+  return <div className="a-q-sections">
+    {content.sections.map((section) => <SectionBody key={section.id} section={section} />)}
+    {faq?.length ? <section id="faq" className="a-q-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">{faqLabel}</h2>
+      <Faq items={faq} />
+    </section> : null}
+  </div>;
+}
+
+export function PageLinks({ content }: { content: PageContent }) {
+  return <nav className="a-q-page-index" aria-label="On this page"><ol>{content.sections.map((section) => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol></nav>;
+}
