@@ -485,6 +485,7 @@ export async function handleApi(request, env, ctx) {
 
     // ----- contact -----
     if (method === "POST" && path === "/api/_site/contact") {
+      if (!env.DB) return fail("storage_unavailable", 503);
       if (await rateLimit(env, "contact:" + clientIp(request), 5, 3600000)) return fail("rate_limited", 429);
       let body;
       try { body = await request.json(); } catch { return fail("invalid_payload", 400); }
@@ -500,13 +501,18 @@ export async function handleApi(request, env, ctx) {
         const existing = await env.DB.prepare("SELECT id FROM shipsite_contact_messages WHERE idempotency_key_hash = ?").bind(keyHash).first();
         if (existing) return json({ ok: true, id: existing.id, deduped: true });
       }
-      const id = randomId();
+      // The inbox contract: one row per message with id "msg_" + 16 hex, the
+      // page the visitor wrote from, and the message itself as payload JSON.
+      const bytes = crypto.getRandomValues(new Uint8Array(8));
+      const id = "msg_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+      const payload = JSON.stringify({ name: name || "", email, message });
+      const formPath = typeof body?.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 256) : "/contact/";
       const result = await env.DB.prepare(
-        `INSERT INTO shipsite_contact_messages(id, name, email, message, idempotency_key_hash, created_at)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-      ).bind(id, name || "visitor", email, message, keyHash, nowIso()).run();
+        `INSERT INTO shipsite_contact_messages(id, path, payload, name, email, message, idempotency_key_hash, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).bind(id, formPath, payload, name || "visitor", email, message, keyHash, nowIso()).run();
       if (!result.meta.changes) return fail("duplicate_message", 409);
-      return json({ ok: true, id }, 201);
+      return json({ ok: true, stored: true, id }, 201);
     }
 
     // ----- product events (the kit's funnel/analytics beacon) -----

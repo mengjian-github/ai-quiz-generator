@@ -22,11 +22,11 @@
         },
         {
           "title": "Pro — for a teacher who quizzes every week",
-          "body": "$3 for your first month (new customers only), then $9/mo. ~~Regular price $9/mo~~. 100 AI quizzes a month, each up to 6,000 words. AI-drafted questions stay editable and keep a traceable source passage."
+          "body": "$3 for your first month (new customers only), then $9/mo. 100 AI quizzes a month, each up to 6,000 words. AI-drafted questions stay editable and keep a traceable source passage."
         },
         {
           "title": "Pro yearly — same plan, billed once a year",
-          "body": "$7.50/mo, save 17%, billed $90 yearly. The same 100 AI quizzes a month and 6,000-word documents as monthly Pro."
+          "body": "$7.50/mo, save 17%, billed $90 yearly — a year for the price of ten months. One invoice and one renewal date instead of twelve."
         },
         {
           "title": "Studio — for departments and exam-season prep",
@@ -34,7 +34,7 @@
         },
         {
           "title": "Studio yearly — the same headroom, cheaper per month",
-          "body": "$24.17/mo, save 17%, billed $290 yearly. The same 400 AI quizzes a month and 20,000-word documents as monthly Studio."
+          "body": "$24.17/mo, save 17%, billed $290 yearly — a year for the price of ten months. Same priority generation in exam season, and the allowance still resets monthly."
         }
       ]
     },
@@ -94,17 +94,12 @@
           }
         ]
       }
-    },
-    {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "The terms behind the cards."
     }
   ],
   "faq": [
     {
       "question": "What exactly does the $3 first month apply to?",
-      "answer": "It is Pro's first month for new customers, once per customer. After that month the plan renews at $9/mo unless you cancel, and the $3 price does not return on a later purchase."
+      "answer": "It is Pro's first month for new customers, once per customer. Cancel before it ends and you are never billed the regular monthly price, and the intro price does not return on a later purchase."
     },
     {
       "question": "What counts as one AI quiz?",
@@ -179,7 +174,7 @@
             "name": "What exactly does the $3 first month apply to?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It is Pro's first month for new customers, once per customer. After that month the plan renews at $9/mo unless you cancel."
+              "text": "It is Pro's first month for new customers, once per customer. Cancel before it ends and you are never billed the regular monthly price, and the intro price does not return on a later purchase."
             }
           },
           {

@@ -161,7 +161,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
           <textarea id={`${toolId}-notes`} ref={notesRef} data-tool-input="notes" value={notes} onChange={(event) => { setNotes(event.target.value); setFile(null); setError(""); if (stage === "error") setStage("idle"); }} placeholder="Paste your notes here…" rows={6} aria-describedby={`${toolId}-notes-hint`} />
           <div className="quiz-field-under"><span id={`${toolId}-notes-hint`}>{t.pasteHint}</span><button className="quiet-action" type="button" data-shipsite-example data-shipsite-example-credit="Original sample text © AI Quiz Generator" onClick={() => { setNotes(SAMPLE); setFile(null); setError(""); setStage("idle"); }}>{t.sample}</button></div>
         </div>
-        <div className={`quiz-file-field${dragging ? " is-dragging" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); chooseFile(event.dataTransfer.files[0] ?? null); }}>
+        <div className={`quiz-file-field${file ? " is-ready" : ""}${dragging ? " is-dragging" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); chooseFile(event.dataTransfer.files[0] ?? null); }}>
           <input ref={fileRef} className="quiz-file-input" data-tool-input="source-file" type="file" accept=".txt,.md,.markdown,.pdf,text/plain,text/markdown,application/pdf" aria-label={t.chooseFile} onChange={(event) => chooseFile(event.target.files?.[0] ?? null)} />
           <svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <button className="secondary-button" type="button" onClick={() => fileRef.current?.click()}>{file ? t.replaceFile : t.chooseFile}</button>
@@ -178,7 +178,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
         </div>
       </details>
       <div className="quiz-run-row">
-        <button type="button" className="primary-button quiz-primary" data-action="generate" data-jtbd-action="make" aria-disabled={!ready || stage === "working"} aria-busy={stage === "working"} onClick={run}>{stage === "working" ? t.making : ready ? t.makeQuiz : t.addInput}</button>
+        <button type="button" className={`primary-button quiz-primary${ready ? "" : " quiz-primary-idle"}`} data-action="generate" data-jtbd-action="make" aria-disabled={!ready || stage === "working"} aria-busy={stage === "working"} onClick={run}>{stage === "working" ? t.making : ready ? t.makeQuiz : t.addInput}</button>
         <span className="quiz-privacy"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v10H5z" fill="none" stroke="currentColor" strokeWidth="1.7" /></svg>{t.localOnly}</span>
       </div>
       {stage === "working" && <div className="quiz-working" role="status"><span>{phase}</span><div className="quiz-progress" role="progressbar" aria-label={t.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={phase === t.readingFile ? 30 : phase === t.findingPassages ? 60 : 85}><span style={{ width: phase === t.readingFile ? "30%" : phase === t.findingPassages ? "60%" : "85%" }} /></div></div>}
