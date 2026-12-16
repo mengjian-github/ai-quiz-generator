@@ -5,6 +5,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
+import PdfQuizGeneratorPage from "./PdfQuizGeneratorPage";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
 import { CookiesPage } from "./LegalPage";
@@ -26,6 +27,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/pdf-quiz-generator/": PdfQuizGeneratorPage,
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

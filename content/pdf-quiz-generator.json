@@ -1,0 +1,86 @@
+{
+  "title": "PDF Quiz Generator – Make a Quiz from a PDF, Free & Offline",
+  "description": "Turn a text-based PDF into an editable quiz right in your browser — no upload, no account. Cloze and term-definition questions, answer keys, printable PDF.",
+  "h1": "PDF Quiz Generator – Free, Offline, No Upload",
+  "heroText": "Drop in a text-based PDF and get an editable quiz in minutes — entirely in your browser. Nothing is uploaded, no account is needed, and after the page loads you can even go offline and keep working.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Turn your PDF into a quiz",
+      "body": "Choose a text-based PDF, a TXT file, or paste your notes, then hit 'Try a sample' first if you want to see the output before using your own material. Everything — parsing, question generation, grading — happens on your device. The questions are produced by rule-based generation, not AI: sentences and term pairs found in your document become cloze and term-definition questions you can edit before using them."
+    },
+    {
+      "id": "questions",
+      "title": "Questions you can check against the source",
+      "body": "Each question comes with the exact excerpt from your PDF it was built from, so you can verify every answer at a glance. Both types stay fully editable.",
+      "items": [
+        {
+          "title": "Cloze questions",
+          "body": "Key terms are blanked out of sentences from your document — fill in the missing word from context."
+        },
+        {
+          "title": "Term-definition questions",
+          "body": "Where your PDF pairs a term with its definition, the tool builds a matching question from that pair."
+        }
+      ]
+    },
+    {
+      "id": "text-layer-check",
+      "title": "The text-layer check",
+      "body": "The tool reads only the text layer of a PDF — the selectable text underneath the visuals. If a document yields too little text to build questions from, it tells you specifically what is wrong (for example, that the pages contain no selectable text) rather than failing silently."
+    },
+    {
+      "id": "scanned-pdfs",
+      "title": "Scanned PDFs: what to do instead",
+      "body": "A scanned PDF is a photograph of paper wrapped in a PDF file — it has no text layer, only pixels. This browser tool does no OCR, so it cannot extract questions from one. To use it here, run your scan through OCR software first to produce a text-based PDF or TXT file, or paste the recognized text directly into the input area."
+    },
+    {
+      "id": "practice-loop",
+      "title": "From quiz to practice",
+      "body": "Generating the questions is only the start. Answer them right on the page and the tool grades automatically, with feedback on each question. Mistakes are not the end: retry just the ones you missed, or flip the same content into flashcards for spaced review.",
+      "items": [
+        {
+          "title": "Automatic grading with per-question feedback",
+          "body": "Each answer is checked on the spot against the answer key built from your document."
+        },
+        {
+          "title": "Retry mistakes only",
+          "body": "Drill the questions you got wrong instead of repeating the whole set."
+        },
+        {
+          "title": "Flashcards",
+          "body": "Turn the terms and definitions from your PDF into cards for later review."
+        }
+      ]
+    },
+    {
+      "id": "print",
+      "title": "Printable PDF with a separate answer key",
+      "body": "Export a clean printable PDF of the quiz for handouts or exams, with the answer key generated as a separate document — students get the questions, you keep the answers, each with its source excerpt."
+    },
+    {
+      "id": "free-offline",
+      "title": "Free, offline, and yours to verify",
+      "body": "Every local feature on this page — parsing, generation, grading, flashcards and printing — is permanently free. After the first load, the whole workflow runs with zero network requests, so you can switch off your connection and confirm it yourself. Questions said to be \"AI\" on other pages are a separate paid service; here the output is honestly rule-based. If you later want AI-drafted questions from the same documents, see [pricing](/pricing/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use a scanned PDF?",
+      "answer": "No. This tool does no OCR in the browser, and a scanned PDF is just images with no text layer to read. Run it through OCR software first, then load the resulting text-based PDF, or paste the text in directly."
+    },
+    {
+      "question": "Does my PDF get uploaded anywhere?",
+      "answer": "Never. Parsing and question generation happen entirely on your device, there is no account, and after the first load the page makes zero network requests — you can verify this by disconnecting and continuing to work."
+    },
+    {
+      "question": "What does the free mode include compared with paid AI generation?",
+      "answer": "Everything on this page is free forever: rule-based cloze and term-definition questions, grading, mistake retry, flashcards and printing. Paid plans add AI-drafted questions with richer formats and explanations — the details are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Are there limits on text or file size?",
+      "answer": "The tool needs a usable text layer and simply tells you when a document has too little text to build questions from. Beyond that, work with as much material as your device handles comfortably — there is no upload, so there is no upload limit either."
+    }
+  ]
+}

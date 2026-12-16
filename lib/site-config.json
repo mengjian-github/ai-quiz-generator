@@ -266,6 +266,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/pdf-quiz-generator/",
+      "contentKey": "pdf-quiz-generator",
+      "role": "tool_variant",
+      "title": "PDF Quiz Generator – Make a Quiz from a PDF, Free & Offline",
+      "description": "Turn a text-based PDF into an editable quiz right in your browser — no upload, no account. Cloze and term-definition questions, answer keys, printable PDF.",
+      "index": true,
+      "navLabel": "PDF Quiz Generator",
+      "lastModified": "2026-12-16",
+      "canonical": "/pdf-quiz-generator/"
     }
   ],
   "nav": [
@@ -276,6 +287,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "PDF Quiz Generator",
+      "href": "/pdf-quiz-generator/"
     }
   ],
   "navGroups": [],

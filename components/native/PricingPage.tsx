@@ -33,6 +33,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <div className="a-q-sections">
             <section id="plans" className="a-q-section" aria-labelledby="plans-title">
               <h2 id="plans-title">{plans.title}</h2>
+              <Prose text={plans.body ?? ""} />
               <div className="a-q-plans">
                 {plans.items?.map((item) => (
                   <article key={item.title} className="a-q-plan-card" data-plan={PLAN_LIMITS[item.title] ?? undefined}>
@@ -63,6 +64,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               <h2>Start with the free quiz maker</h2>
               <p>The whole local loop costs nothing and needs no account — every paid plan is only about the AI drafts on top of it.</p>
               <a className="a-q-button a-q-button-primary" href="/">Open the quiz generator</a>
+              <p>Have a PDF instead of pasted notes? The <a href="/pdf-quiz-generator/">PDF quiz generator</a> makes the same quiz straight from the file.</p>
             </section>
           </div>
         </div>

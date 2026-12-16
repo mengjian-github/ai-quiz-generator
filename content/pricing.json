@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Prices in USD. Monthly and yearly sit side by side; every paid plan renews until you cancel. Checkout is handled by Stripe — secure checkout, cancel anytime.",
+      "body": "Prices in USD. Monthly and yearly sit side by side; every paid plan renews until you cancel. Checkout is handled by Stripe — secure checkout, cancel anytime. Working from PDFs rather than pasted notes? The [PDF quiz generator](/pdf-quiz-generator/) makes the same quiz straight from the file, free.",
       "items": [
         {
           "title": "Free — for trying it and for students",
