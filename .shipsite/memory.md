@@ -8,7 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-16 · Keep this site's existing question-generation and export methods, and present the plans clearly while fixing the first screen and input/file issues. — owner's words: "保留原有出题和导出方式，清楚呈现套餐。" — examples, not rules: 输入与文件操作重叠; 长文件名; 答案视图 — why: The operator wants the repair round to stay within the prepared proposal without changing how the site generates quizzes, exports, or sells. (from owner)
+- 2026-12-16 · This round delivers only a preview and waits for human acceptance before anything is published or automated. — owner's words: "只生成预览，等待人工验收，不发布，不调整自动化。" — why: The operator explicitly holds the release until they review it. (from owner)
 
 ## Never do
 _(none yet)_

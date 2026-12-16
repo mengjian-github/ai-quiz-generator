@@ -65,7 +65,7 @@
     {
       "id": "offline-works",
       "title": "Offline quiz making: why it works with no connection",
-      "body": "After the first page load, the whole free loop — reading your file, writing questions, editing, grading, flashcards and printing — runs in your browser with no network requests. Turn off Wi-Fi mid-quiz and nothing is lost. Most online quiz makers upload your material to a server before they generate anything, so they stop when the connection does; this offline quiz maker keeps working on a plane, in a basement classroom or on a spotty school network, and you can verify it yourself by disconnecting."
+      "body": "After the first page load, the whole free loop — reading your file, writing questions, editing, grading, flashcards and printing — runs in your browser with no network requests. Turn off Wi-Fi mid-quiz and nothing is lost. No account, no uploads, your notes never leave your device — most online quiz makers stop when the connection does, while this offline quiz maker keeps working on a plane, in a basement classroom or on a spotty school network, and you can verify it yourself by disconnecting."
     },
     {
       "id": "nothing-leaves-device",
