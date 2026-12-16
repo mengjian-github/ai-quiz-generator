@@ -1,3 +1,4 @@
+import { Plans } from "@/components/Layout";
 import { Prose, SectionBody, InlineCopy } from "./ContentBlocks";
 import { SiteHeader, SiteFooter, SkipLink } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
@@ -17,7 +18,22 @@ const PLAN_LIMITS: Record<string, string> = {
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const plans = content.sections[0];
   const rest = content.sections.slice(1);
-  const comparison = rest.find((s) => s.table);
+  const source = rest.find((s) => s.table);
+  const table = source?.table;
+  const studio: Record<string, string> = {
+    "AI quizzes per month": "400",
+    "Longest document per AI quiz": "20,000 words",
+    "Question types": "AI-drafted types with written explanations",
+    "Priority AI generation": "Yes",
+    "Works offline after first load": "Yes",
+    "Editable questions and printable PDF": "Yes",
+  };
+  const comparison = source && table && table.columns[0] === "Free"
+    ? { ...source, table: {
+        ...table, columns: ["Feature", ...table.columns],
+        rows: table.rows.map(row => row.cells.length === table.columns.length
+          ? { ...row, cells: [...row.cells, studio[row.cells[0]] ?? "—"] } : row),
+      } } : source;
   const remaining = rest.filter((s) => !s.table && s.id !== "faq");
   return (
     <>
@@ -33,17 +49,30 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <div className="a-q-sections">
             <section id="plans" className="a-q-section" aria-labelledby="plans-title">
               <h2 id="plans-title">{plans.title}</h2>
-              <Prose text={plans.body ?? ""} />
-              <div className="a-q-plans">
-                {plans.items?.map((item) => (
-                  <article key={item.title} className="a-q-plan-card" data-plan={PLAN_LIMITS[item.title] ?? undefined}>
-                    <h3>{item.title.split(" — ")[0]}</h3>
-                    <p className="a-q-plan-for">{item.title.split(" — ").slice(1).join(" — ")}</p>
-                    <Prose text={item.body ?? ""} className="a-q-plan-body" />
-                  </article>
-                ))}
-              </div>
-              <p className="a-q-muted">Sales are not open yet. When checkout goes live, every plan on this page buys exactly the price written here. Questions in the meantime? The <a href="/contact/">contact form</a> reaches us.</p>
+<p>Local quizzes are free. Paid plans are coming soon.</p>
+              <Plans periods={{ month: "Monthly", year: "Yearly" }}>
+                {plans.items?.map((item) => {
+                  const id = PLAN_LIMITS[item.title];
+                  const annual = id?.endsWith("-annual");
+                  const intro = id === "pro";
+                  const name = item.title.split(" — ")[0].replace(" yearly", "");
+                  const copy = item.body ?? "";
+                  const amount = intro ? copy.match(/then (\$[\d.]+)\/mo/)?.[1] : copy.match(/^\$\d+(?:\.\d+)?/)?.[0];
+                  const terms = intro || annual ? copy.split(". ").at(0) : undefined;
+                  const description = terms ? copy.slice(terms.length + 2) : copy.replace(/^\$\d+(?:\/mo)?\. /, "");
+                  return (
+                    <article key={item.title} className="ss-plan" data-plan={id} data-billing={id === "free" ? undefined : annual ? "year" : "month"}>
+                      <h3>{name}</h3>
+                      <p className="ss-plan-price"><span className="ss-plan-amount">{amount}</span><span className="ss-plan-period">{id === "free" ? "forever" : annual ? "/ month equivalent" : "/ month"}</span></p>
+                      <p className="plan-terms">{terms ? (annual ? terms.replace(/^\$\d+(?:\.\d+)?\/mo, /, "") : terms) : item.title.split(" — ")[1]}</p>
+                      <Prose text={description} />
+                      {id === "free" ? <a href="/" className="a-q-button a-q-button-primary">Make a free quiz</a> : <span className="plan-state">Coming soon</span>}
+                    </article>
+                  );
+                })}
+              </Plans>
+              <Prose text={(plans.body ?? "").replace("Monthly and yearly sit side by side;", "Choose monthly or yearly billing above.").replace("every paid plan", "Every paid plan")} />
+              <p className="a-q-muted">Questions about the plans? The <a href="/contact/">contact form</a> reaches us.</p>
             </section>
             {comparison ? <SectionBody section={comparison} /> : null}
             {remaining.map((section) => <SectionBody key={section.id} section={section} />)}

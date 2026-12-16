@@ -1,4 +1,4 @@
-import { QuizTool } from "./QuizTool";
+import { QuizTool, SampleLink } from "./QuizTool";
 import { Sections, Prose, PageLinks } from "./ContentBlocks";
 import { SiteHeader, SiteFooter, SkipLink } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -13,14 +13,15 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <main id="main">
         <section className="a-q-hero" aria-labelledby="page-title">
           <h1 id="page-title">{content.h1}</h1>
-          <div id="quiz" className="a-q-tool-slot">
+          <div className="a-q-tool-slot">
             <QuizTool strings={strings} />
           </div>
-          <div className="a-q-hero-intro">
+        </section>
+        <section className="a-q-hero-intro" aria-label="Quiz example">
             <Prose text={content.heroText} />
             <p className="a-q-hero-links">
               {content.ctas.map((cta) => (
-                <a key={cta.href} href={cta.href} className={cta.primary ? "a-q-cta-strong" : undefined}>{cta.label}</a>
+                cta.primary && cta.href === "/" ? <SampleLink key={cta.href} label={cta.label} /> : <a key={cta.href} href={cta.href}>{cta.label}</a>
               ))}
             </p>
             <figure className="a-q-example-figure">
@@ -31,7 +32,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 <p className="quiz-source"><span className="quiz-source-label">From your notes</span><mark>“Mitochondria generate most of the cell&apos;s supply of ATP, used as chemical energy.”</mark></p>
               </div>
             </figure>
-          </div>
         </section>
         <div className="a-q-container">
           <PageLinks content={content} />

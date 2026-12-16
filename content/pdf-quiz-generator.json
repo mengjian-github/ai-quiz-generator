@@ -61,7 +61,7 @@
     },
     {
       "id": "free-offline",
-      "title": "Free, offline, and yours to verify",
+      "title": "Your PDF stays on your device — no upload, no account",
       "body": "Every local feature on this page — parsing, generation, grading, flashcards and printing — is permanently free. After the first load, the whole workflow runs with zero network requests, so you can switch off your connection and confirm it yourself. Questions said to be \"AI\" on other pages are a separate paid service; here the output is honestly rule-based. If you later want AI-drafted questions from the same documents, see [pricing](/pricing/)."
     }
   ],

@@ -46,7 +46,7 @@ function keywords(sentence: string): string[] {
   // strongest cloze answers: they name one thing, so blank the whole phrase.
   const phrase = /\b[A-Z][a-zA-Z0-9'-]+(?:\s+(?:of\s+|the\s+)?[A-Z][a-zA-Z0-9'-]+)+\b/g;
   for (const match of sentence.matchAll(phrase)) {
-    const text = match[0].replace(/\s+/g, " ").trim();
+    const text = match[0].replace(/\s+/g, " ").replace(/^(?:The|Its|Their|Your|Our|His|Her|This|That) /, "").trim();
     if (text.length > 64 || STOP_WORDS.has(text.toLocaleLowerCase())) continue;
     candidates.push({ word: text, score: 40 + Math.min(text.length, 20), index: match.index ?? 0 });
   }
@@ -55,7 +55,9 @@ function keywords(sentence: string): string[] {
     const lower = bare.toLocaleLowerCase();
     if (bare.length < 5 || STOP_WORDS.has(lower) || /^\d+$/.test(bare)) return;
     let score = Math.min(bare.length, 14);
-    if (index > 0 && /^[A-Z]/.test(bare)) score += 12;
+    if (/^[A-Z]/.test(bare)) score += index > 0 ? 12 : 8;
+    if (/(?:ed|ing|ly)$/i.test(bare)) score -= 7;
+    if (/^(?:underneath|above|around|below|before|between|through|without|inside|outside|across|beyond|against|while|although|among|along|including|within)$/i.test(bare)) return;
     if (/\d/.test(bare)) score += 2;
     candidates.push({ word: bare, score, index });
   });
@@ -113,7 +115,7 @@ function makeDefinition(sentence: string, usedAnswers: Set<string>): QuizQuestio
   const answer = properTerm(match[1]);
   const normalized = answer.toLocaleLowerCase();
   if (answer.length < 3 || answer.length > 64 || usedAnswers.has(normalized)) return null;
-  if (/^(?:it|this|that|there|these|they|he|she|we|you|i)$/i.test(answer)) return null;
+  if (STOP_WORDS.has(normalized) || /^(?:its|their|my|your|our|his|her|these|those|this|that|there|it)\b/i.test(match[1].trim())) return null;
   usedAnswers.add(normalized);
   return {
     id: "",

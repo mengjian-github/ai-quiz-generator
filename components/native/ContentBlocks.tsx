@@ -22,7 +22,7 @@ export function SectionBody({ section }: { section: PageSection }) {
   return <section id={section.id} className="a-q-section" aria-labelledby={`${section.id}-title`}>
     <h2 id={`${section.id}-title`}>{section.title}</h2>
     {section.body && <Prose text={section.body} />}
-    {section.items?.length ? <Points items={section.items} /> : null}
+    {section.items?.length ? <Points items={section.items.map(item => ({ title: item.title, text: item.body }))} /> : null}
     {section.steps?.length ? <ol className="a-q-steps">{section.steps.map((step, index) => <li key={step.title}>
       <span className="a-q-step-number" aria-hidden="true">{index + 1}</span><div><h3>{step.title}</h3><p><InlineCopy text={step.body} /></p></div>
     </li>)}</ol> : null}
@@ -30,17 +30,17 @@ export function SectionBody({ section }: { section: PageSection }) {
       <table>
         {section.table.caption ? <caption>{section.table.caption}</caption> : null}
         <thead><tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
-        <tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.cells.map((cell, cellIndex) => cellIndex === 0 ? <th key={cellIndex} scope="row"><InlineCopy text={cell} /></th> : <td key={cellIndex}><InlineCopy text={cell} /></td>)}</tr>)}</tbody>
+        <tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.cells.map((cell, cellIndex) => cellIndex === 0 ? <th key={cellIndex} scope="row"><InlineCopy text={cell} /></th> : <td key={cellIndex} data-column={section.table?.columns[cellIndex]}><InlineCopy text={cell} /></td>)}</tr>)}</tbody>
       </table>
       {section.table.lastCheckedAt ? <p className="a-q-checked">Data last checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>.</p> : null}
     </div> : null}
   </section>;
 }
 
-export function Sections({ content, faq, faqLabel = "Questions people ask" }: { content: PageContent; faq?: { question: string; answer: string }[]; faqLabel?: string }): ReactNode {
+export function Sections({ content, faq = content.faq, faqLabel = "Questions people ask" }: { content: PageContent; faq?: { question: string; answer: string }[]; faqLabel?: string }): ReactNode {
   return <div className="a-q-sections">
-    {content.sections.map((section) => <SectionBody key={section.id} section={section} />)}
-    {faq?.length ? <section id="faq" className="a-q-section" aria-labelledby="faq-title">
+    {content.sections.map((section) => section.id === "faq" && faq?.length ? <section key={section.id} id="faq" className="a-q-section" aria-labelledby="faq-title"><h2 id="faq-title">{section.title}</h2><Prose text={section.body} /><Faq items={faq} /></section> : <SectionBody key={section.id} section={section} />)}
+    {faq?.length && !content.sections.some(section => section.id === "faq") ? <section id="faq" className="a-q-section" aria-labelledby="faq-title">
       <h2 id="faq-title">{faqLabel}</h2>
       <Faq items={faq} />
     </section> : null}
