@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ToolFrame } from "@/components/Layout";
 import { generateQuiz, isAnswerCorrect, type QuizQuestion } from "@/lib/quiz-engine";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -132,6 +133,17 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
   const correctCount = questions.filter((q) => isAnswerCorrect(q, answers[q.id] ?? "")).length;
   const unanswered = questions.filter((q) => !(answers[q.id] ?? "").trim()).length;
 
+  const lastQuestion = current === activeQuestions.length - 1;
+  function showQuestion(index: number) {
+    setCurrent(index);
+    setEditing(false);
+    setRevealed(false);
+    requestAnimationFrame(() => {
+      const card = resultRef.current?.querySelector<HTMLElement>(".quiz-card");
+      if (card && card.getBoundingClientRect().top < 74) card.scrollIntoView({ block: "start" });
+    });
+  }
+
   const download = async () => {
     setPdfBusy(true); setError("");
     try { await makePdf(questions, t.pdfTitle, t.pdfAnswerKey, t.pdfName); }
@@ -141,8 +153,10 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
   const retryMistakes = () => {
     const wrong = questions.filter((q) => !isAnswerCorrect(q, answers[q.id] ?? "")).map((q) => q.id);
     const ids = wrong.length ? wrong : questions.map((q) => q.id);
-    ids.forEach((id) => { answers[id] = ""; });
-    setAnswers({ ...answers }); setActiveIds(ids); setCurrent(0); setGraded(false); setTab("quiz");
+    const remaining = { ...answers };
+    ids.forEach((id) => { remaining[id] = ""; });
+    setEditing(false);
+    setAnswers(remaining); setActiveIds(ids); setCurrent(0); setGraded(false); setTab("quiz");
   };
 
   const toolState: "idle" | "working" | "success" | "error" = stage === "result" ? "success" : stage;
@@ -193,24 +207,42 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
       {questions.length > 0 && stage !== "working" && <div className="quiz-result" data-tool-output data-output={`${questions.length}-questions`} ref={resultRef}>
         <div className="quiz-result-heading"><div><span className="quiz-result-kicker">{t.questionsReady.replace("{count}", String(questions.length))}</span><h3>{t.resultTitle}</h3></div><span>{t.sourceWords.replace("{count}", sourceWords.toLocaleString())}</span></div>
         <div className="quiz-result-actions" role="group" aria-label={t.resultTitle}>
-          <div className="quiz-tabs">{(["quiz", "answers", "cards"] as Tab[]).map((value) => <button key={value} type="button" data-tab={value} aria-current={tab === value ? "true" : undefined} onClick={() => { setTab(value); setRevealed(false); }}>{value === "quiz" ? t.quizTab : value === "answers" ? t.answersTab : t.cardsTab}</button>)}</div>
+          <div className="quiz-tabs">{(["quiz", "answers", "cards"] as Tab[]).map((value) => <button key={value} type="button" data-tab={value} aria-current={tab === value ? "true" : undefined} onClick={() => { setTab(value); setEditing(false); setRevealed(false); }}>{value === "quiz" ? t.quizTab : value === "answers" ? t.answersTab : t.cardsTab}</button>)}</div>
           <button className="secondary-button" type="button" data-export="pdf" aria-busy={pdfBusy} onClick={download}>{pdfBusy ? t.preparingPdf : t.downloadPdf}</button>
         </div>
 
         {question && <div className="quiz-card" hidden={tab !== "quiz"}>
           <div className="quiz-card-meta"><span>{t.questionOf.replace("{current}", String(current + 1)).replace("{total}", String(activeQuestions.length))}</span><span>{question.type === "cloze" ? t.typeCloze : t.typeDefinition}</span></div>
-          {editing ? <div className="quiz-edit-fields"><label>{t.editPrompt}<textarea value={question.prompt} rows={3} onChange={(event) => setQuestions(questions.map((q) => q.id === question.id ? { ...q, prompt: event.target.value } : q))} /></label><label>{t.editAnswer}<input value={question.answer} onChange={(event) => setQuestions(questions.map((q) => q.id === question.id ? { ...q, answer: event.target.value, acceptedAnswers: [event.target.value] } : q))} /></label></div> : <p className="quiz-question">{question.prompt}</p>}
+          {editing ? <div className="quiz-edit-fields"><label>{t.editPrompt}<textarea value={question.prompt} rows={3} onChange={(event) => setQuestions(questions.map((q) => q.id === question.id ? { ...q, prompt: event.target.value } : q))} /></label><label>{t.editAnswer}<input value={question.answer} onChange={(event) => setQuestions(questions.map((q) => q.id === question.id ? { ...q, answer: event.target.value, acceptedAnswers: [event.target.value] } : q))} /></label></div> : <p className="quiz-question" aria-live="polite">{question.prompt}</p>}
           <label className="quiz-answer-label">{t.yourAnswer}<input data-answer={question.id} value={answers[question.id] ?? ""} onChange={(event) => setAnswers({ ...answers, [question.id]: event.target.value })} placeholder={t.answerPlaceholder} autoComplete="off" /></label>
           {graded && <p className={`quiz-answer-state ${isAnswerCorrect(question, answers[question.id] ?? "") ? "is-correct" : "is-wrong"}`}>{!(answers[question.id] ?? "").trim() ? t.incomplete : isAnswerCorrect(question, answers[question.id] ?? "") ? t.correct : t.incorrect}</p>}
-          <div className="quiz-source"><span className="quiz-source-label">{t.source}</span><mark>{question.source}</mark></div>
-          <div className="quiz-card-footer"><button type="button" className="quiet-action" onClick={() => setEditing(!editing)}>{editing ? t.saveEdit : t.edit}</button><div><button type="button" className="icon-button" aria-label={t.previous} disabled={current === 0} onClick={() => setCurrent(Math.max(0, current - 1))}>←</button><button type="button" className="icon-button" aria-label={t.next} disabled={current >= activeQuestions.length - 1} onClick={() => setCurrent(Math.min(activeQuestions.length - 1, current + 1))}>→</button></div></div>
+          <details key={question.id} className="quiz-hint" open={graded}>
+            <summary>{graded ? t.source : "Hint: see the source passage"}</summary>
+            <p className="quiz-source"><mark>{question.source}</mark></p>
+          </details>
+          <div className="quiz-card-footer">
+            <button type="button" className="quiet-action" onClick={() => setEditing(!editing)}>{editing ? t.saveEdit : t.edit}</button>
+            <div>
+              <button type="button" className="icon-button" aria-label={t.previous} disabled={current === 0} onClick={() => showQuestion(current - 1)}>←</button>
+              {!lastQuestion && <button type="button" className="primary-button quiz-next" aria-label={t.next} onClick={() => showQuestion(current + 1)}>{t.next}<span aria-hidden="true">→</span></button>}
+              {lastQuestion && !graded && <button type="button" className="primary-button quiz-next" data-action="grade" onClick={() => setGraded(true)}>{t.checkAnswers}</button>}
+            </div>
+          </div>
         </div>}
 
         {<ol className="answer-key" hidden={tab !== "answers"}>{questions.map((q, index) => <li key={q.id}><div><strong>{q.prompt}</strong><p>{t.answer}: <b>{q.answer}</b></p><details><summary>{t.source}</summary><p>{q.source}</p></details></div><span aria-hidden="true">{index + 1}</span></li>)}</ol>}
         {<div className="flashcard-wrap" hidden={tab !== "cards"}><button type="button" className={`flashcard${revealed ? " is-revealed" : ""}`} onClick={() => setRevealed(!revealed)}><span>{t.questionOf.replace("{current}", String(current + 1)).replace("{total}", String(activeQuestions.length))}</span><strong>{revealed ? question.answer : question.prompt}</strong>{!revealed && <small>{t.flashcardFront}</small>}<u>{revealed ? t.hideAnswer : t.reveal}</u></button><div className="flashcard-nav"><button type="button" className="icon-button" aria-label={t.previous} disabled={current === 0} onClick={() => { setCurrent(Math.max(0, current - 1)); setRevealed(false); }}>←</button><button type="button" className="icon-button" aria-label={t.next} disabled={current >= activeQuestions.length - 1} onClick={() => { setCurrent(Math.min(activeQuestions.length - 1, current + 1)); setRevealed(false); }}>→</button></div></div>}
-        {tab === "quiz" && <div className="quiz-grade-row"><div><button type="button" className="primary-button" data-action="grade" onClick={() => setGraded(true)}>{t.checkAnswers}</button>{graded && <button type="button" className="quiet-action" onClick={retryMistakes}>{t.retryMistakes}</button>}</div>{graded && <p role="status"><strong>{t.checkedScore.replace("{correct}", String(correctCount)).replace("{total}", String(questions.length))}</strong>{unanswered > 0 && <span> {t.unanswered.replace("{count}", String(unanswered))}</span>}</p>}</div>}
+        {tab === "quiz" && <div className="quiz-grade-row"><div>{!lastQuestion && !graded && <button type="button" className="quiet-action" data-action="grade" onClick={() => setGraded(true)}>{t.checkAnswers}</button>}{graded && <button type="button" className="quiet-action" onClick={retryMistakes}>{correctCount === questions.length ? t.retryAll : t.retryMistakes}</button>}</div>{graded && <p role="status"><strong>{t.checkedScore.replace("{correct}", String(correctCount)).replace("{total}", String(questions.length))}</strong>{unanswered > 0 && <span> {t.unanswered.replace("{count}", String(unanswered))}</span>}</p>}</div>}
         <details className="quiz-more"><summary>{t.moreOptions}</summary><div className="quiz-more-row"><button type="button" className="quiet-action" onClick={() => window.print()}>{t.print}</button><button type="button" className="quiet-action" onClick={() => { setQuestions([]); setNotes(""); setFile(null); setAnswers({}); setGraded(false); setStage("idle"); setError(""); notesRef.current?.focus(); }}>{t.startOver}</button></div></details>
       </div>}
+      {questions.length > 0 && stage !== "working" && createPortal(<article className="quiz-print">
+        <h2>{t.pdfTitle}</h2>
+        <ol>{questions.map(q => <li key={q.id}><div>{q.prompt}</div><div className="quiz-print-line" /></li>)}</ol>
+        <section>
+          <h2>{t.pdfAnswerKey}</h2>
+          <ol>{questions.map(q => <li key={q.id}><strong>{q.answer}</strong><p>{t.source} · {q.source}</p></li>)}</ol>
+        </section>
+      </article>, document.body)}
         </div>
     </ToolFrame>
   );

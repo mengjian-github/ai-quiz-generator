@@ -48,5 +48,8 @@ export function Sections({ content, faq = content.faq, faqLabel = "Questions peo
 }
 
 export function PageLinks({ content }: { content: PageContent }) {
-  return <nav className="a-q-page-index" aria-label="On this page"><ol>{content.sections.map((section) => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol></nav>;
+  return <details className="a-q-page-index">
+    <summary>On this page <span>{content.sections.length} topics</span></summary>
+    <nav aria-label="On this page"><ol>{content.sections.map((section) => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol></nav>
+  </details>;
 }

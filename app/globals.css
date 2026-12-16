@@ -468,3 +468,55 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
   .a-q-contact .a-q-contact-form-col { padding: 14px; }
   .a-q-contact .a-q-contact-form-col h2 { margin-bottom: 10px; }
 }
+
+/* Keep the prompt and its answer together, with the source available on request. */
+#main .quiz-result .quiz-card { scroll-margin-top:84px; }
+#main .quiz-result .quiz-hint { margin:10px 0; color:var(--accent); font-size:15px; line-height:1.5; }
+#main .quiz-result .quiz-hint summary { cursor:pointer; font-weight:600; width:fit-content; max-width:100%; padding:10px 0; }
+#main .quiz-result .quiz-hint .quiz-source { margin:0 0 18px; overflow-wrap:anywhere; }
+#main .quiz-card-footer { flex-wrap:wrap; gap:10px; border-top:1px solid var(--line); padding-top:14px; margin-top:6px; }
+#main .quiz-card-footer > div { margin-left:auto; }
+#main .quiz-card-footer .icon-button:disabled { display:none; }
+#main .quiz-card-footer .quiz-next { gap:12px; min-width:0; min-height:48px; font-size:16px; line-height:1.4; padding:10px 22px; }
+#main .quiz-card-footer .quiz-next span { font-size:19px; line-height:1; }
+#main .quiz-grade-row { flex-direction:row; align-items:center; gap:12px; margin-block:12px; }
+#main .quiz-grade-row p { margin:0; line-height:1.5; }
+#main .quiz-grade-row .quiet-action { min-height:40px; }
+#main .a-q-page-index { margin-top:32px; background:#f8faf6; border:1px solid var(--line); padding:0 22px; color:var(--ink); }
+#main .a-q-page-index summary { font-size:17px; font-weight:700; padding-block:17px; cursor:pointer; }
+#main .a-q-page-index summary span { float:right; font-size:14px; font-weight:500; color:#435c50; }
+#main .a-q-page-index ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:26px; row-gap:0; padding-bottom:14px; }
+#main .a-q-page-index li { min-width:0; border-top:1px solid var(--line); }
+#main .a-q-page-index a { display:block; padding-block:12px; text-decoration:none; line-height:1.45; overflow-wrap:anywhere; font-size:15px; }
+#main .a-q-page-index a:hover { text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:620px) {
+  #main .quiz-card-footer > div { width:100%; margin:0; }
+  #main .quiz-card-footer .quiz-next { flex:1; padding-inline:10px; gap:8px; }
+  #main .quiz-card-footer { gap:8px; padding-top:8px; }
+  #main .quiz-card-footer > .quiet-action { padding-left:0; }
+  #main .quiz-result .quiz-hint { margin-top:8px; }
+  #main .quiz-result .quiz-question { margin:14px 0; }
+  #main .a-q-page-index ol { grid-template-columns:1fr; }
+  #main .a-q-page-index { padding:0 16px; }
+  #main .a-q-page-index summary { font-size:16px; }
+}
+@media(max-width:360px) {
+  #main .quiz-card-footer .quiz-next { font-size:15px; }
+  #main .quiz-card-footer .quiz-next span { display:none; }
+}
+
+/* Print all questions, including edits, regardless of which tab is active. */
+.quiz-print { display:none; }
+@media print {
+  /* The generated handout is a direct child of the body. Leave the normal page intact without a quiz. */
+  body:has(> .quiz-print) > :not(.quiz-print) { display:none; }
+  body:has(> .quiz-print) { margin:0; padding:0; background:white; }
+  @page quiz-paper { size:A4; margin:16mm; }
+  body > .quiz-print { display:block; page:quiz-paper; color:black; text-align:left; font:11pt/1.42 Arial,sans-serif; overflow-wrap:anywhere; }
+  body > .quiz-print h2 { font:700 17pt/1.25 Arial,sans-serif; color:black; margin:0 0 18pt; }
+  body > .quiz-print section { break-before:page; }
+  body > .quiz-print ol { display:block; margin:0; padding-left:22pt; list-style:decimal; }
+  body > .quiz-print li { display:list-item; margin:0 0 14pt; padding:0; line-height:1.42; break-inside:avoid; }
+  body > .quiz-print .quiz-print-line { width:85%; height:18pt; border-bottom:1px solid #606060; }
+  body > .quiz-print p { font-size:10pt; color:#252525; margin:3pt 0 0; line-height:1.4; text-wrap:pretty; }
+}
