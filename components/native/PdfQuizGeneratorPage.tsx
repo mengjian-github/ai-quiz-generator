@@ -34,7 +34,7 @@ export default function PdfQuizGeneratorPage({ route, content, config }: NativeR
             <Sections content={{ ...content, sections: rest }} />
             <section className="a-q-closing">
               <h2>Start with your PDF</h2>
-              <p>Everything on this page is free and stays on your device. Paid plans only add AI-drafted questions on top — the details are on the <a href="/pricing/">pricing page</a>.</p>
+              <p>Everything on this page is free and stays on your device.</p>
               <a className="a-q-button a-q-button-primary" href="#quiz">Make a quiz from your PDF</a>
             </section>
           </div>

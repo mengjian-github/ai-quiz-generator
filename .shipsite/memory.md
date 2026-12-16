@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-16 · Keep all other existing features and data, statistics, login, privacy information, actual pricing and plan status, SEO, prior changes, and automation settings; prepare a redesign preview for human acceptance and do not p — owner's words: "保留其他功能、原有数据、统计、登录、隐私说明、价格和套餐真实状态、SEO、已有改动与自动化设置。只预览，等人工验收后再上线。" — why: The operator explicitly limits the requested change to a preview and asks that existing site content and settings remain intact until human acceptance. (from owner)
 - 2026-12-16 · Keep this site's existing question-generation and export methods, and present the plans clearly while fixing the first screen and input/file issues. — owner's words: "保留原有出题和导出方式，清楚呈现套餐。" — examples, not rules: 输入与文件操作重叠; 长文件名; 答案视图 — why: The operator wants the repair round to stay within the prepared proposal without changing how the site generates quizzes, exports, or sells. (from owner)
 - 2026-12-16 · This round delivers only a preview and waits for human acceptance before anything is published or automated. — owner's words: "只生成预览，等待人工验收，不发布，不调整自动化。" — why: The operator explicitly holds the release until they review it. (from owner)
 
