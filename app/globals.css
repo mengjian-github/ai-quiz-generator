@@ -136,6 +136,10 @@ main { display: block; }
 
 /* Body sections */
 .a-q-sections { display: grid; gap: var(--space-section); padding: 0 0 var(--space-section); }
+/* Grid items keep min-content width by default, so the comparison table's
+   560px min-width would size the whole track past the viewport on phones;
+   with min-width: 0 the table-wrap's own overflow-x scroller takes over. */
+.a-q-sections > * { min-width: 0; }
 .a-q-section h2 { font-size: clamp(22px, 2.4vw, 28px); margin: 0 0 14px; }
 .a-q-prose p { margin: 0 0 12px; max-width: 64ch; }
 .a-q-prose:last-child p:last-child { margin-bottom: 0; }
@@ -145,8 +149,14 @@ main { display: block; }
 .a-q-steps h3 { font-size: 17px; margin: 4px 0 4px; }
 .a-q-steps p { margin: 0; max-width: 64ch; }
 .a-q-table-wrap { overflow-x: auto; margin-top: 14px; }
-.a-q-table-wrap table { width: 100%; min-width: 560px; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-control); font-size: 15px; }
+.a-q-table-wrap table { width: 100%; min-width: min(560px, 100%); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-control); font-size: 15px; }
 .a-q-table-wrap caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
+/* On narrow viewports the auto table layout's cell min-content still forces
+   the table past its wrap; a fixed layout lets the text wrap instead. */
+@media (max-width: 560px) {
+  .a-q-table-wrap table { table-layout: fixed; }
+  .a-q-table-wrap th, .a-q-table-wrap td { overflow-wrap: anywhere; }
+}
 .a-q-checked { font-size: 13px; color: #4A5748; margin-top: 8px; }
 .a-q-page-index { background: var(--surface-alt); border-radius: var(--radius-control); padding: 16px 20px; margin: 40px 0 0; }
 .a-q-page-index ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }

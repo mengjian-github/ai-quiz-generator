@@ -1610,6 +1610,8 @@
   },
   "analyticsTags": {
     "ga4": "G-LRMGKL3670",
+    "clarity": "ztpssws7uz",
+    "gtm": "GTM-5LJ9KDP8",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aiquizgenerator.net"
