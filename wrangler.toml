@@ -72,5 +72,5 @@ database_id = "7789246a-224f-476e-bf3a-b6d9271cbec9"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_4bb35255-bae"
-NEXT_PUBLIC_SITE_URL = "https://prj-4bb35255-bae-ai-quiz-generat.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://aiquizgenerator.net"
 SHIPSITE_ENVIRONMENT = "production"

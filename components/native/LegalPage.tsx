@@ -14,6 +14,7 @@ function LegalShell({ route, content, config }: NativeRouteProps) {
         </section>
         <div className="a-q-container a-q-legal">
           <Sections content={content} faq={content.faq} />
+          <p>Contact: <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></p>
         </div>
       </main>
       <SiteFooter config={config} route={route} />

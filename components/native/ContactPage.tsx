@@ -18,6 +18,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
             <div className="a-q-contact-form-col">
               <h2>Write to us</h2>
               <ContactForm />
+              <p>Or email <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.</p>
             </div>
             <Sections content={{ ...content, sections: content.sections.slice(0, 1) }} />
           </div>

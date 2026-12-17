@@ -53,7 +53,7 @@ export function SiteFooter({ config, locale }: ChromeProps) {
   const t = uiStringsFor(locale?.language);
   return <footer className="a-q-site-footer">
     <div className="a-q-footer-grid">
-      <div className="a-q-footer-brand"><Brand config={config} /><p>{config.footerNote}</p></div>
+      <div className="a-q-footer-brand"><Brand config={config} /><p>{config.footerNote}</p><a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></div>
       <div className="a-q-footer-groups">{(config.footerGroups ?? []).map((group) => <div key={group.title} className="a-q-footer-group"><h2>{group.title}</h2><ul>{group.links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul></div>)}</div>
     </div>
     <div className="a-q-footer-bottom"><div><span>© {new Date().getFullYear()} {config.brandName}</span><a href="https://shipsite.ai" rel="noopener noreferrer">{t.common.builtWith}</a></div></div>

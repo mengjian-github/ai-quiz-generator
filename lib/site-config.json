@@ -1,4 +1,5 @@
 {
+  "contactEmail": "hello@aiquizgenerator.net",
   "title": "AI Quiz Generator – Free, Offline, from Your Notes",
   "description": "Turn your notes, a text PDF or a TXT file into an editable quiz with an answer key, source excerpts, grading, flashcards and a printable PDF. Free and offline.",
   "brandName": "AI Quiz Generator",
@@ -1612,6 +1613,7 @@
   "analyticsTags": {
     "ga4": "G-LRMGKL3670",
     "clarity": "ztpssws7uz",
+    "cloudflare": "0f881b771c504d79b11f8064c5ed75b8",
     "gtm": "GTM-5LJ9KDP8",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
