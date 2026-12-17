@@ -523,3 +523,6 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
   body > .quiz-print .quiz-print-line { width:85%; height:18pt; border-bottom:1px solid #606060; }
   body > .quiz-print p { font-size:10pt; color:#252525; margin:3pt 0 0; line-height:1.4; text-wrap:pretty; }
 }
+
+/* Balance short reading blocks independently of the plan grid. */
+.a-q-balanced :is(.a-q-prose, .a-q-closing) p { text-wrap: balance; }

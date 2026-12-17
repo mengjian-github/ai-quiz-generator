@@ -40,7 +40,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       <SkipLink label="Skip to main content" />
       <SiteHeader config={config} route={route} />
       <main id="main">
-        <div className="ss-container">
+        <div className="ss-container a-q-balanced">
           <section className="a-q-hero" aria-labelledby="page-title">
             <h1 id="page-title">{content.h1}</h1>
             <Prose text={content.heroText} />
@@ -65,7 +65,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                       <h3>{name}</h3>
                       <p className="ss-plan-price"><span className="ss-plan-amount">{amount}</span><span className="ss-plan-period">{id === "free" ? "forever" : annual ? "/ month equivalent" : "/ month"}</span></p>
                       <p className="plan-terms">{terms ? (annual ? terms.replace(/^\$\d+(?:\.\d+)?\/mo, /, "") : terms) : item.title.split(" — ")[1]}</p>
-                      <Prose text={description} />
+                      <ul className="ss-plan-features">
+                        {description.split(/(?<=\.)\s+/).map((feature) => <li key={feature}><span>{feature}</span></li>)}
+                      </ul>
                       {id === "free" ? <a href="/" className="a-q-button a-q-button-primary">Make a free quiz</a> : <span className="plan-state">Coming soon</span>}
                     </article>
                   );
