@@ -280,7 +280,9 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 #main .flashcard u { color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
 #main .flashcard-nav { justify-content: center; margin-block: 14px; }
 .a-q-hero-intro { padding-inline: 20px; text-align: left; margin: 48px auto 0; max-width: 800px; }
-.a-q-hero-intro p, .a-q-container .a-q-prose p { color: var(--ink); line-height: 1.75; max-width: none; }
+/* Keep long-form copy on the shared readable measure instead of letting it
+   span the full section width. */
+.a-q-hero-intro p, .a-q-container .a-q-prose p { color: var(--ink); line-height: 1.75; }
 .a-q-hero-intro .a-q-hero-links { justify-content: flex-start; flex-wrap: wrap; margin-bottom: 32px; }
 .a-q-hero-intro .a-q-hero-links a, .a-q-hero-intro .a-q-hero-links a:hover { color: var(--accent); }
 #main .a-q-example-figure { margin: 20px auto; max-width: none; text-align: left; color: var(--ink); }
