@@ -37,9 +37,18 @@ export function SectionBody({ section }: { section: PageSection }) {
   </section>;
 }
 
-export function Sections({ content, faq = content.faq, faqLabel = "Questions people ask" }: { content: PageContent; faq?: { question: string; answer: string }[]; faqLabel?: string }): ReactNode {
+export function Sections({ content, faq = content.faq, faqLabel = "Questions people ask", pairs = [] }: { content: PageContent; pairs?: string[]; faq?: { question: string; answer: string }[]; faqLabel?: string }): ReactNode {
   return <div className="a-q-sections">
-    {content.sections.map((section) => section.id === "faq" && faq?.length ? <section key={section.id} id="faq" className="a-q-section" aria-labelledby="faq-title"><h2 id="faq-title">{section.title}</h2><Prose text={section.body} /><Faq items={faq} /></section> : <SectionBody key={section.id} section={section} />)}
+    {content.sections.map((section, i, sections) => {
+      if (i && pairs.includes(sections[i - 1].id)) return null;
+      if (pairs.includes(section.id) && sections[i + 1]) return (
+        <article key={section.id} className="ss-grid">
+          <SectionBody section={section} />
+          <SectionBody section={sections[i + 1]} />
+        </article>
+      );
+      return section.id === "faq" && faq?.length ? <section key={section.id} id="faq" className="a-q-section" aria-labelledby="faq-title"><h2 id="faq-title">{section.title}</h2><Prose text={section.body} /><Faq items={faq} /></section> : <SectionBody key={section.id} section={section} />;
+    })}
     {faq?.length && !content.sections.some(section => section.id === "faq") ? <section id="faq" className="a-q-section" aria-labelledby="faq-title">
       <h2 id="faq-title">{faqLabel}</h2>
       <Faq items={faq} />

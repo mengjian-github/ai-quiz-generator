@@ -285,7 +285,7 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 .a-q-hero-intro .a-q-hero-links a, .a-q-hero-intro .a-q-hero-links a:hover { color: var(--accent); }
 #main .a-q-example-figure { margin: 20px auto; max-width: none; text-align: left; color: var(--ink); }
 #main .a-q-example-figure figcaption { color: #475947; margin-bottom: 12px; }
-.a-q-container > .a-q-sections { margin: 44px auto 0; }
+:is(.a-q-container, .ss-container) > .a-q-sections { margin: 44px auto 0; }
 .a-q-sections > :is(section,div):not(#plans):not(:has(table)), .a-q-container > .a-q-page-index, .a-q-container > .a-q-contact-grid { width: min(100%,760px); margin-inline: auto; }
 .a-q-sections .a-q-steps, .a-q-steps p, .a-q-section .ss-faq { max-width: none; }
 .a-q-section :is(th,td) { padding: 12px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
@@ -357,7 +357,8 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 /* A single active billing period, with free and one-off offers kept in view. */
 #plans, #comparison { scroll-margin-top: 80px; }
 #plans:has(.ss-plans-wrap) { text-align: center; }
-#plans:has(.ss-plans-wrap) > :is(h2,p,.a-q-prose), #plans .acr-smallprint, #plans:has(.ss-plans-wrap) > .a-q-prose p { margin-inline: auto; max-width: 72ch; }
+#plans:has(.ss-plans-wrap) > :is(h2,p,.a-q-prose), #plans .acr-smallprint { margin-inline: auto; max-width: 72ch; }
+#plans:has(.ss-plans-wrap) > .a-q-prose p { margin-inline: auto; }
 #plans .ss-plans-wrap { margin: 22px 0 28px; display: grid; gap: 24px; }
 #plans .ss-plan-periods { display: flex; justify-self: center; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); min-width: 0; max-width: 100%; margin: 0; }
 #plans .ss-plan-periods label { position: relative; border-radius: 8px; padding: 10px 20px; cursor: pointer; font-size: 15px; font-weight: 650; min-height: 42px; line-height: 1.4; }

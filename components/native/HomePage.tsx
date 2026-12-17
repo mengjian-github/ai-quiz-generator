@@ -35,7 +35,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         </section>
         <div className="a-q-container">
           <PageLinks content={content} />
-          <Sections content={content} />
+          <Sections content={content} pairs={["workflow", "offline-works", "for-teachers"]} />
           <section className="a-q-closing">
             <h2>Make a quiz from your own notes</h2>
             <p>Paste a lesson or drop a file, and the first questions are on screen in seconds — nothing leaves your device.</p>
