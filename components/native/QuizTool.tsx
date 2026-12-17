@@ -103,15 +103,15 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
     setFile(chosen); setNotes(""); setQuestions([]);
   };
 
-  const run = async () => {
+  const run = async (sampleText?: string) => {
     if (stage === "working") return;
-    if (!ready) {
+    if (!sampleText && !ready) {
       setError(e.missingInput); setStage("error"); notesRef.current?.focus(); return;
     }
     setStage("working"); setQuestions([]); setEditing(false); setRevealed(false); setError(""); setGraded(false); setAnswers({}); setActiveIds(null); setCurrent(0); setTab("quiz");
     try {
-      let text = notes;
-      if (file) {
+      let text = sampleText ?? notes;
+      if (!sampleText && file) {
         setPhase(t.readingFile); await pause();
         text = file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf" ? await extractPdf(file) : await file.text();
       }
@@ -174,11 +174,12 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
   return (
     <ToolFrame id={toolId} label={strings.tool.resultTitle} state={toolState} error={stage === "error" && error ? errorCode(error) : undefined}>
       <div data-capability="make-quiz" data-operation="make-quiz">
+      {questions.length === 0 || stage === "working" ? <>
       <div className="quiz-input-grid" inert={stage === "working"}>
         <div className="quiz-notes-field">
           <label htmlFor={`${toolId}-notes`}>{t.pasteNotes}</label>
           <textarea id={`${toolId}-notes`} ref={notesRef} data-tool-input="notes" value={notes} onChange={(event) => { setNotes(event.target.value); setFile(null); setQuestions([]); setError(""); setStage("idle"); }} placeholder="Paste your notes here…" rows={6} aria-describedby={`${toolId}-notes-hint`} />
-          <div className="quiz-field-under"><span id={`${toolId}-notes-hint`}>{t.pasteHint}</span><button className="quiet-action" type="button" data-shipsite-example data-shipsite-example-credit="Original sample text © AI Quiz Generator" onClick={() => { setNotes(SAMPLE); setQuestions([]); setFile(null); setError(""); setStage("idle"); }}>{t.sample}</button></div>
+          <div className="quiz-field-under"><span id={`${toolId}-notes-hint`}>{t.pasteHint}</span><button className={!ready && stage !== "working" ? "primary-button" : "quiet-action"} type="button" data-shipsite-example data-shipsite-example-credit="Original sample text © AI Quiz Generator" onClick={() => { setNotes(SAMPLE); setQuestions([]); setFile(null); setError(""); setStage("idle"); void run(SAMPLE); }}>{t.sample}</button></div>
         </div>
         <div className={`quiz-file-field${file ? " is-ready" : ""}${dragging ? " is-dragging" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); chooseFile(event.dataTransfer.files[0] ?? null); }}>
           <label className={`secondary-button quiz-file-button${file ? " is-quiet" : ""}`}>
@@ -189,7 +190,6 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
           <span className="quiz-file-meta">{file ? t.fileReady.replace("{name}", file.name).replace("{size}", fileSize(file.size)) : t.fileHint}</span>
         </div>
       </div>
-      {error && <p className="quiz-error" role="alert" data-error={error}>{error}</p>}
       <details className="quiz-options" inert={stage === "working"}>
         <summary>{t.moreOptions}</summary>
         <div className="quiz-options-row">
@@ -199,9 +199,11 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
         </div>
       </details>
       <div className="quiz-run-row">
-        <button type="button" className="primary-button quiz-primary" data-action="generate" data-jtbd-action="make" aria-disabled={!ready || stage === "working"} aria-busy={stage === "working"} onClick={run}>{stage === "working" ? t.making : ready ? t.makeQuiz : t.addInput}</button>
+        <button type="button" className={`${ready ? "primary-button" : "secondary-button"} quiz-primary`} data-action="generate" data-jtbd-action="make" aria-disabled={!ready || stage === "working"} aria-busy={stage === "working"} onClick={() => void run()}>{stage === "working" ? t.making : ready ? t.makeQuiz : t.addInput}</button>
         <span className="quiz-privacy"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v10H5z" fill="none" stroke="currentColor" strokeWidth="1.7" /></svg>{t.localOnly}</span>
       </div>
+      </> : null}
+      {error && <p className="quiz-error" role="alert" data-error={error}>{error}</p>}
       {stage === "working" && <div className="quiz-working" role="status"><span>{phase}</span><div className="quiz-progress" role="progressbar" aria-label={t.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={phase === t.readingFile ? 30 : phase === t.findingPassages ? 60 : 85}><span style={{ width: phase === t.readingFile ? "30%" : phase === t.findingPassages ? "60%" : "85%" }} /></div></div>}
 
       {questions.length > 0 && stage !== "working" && <div className="quiz-result" data-tool-output data-output={`${questions.length}-questions`} ref={resultRef}>

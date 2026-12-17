@@ -1,19 +1,19 @@
 {
-  "title": "PDF Quiz Generator – Make a Quiz from a PDF, Free & Offline",
-  "description": "Turn a text-based PDF into an editable quiz right in your browser — no upload, no account. Cloze and term-definition questions, answer keys, printable PDF.",
+  "title": "Quiz Generator From PDF – Free AI Quiz Generator From PDF",
+  "description": "Use this quiz generator from PDF on a text-based document, or try the sample first. This free, browser-local AI quiz generator from PDF uses rule-based question generation, editable questions and source excerpts — no upload or account.",
   "h1": "PDF Quiz Generator – Free, Offline, No Upload",
-  "heroText": "Drop in a text-based PDF and get an editable quiz in minutes — entirely in your browser. Nothing is uploaded, no account is needed, and after the page loads you can even go offline and keep working.",
+  "heroText": "Choose a text-based PDF and generate an editable quiz directly in your browser, or try the sample to see how this quiz generator from PDF works. Nothing is uploaded and no account is needed; after the page loads, you can keep working offline.",
   "ctas": [],
   "sections": [
     {
       "id": "tool",
-      "title": "Turn your PDF into a quiz",
-      "body": "Choose a text-based PDF, a TXT file, or paste your notes, then hit 'Try a sample' first if you want to see the output before using your own material. Everything — parsing, question generation, grading — happens on your device. The questions are produced by rule-based generation, not AI: sentences and term pairs found in your document become cloze and term-definition questions you can edit before using them."
+      "title": "Choose your PDF or try a sample",
+      "body": "Choose one of two separate starting points. Use your own material: click “Choose file”, select a text-based PDF, then click “Make the quiz” to generate directly on this page; a text layer is needed because this quiz generator from PDF reads document text, not scanned handwriting. Or try the sample: click “Try a sample” to generate its quiz immediately, without choosing a file or pasting notes. Pasted notes and TXT files remain available as other input options. Parsing, question generation and grading all happen on your device."
     },
     {
       "id": "questions",
-      "title": "Questions you can check against the source",
-      "body": "Each question comes with the exact excerpt from your PDF it was built from, so you can verify every answer at a glance. Both types stay fully editable.",
+      "title": "One question checked against the PDF",
+      "body": "The example below is the first result from the running sample: its source excerpt, generated term question and answer are shown together. In your own quiz, open “Hint: see the source passage” to compare a question with its excerpt. Click “Edit question” to correct the wording or answer, then enter your response and check it. Sentences become fill-in-the-blank cloze questions; a line such as “Mitosis: Cell division for growth and repair” becomes an editable term question with “Cell division for growth and repair” as its answer. This AI quiz generator from PDF uses browser-local rules, not an AI service, so checking the excerpt remains essential. See [PDF.js text extraction](https://mozilla.github.io/pdf.js/api/draft/module-pdfjsLib-PDFPageProxy.html#getTextContent) for the underlying document concept.",
       "items": [
         {
           "title": "Cloze questions",

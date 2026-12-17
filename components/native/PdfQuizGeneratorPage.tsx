@@ -1,16 +1,16 @@
-import { Sections, Prose } from "./ContentBlocks";
 import { QuizTool } from "./QuizTool";
+import { Prose, Sections } from "./ContentBlocks";
 import { SiteHeader, SiteFooter, SkipLink } from "@/components/site/SiteChrome";
+import { Points } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
-// /pdf-quiz-generator/ — the same local quiz tool, framed for the
-// "quiz generator from pdf" need. The copy comes verbatim from
-// content/pdf-quiz-generator.json; no new tool, sign-in or checkout.
 export default function PdfQuizGeneratorPage({ route, content, config }: NativeRouteProps) {
   const strings = uiStringsFor();
-  const rest = content.sections.filter((section) => section.id !== "tool");
   const tool = content.sections.find((section) => section.id === "tool");
+  const questions = content.sections.find((section) => section.id === "questions");
+  const rest = content.sections.filter((section) => !["tool", "questions"].includes(section.id));
+
   return (
     <>
       <SkipLink label="Skip to main content" />
@@ -26,16 +26,33 @@ export default function PdfQuizGeneratorPage({ route, content, config }: NativeR
         <div className="a-q-container">
           <div className="a-q-sections">
             {tool ? (
-              <section id={tool.id} className="a-q-section" aria-labelledby={`${tool.id}-title`}>
-                <h2 id={`${tool.id}-title`}>{tool.title}</h2>
-                <Prose text={tool.body} />
+              <section id="tool" className="a-q-section" aria-labelledby="tool-title">
+                <h2 id="tool-title">{tool.title}</h2>
+                {tool.body && <Prose text={tool.body} />}
+              </section>
+            ) : null}
+            {questions ? (
+              <section id="questions" className="a-q-section" aria-labelledby="questions-title">
+                <h2 id="questions-title">{questions.title}</h2>
+                {questions.body && <Prose text={questions.body} />}
+                <figure className="a-q-example-figure">
+                  <figcaption>Actual output from “Try a sample” · Question 1 · Term and definition</figcaption>
+                  <div className="quiz-card">
+                    <p className="quiz-card-meta"><span>Source excerpt</span></p>
+                    <p className="quiz-source"><mark>The planet Jupiter is the largest planet in our solar system.</mark></p>
+                    <p className="quiz-question">Which term matches this definition? the largest planet in our solar system</p>
+                    <p><strong>Answer:</strong> Jupiter</p>
+                  </div>
+                </figure>
+                {questions.items?.length ? <Points items={questions.items.map((item) => ({ title: item.title, text: item.body }))} /> : null}
               </section>
             ) : null}
             <Sections content={{ ...content, sections: rest }} />
+            <p>For file support, see the <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file" target="_blank" rel="noopener noreferrer">MDN documentation</a>. Answers are never final until you check them.</p>
             <section className="a-q-closing">
               <h2>Start with your PDF</h2>
               <p>Everything on this page is free and stays on your device.</p>
-              <a className="a-q-button a-q-button-primary" href="#quiz">Make a quiz from your PDF</a>
+              <a className="a-q-button a-q-button-primary" href="#quiz">Choose a PDF or try the sample</a>
             </section>
           </div>
         </div>
