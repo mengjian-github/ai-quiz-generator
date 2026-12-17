@@ -176,12 +176,12 @@ export function generateQuiz(source: string, requestedCount = 8, shuffle = false
 }
 
 export function normalizeAnswer(value: string): string {
-  return value.toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  return value.toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
 }
 
 export function isAnswerCorrect(question: QuizQuestion, answer: string): boolean {
   const normalized = normalizeAnswer(answer);
-  return Boolean(normalized) && question.acceptedAnswers.some((accepted) => normalizeAnswer(accepted) === normalized);
+  return /[\p{L}\p{N}]/u.test(normalized) && question.acceptedAnswers.some((accepted) => normalizeAnswer(accepted) === normalized);
 }
 
 export function escapePdfText(value: string): string {
