@@ -173,7 +173,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
   };
   return (
     <ToolFrame id={toolId} label={strings.tool.resultTitle} state={toolState} error={stage === "error" && error ? errorCode(error) : undefined}>
-      <div data-capability="make-quiz" data-operation="make-quiz" data-state={toolState}>
+      <div data-capability="make-quiz" data-operation="make-quiz">
       <div className="quiz-input-grid" inert={stage === "working"}>
         <div className="quiz-notes-field">
           <label htmlFor={`${toolId}-notes`}>{t.pasteNotes}</label>
@@ -208,7 +208,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
         <div className="quiz-result-heading"><div><span className="quiz-result-kicker">{t.questionsReady.replace("{count}", String(questions.length))}</span><h3>{t.resultTitle}</h3></div><span>{t.sourceWords.replace("{count}", sourceWords.toLocaleString())}</span></div>
         <div className="quiz-result-actions" role="group" aria-label={t.resultTitle}>
           <div className="quiz-tabs">{(["quiz", "answers", "cards"] as Tab[]).map((value) => <button key={value} type="button" data-tab={value} aria-current={tab === value ? "true" : undefined} onClick={() => { setTab(value); setEditing(false); setRevealed(false); }}>{value === "quiz" ? t.quizTab : value === "answers" ? t.answersTab : t.cardsTab}</button>)}</div>
-          <button className="secondary-button" type="button" data-export="pdf" aria-busy={pdfBusy} onClick={download}>{pdfBusy ? t.preparingPdf : t.downloadPdf}</button>
+          <button className="secondary-button" type="button" data-export="pdf" data-shipsite-export={pdfBusy ? undefined : "pdf"} disabled={pdfBusy} aria-busy={pdfBusy} onClick={download}>{pdfBusy ? t.preparingPdf : t.downloadPdf}</button>
         </div>
 
         {question && <div className="quiz-card" hidden={tab !== "quiz"}>
@@ -233,7 +233,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
         {<ol className="answer-key" hidden={tab !== "answers"}>{questions.map((q, index) => <li key={q.id}><div><strong>{q.prompt}</strong><p>{t.answer}: <b>{q.answer}</b></p><details><summary>{t.source}</summary><p>{q.source}</p></details></div><span aria-hidden="true">{index + 1}</span></li>)}</ol>}
         {<div className="flashcard-wrap" hidden={tab !== "cards"}><button type="button" className={`flashcard${revealed ? " is-revealed" : ""}`} onClick={() => setRevealed(!revealed)}><span>{t.questionOf.replace("{current}", String(current + 1)).replace("{total}", String(activeQuestions.length))}</span><strong>{revealed ? question.answer : question.prompt}</strong>{!revealed && <small>{t.flashcardFront}</small>}<u>{revealed ? t.hideAnswer : t.reveal}</u></button><div className="flashcard-nav"><button type="button" className="icon-button" aria-label={t.previous} disabled={current === 0} onClick={() => { setCurrent(Math.max(0, current - 1)); setRevealed(false); }}>←</button><button type="button" className="icon-button" aria-label={t.next} disabled={current >= activeQuestions.length - 1} onClick={() => { setCurrent(Math.min(activeQuestions.length - 1, current + 1)); setRevealed(false); }}>→</button></div></div>}
         {tab === "quiz" && <div className="quiz-grade-row"><div>{!lastQuestion && !graded && <button type="button" className="quiet-action" data-action="grade" onClick={() => setGraded(true)}>{t.checkAnswers}</button>}{graded && <button type="button" className="quiet-action" onClick={retryMistakes}>{correctCount === questions.length ? t.retryAll : t.retryMistakes}</button>}</div>{graded && <p role="status"><strong>{t.checkedScore.replace("{correct}", String(correctCount)).replace("{total}", String(questions.length))}</strong>{unanswered > 0 && <span> {t.unanswered.replace("{count}", String(unanswered))}</span>}</p>}</div>}
-        <details className="quiz-more"><summary>{t.moreOptions}</summary><div className="quiz-more-row"><button type="button" className="quiet-action" onClick={() => window.print()}>{t.print}</button><button type="button" className="quiet-action" onClick={() => { setQuestions([]); setNotes(""); setFile(null); setAnswers({}); setGraded(false); setStage("idle"); setError(""); notesRef.current?.focus(); }}>{t.startOver}</button></div></details>
+        <details className="quiz-more"><summary>{t.resultOptions}</summary><div className="quiz-more-row"><button type="button" className="quiet-action" onClick={() => window.print()}>{t.print}</button><button type="button" className="quiet-action" onClick={() => { setQuestions([]); setNotes(""); setFile(null); setAnswers({}); setGraded(false); setStage("idle"); setError(""); notesRef.current?.focus(); }}>{t.startOver}</button></div></details>
       </div>}
       {questions.length > 0 && stage !== "working" && createPortal(<article className="quiz-print">
         <h2>{t.pdfTitle}</h2>

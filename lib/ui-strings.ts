@@ -28,6 +28,7 @@ export const uiStrings = {
     sample: "Try a sample",
     sampleLoaded: "Sample notes added. Replace them with your own whenever you like.",
     moreOptions: "More options",
+    resultOptions: "Quiz actions",
     questionCount: "Number of questions",
     questionCountHint: "The generator uses as many useful source passages as it finds.",
     shuffle: "Shuffle question order",
