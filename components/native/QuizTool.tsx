@@ -174,7 +174,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
   return (
     <ToolFrame id={toolId} label={strings.tool.resultTitle} state={toolState} error={stage === "error" && error ? errorCode(error) : undefined}>
       <div data-capability="make-quiz" data-operation="make-quiz">
-      {questions.length === 0 || stage === "working" ? <>
+      <div className={questions.length > 0 && stage !== "working" ? "quiz-input-step-complete" : "quiz-input-step"}>
       <div className="quiz-input-grid" inert={stage === "working"}>
         <div className="quiz-notes-field">
           <label htmlFor={`${toolId}-notes`}>{t.pasteNotes}</label>
@@ -202,7 +202,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
         <button type="button" className={`${ready ? "primary-button" : "secondary-button"} quiz-primary`} data-action="generate" data-jtbd-action="make" aria-disabled={!ready || stage === "working"} aria-busy={stage === "working"} onClick={() => void run()}>{stage === "working" ? t.making : ready ? t.makeQuiz : t.addInput}</button>
         <span className="quiz-privacy"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v10H5z" fill="none" stroke="currentColor" strokeWidth="1.7" /></svg>{t.localOnly}</span>
       </div>
-      </> : null}
+      </div>
       {error && <p className="quiz-error" role="alert" data-error={error}>{error}</p>}
       {stage === "working" && <div className="quiz-working" role="status"><span>{phase}</span><div className="quiz-progress" role="progressbar" aria-label={t.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={phase === t.readingFile ? 30 : phase === t.findingPassages ? 60 : 85}><span style={{ width: phase === t.readingFile ? "30%" : phase === t.findingPassages ? "60%" : "85%" }} /></div></div>}
 
