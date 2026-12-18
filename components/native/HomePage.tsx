@@ -1,3 +1,4 @@
+import { generateQuiz } from "@/lib/quiz-engine";
 import { QuizTool, SampleLink } from "./QuizTool";
 import { Sections, Prose, PageLinks } from "./ContentBlocks";
 import { SiteHeader, SiteFooter, SkipLink } from "@/components/site/SiteChrome";
@@ -6,6 +7,9 @@ import type { NativeRouteProps } from "./registry";
 
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const strings = uiStringsFor();
+  const source = "The green pigment chlorophyll absorbs light energy in plant cells.";
+  const [example] = generateQuiz(source, 1).questions;
+  const [before, after] = example.prompt.split("_____");
   return (
     <>
       <SkipLink label="Skip to main content" />
@@ -25,11 +29,19 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               ))}
             </p>
             <figure className="a-q-example-figure">
-              <figcaption>An example of what comes back: a cloze question with the excerpt it came from</figcaption>
+              <figcaption><h2>Try one question offline</h2></figcaption>
               <div className="quiz-card">
-                <p className="quiz-card-meta"><span>Question 1 · Cloze</span><span>1 of 8</span></p>
-                <p>The mitochondrion is the <span className="blank">organelle</span> where most of the cell&apos;s ATP is produced.</p>
-                <p className="quiz-source"><span className="quiz-source-label">From your notes</span><mark>“Mitochondria generate most of the cell&apos;s supply of ATP, used as chemical energy.”</mark></p>
+                <p>Paste this English sentence into the offline quiz maker above. After the page loads, you can disconnect and generate the same question without AI.</p>
+                <h3>Source sentence</h3>
+                <p>{source}</p>
+                <h3>Fill in the blank</h3>
+                <p>{before}<strong aria-label="blank">_____</strong>{after}</p>
+                <details>
+                  <summary style={{ cursor: "pointer" }}><strong>Check the answer</strong></summary>
+                  <p>{example.prompt.replace("Complete the passage: ", "").replace("_____", example.answer)}</p>
+                </details>
+                <p>Comparing tools? An AI quiz generator for teachers might rephrase a lesson. Here, you can check each question against the exact wording before printing.</p>
+                <p>If you’re looking for an AI quiz generator for students, try covering the source sentence first. Say the missing word aloud, then check your answer.</p>
               </div>
             </figure>
         </section>
