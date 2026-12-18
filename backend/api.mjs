@@ -94,7 +94,7 @@ async function activeOrders(env, userId) {
     `SELECT o.*, p.ai_limit, p.max_input_words, p.priority AS plan_priority, p.billing_period
      FROM orders o JOIN plans p ON p.id = o.plan_id
      WHERE o.user_id = ? AND o.status = 'active' AND o.current_period_end > ?
-     ORDER BY p.plan_priority DESC, o.current_period_end DESC`,
+     ORDER BY p.priority DESC, o.current_period_end DESC`,
   ).bind(userId, nowIso()).all();
   return results ?? [];
 }
@@ -298,6 +298,9 @@ export async function handleApi(request, env, ctx) {
       const planId = url.searchParams.get("plan");
       const plan = planId ? await env.DB.prepare("SELECT * FROM plans WHERE id = ?").bind(planId).first() : null;
       if (!plan || plan.price_cents <= 0) return fail("invalid_plan", 400, { plan: planId ?? null });
+      if (url.searchParams.getAll("interval").some(interval => interval !== plan.billing_period)) {
+        return fail("wrong_interval", 400);
+      }
       const user = await userForRequest(env, request);
       if (!user) return redirect(`${sameOrigin(request)}/api/auth/google/start?next=${encodeURIComponent(`/api/pay/checkout?plan=${plan.id}`)}`);
       const orders = await activeOrders(env, user.id);
