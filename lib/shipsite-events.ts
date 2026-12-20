@@ -189,6 +189,7 @@ export function track(name: string, props: Props = {}, options: { kit?: boolean;
   const path = options.path || w.location.pathname || "/";
   if (name.startsWith("sample_share_") && (!mayLink() || !visitId())) return;
   const body: Props = { ...props };
+  delete body.site_version_id;
   // Older callers can still supply their own ids. Strip these before
   // sending an anonymous count to either the site or an analytics vendor.
   if (!mayLink()) {
@@ -224,7 +225,14 @@ export function track(name: string, props: Props = {}, options: { kit?: boolean;
   const ref = sid && w.__shipsiteFunnel?.ref;
   const firstParty = name === "page_view" && sid && typeof ref === "string" && /^[0-9a-f]{16}$/.test(ref)
     ? { ...body, ref } : body;
-  const payload = JSON.stringify({ name, path, props: firstParty, sid });
+  // Capture the build that rendered this page, including an old tab after a release.
+  // Only the site's own endpoint receives this marker. It is never a visit id.
+  let version: unknown;
+  try { version = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID; } catch { /* static bundles without process */ }
+  if (!version) version = w.document?.querySelector?.('meta[name="shipsite-version"]')?.content;
+  const tagged = typeof version === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(version)
+    ? { ...firstParty, site_version_id: version } : firstParty;
+  const payload = JSON.stringify({ name, path, props: tagged, sid });
   kitSending = true;
   try {
     try {
@@ -269,7 +277,7 @@ export function pageView(): void {
   const navigation = w.performance?.getEntriesByType?.("navigation")?.[0] as { type?: string } | undefined;
   const first = !(w.__shipsitePageViews > 0);
   w.__shipsitePageViews = (w.__shipsitePageViews || 0) + 1;
-  if (first && host !== w.location.hostname && navigation?.type !== "reload") {
+  if (first && host !== w.location.hostname && navigation?.type !== "reload" && navigation?.type !== "back_forward") {
     props.entrance = true;
     if (host) props.referrer = host;
     const query = new URLSearchParams(w.location.search);
