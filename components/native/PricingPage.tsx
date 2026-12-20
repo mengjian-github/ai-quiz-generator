@@ -44,6 +44,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <section className="a-q-hero" aria-labelledby="page-title">
             <h1 id="page-title">{content.h1}</h1>
             <Prose text={content.heroText} />
+            <p><small>Last updated <time dateTime="2026-12-20">December 20, 2026</time></small></p>
           </section>
           {/* The same 56px section rhythm as every other page (one token, .a-q-sections). */}
           <div className="a-q-sections">
