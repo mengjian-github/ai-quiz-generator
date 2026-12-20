@@ -530,11 +530,13 @@ export async function handleApi(request, env, ctx) {
       const props = body?.props && typeof body?.props === "object"
         ? JSON.stringify(body.props).slice(0, 4000)
         : "{}";
-      // Aggregate events (empty sid) are stored without any identifier.
+      // Count tab entrances without retaining identifiers or attribution in aggregate mode.
+      const aggregateProps = name === "page_view" && body?.props?.entrance === true
+        ? JSON.stringify({ entrance: true }) : "{}";
       await env.DB.prepare(
         `INSERT INTO shipsite_events(id, name, path, sid, props, created_at)
          VALUES (?, ?, ?, ?, ?, ?)`,
-      ).bind(randomId(), name, pathValue, sid || null, sid ? props : "{}", nowIso()).run();
+      ).bind(randomId(), name, pathValue, sid || null, sid ? props : aggregateProps, nowIso()).run();
       return json({ ok: true }, 202);
     }
 

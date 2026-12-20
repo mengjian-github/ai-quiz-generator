@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/shipsite-events";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ToolFrame } from "@/components/Layout";
@@ -146,7 +147,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
 
   const download = async () => {
     setPdfBusy(true); setError("");
-    try { await makePdf(questions, t.pdfTitle, t.pdfAnswerKey, t.pdfName); }
+    try { await makePdf(questions, t.pdfTitle, t.pdfAnswerKey, t.pdfName); track("export", { format: "pdf" }); }
     catch { setError(e.pdfMake); setStage("error"); }
     finally { setPdfBusy(false); }
   };
@@ -177,9 +178,11 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
       <div className={questions.length > 0 && stage !== "working" ? "quiz-input-step-complete" : "quiz-input-step"}>
       <div className="quiz-input-grid" inert={stage === "working"}>
         <div className="quiz-notes-field">
-          <label htmlFor={`${toolId}-notes`}>{t.pasteNotes}</label>
+          <div className="ss-repel">
+            <label htmlFor={`${toolId}-notes`}>{t.pasteNotes}</label>
+            <div className="quiz-field-under"><span id={`${toolId}-notes-hint`}>{t.pasteHint}</span><button className={!ready && stage !== "working" ? "primary-button" : "quiet-action"} type="button" data-shipsite-example data-shipsite-example-credit="Original sample text © AI Quiz Generator" onClick={() => { setNotes(SAMPLE); setQuestions([]); setFile(null); setError(""); setStage("idle"); void run(SAMPLE); }}>{t.sample}</button></div>
+          </div>
           <textarea id={`${toolId}-notes`} ref={notesRef} data-tool-input="notes" value={notes} onChange={(event) => { setNotes(event.target.value); setFile(null); setQuestions([]); setError(""); setStage("idle"); }} placeholder="Paste your notes here…" rows={6} aria-describedby={`${toolId}-notes-hint`} />
-          <div className="quiz-field-under"><span id={`${toolId}-notes-hint`}>{t.pasteHint}</span><button className={!ready && stage !== "working" ? "primary-button" : "quiet-action"} type="button" data-shipsite-example data-shipsite-example-credit="Original sample text © AI Quiz Generator" onClick={() => { setNotes(SAMPLE); setQuestions([]); setFile(null); setError(""); setStage("idle"); void run(SAMPLE); }}>{t.sample}</button></div>
         </div>
         <div className={`quiz-file-field${file ? " is-ready" : ""}${dragging ? " is-dragging" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); chooseFile(event.dataTransfer.files[0] ?? null); }}>
           <label className={`secondary-button quiz-file-button${file ? " is-quiet" : ""}`}>
@@ -210,7 +213,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
         <div className="quiz-result-heading"><div><span className="quiz-result-kicker">{t.questionsReady.replace("{count}", String(questions.length))}</span><h3>{t.resultTitle}</h3></div><span>{t.sourceWords.replace("{count}", sourceWords.toLocaleString())}</span></div>
         <div className="quiz-result-actions" role="group" aria-label={t.resultTitle}>
           <div className="quiz-tabs">{(["quiz", "answers", "cards"] as Tab[]).map((value) => <button key={value} type="button" data-tab={value} aria-current={tab === value ? "true" : undefined} onClick={() => { setTab(value); setEditing(false); setRevealed(false); }}>{value === "quiz" ? t.quizTab : value === "answers" ? t.answersTab : t.cardsTab}</button>)}</div>
-          <button className="secondary-button" type="button" data-export="pdf" data-shipsite-export={pdfBusy ? undefined : "pdf"} disabled={pdfBusy} aria-busy={pdfBusy} onClick={download}>{pdfBusy ? t.preparingPdf : t.downloadPdf}</button>
+          <button className="secondary-button" type="button" data-export="pdf" disabled={pdfBusy} aria-busy={pdfBusy} onClick={download}>{pdfBusy ? t.preparingPdf : t.downloadPdf}</button>
         </div>
 
         {question && <div className="quiz-card" hidden={tab !== "quiz"}>

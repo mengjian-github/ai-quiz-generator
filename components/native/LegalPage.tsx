@@ -13,7 +13,9 @@ function LegalShell({ route, content, config }: NativeRouteProps) {
           <Prose text={content.heroText} />
         </section>
         <div className="a-q-container a-q-legal">
-          <Sections content={content} faq={content.faq} />
+          <div className={route.path === "/privacy/" ? "ss-container" : undefined}>
+            <Sections content={content} faq={content.faq} />
+          </div>
           <p>Contact: <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></p>
         </div>
       </main>

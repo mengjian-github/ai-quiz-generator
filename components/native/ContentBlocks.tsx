@@ -21,6 +21,8 @@ export function Prose({ text, className = "" }: { text: string; className?: stri
 export function SectionBody({ section }: { section: PageSection }) {
   return <section id={section.id} className="a-q-section" aria-labelledby={`${section.id}-title`}>
     <h2 id={`${section.id}-title`}>{section.title}</h2>
+    {section.id === "workflow" && <img src="/images/printed-quiz-sheets.png" alt="Printed quiz sheets" loading="lazy" />}
+    {section.id === "who-runs-it" && <img src="/images/marking-desk.png" alt="Quiz papers on a marking desk" loading="lazy" />}
     {section.body && <Prose text={section.body} />}
     {section.items?.length ? <Points items={section.items.map(item => ({ title: item.title, text: item.body }))} /> : null}
     {section.steps?.length ? <ol className="a-q-steps">{section.steps.map((step, index) => <li key={step.title}>

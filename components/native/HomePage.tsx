@@ -38,21 +38,23 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 <p>{before}<strong aria-label="blank">_____</strong>{after}</p>
                 <details>
                   <summary style={{ cursor: "pointer" }}><strong>Check the answer</strong></summary>
-                  <p>{example.prompt.replace("Complete the passage: ", "").replace("_____", example.answer)}</p>
+                  <p>{example.answer}</p>
                 </details>
                 <p>Comparing tools? An AI quiz generator for teachers might rephrase a lesson. Here, you can check each question against the exact wording before printing.</p>
-                <p>If you’re looking for an AI quiz generator for students, try covering the source sentence first. Say the missing word aloud, then check your answer.</p>
+                <p>If you’re looking for an AI quiz generator for students, try covering the source sentence first. Say the missing word aloud, then check your answer. See <a href="https://www.retrievalpractice.org/why-it-works">why this works</a> and how to use <a href="https://www.learningscientists.org/blog/2016/6/23-1">retrieval practice</a>.</p>
               </div>
             </figure>
         </section>
         <div className="a-q-container">
           <PageLinks content={content} />
+          <p>Using AI Quiz Generator for revision? Turn questions you missed into a study list by noting the answers as you grade your quiz.</p>
           <Sections content={content} pairs={["workflow", "offline-works", "for-teachers", "limitations"]} />
           <section className="a-q-closing">
             <h2>Make a quiz from your own notes</h2>
             <p>Paste a lesson or drop a file, and the first questions are on screen in seconds — nothing leaves your device.</p>
             <a className="a-q-button a-q-button-primary" href="#quiz">Add your notes and make the quiz</a>
           </section>
+          <p><small>Last updated <time dateTime="2026-12-20">December 20, 2026</time></small></p>
         </div>
       </main>
       <SiteFooter config={config} route={{ path: "/" }} />

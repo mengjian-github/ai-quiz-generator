@@ -243,12 +243,14 @@ export function installFileChecks(serverIds: readonly string[]) {
         limits.maxPages && limits.maxPages + (chinese ? " 页" : " pages"), limits.maxSeconds && limits.maxSeconds + " s"]
         .filter(Boolean).map(value => (chinese ? " · 上限 " : " · Max ") + value).join("");
       if (first?.preview && files.length === 1) {
-        const preview = document.createElement(first.preview === "image" ? "img" : first.preview);
+        const preview = first.preview === "image" ? document.createElement("img")
+          : first.preview === "audio" ? document.createElement("audio") : document.createElement("video");
         if (preview instanceof HTMLImageElement) preview.alt = chinese ? "本地预览" : "Local preview";
         else { preview.controls = true; preview.preload = "metadata"; }
         preview.style.cssText = "display:block;max-width:100%;max-height:120px";
-        preview.src = URL.createObjectURL(files[0]!);
-        urls.set(message, preview.src);
+        const url = URL.createObjectURL(files[0]!);
+        preview.src = url;
+        urls.set(message, url);
         cleanup.observe(document.documentElement, { subtree: true, childList: true });
         message.append(preview);
       }
