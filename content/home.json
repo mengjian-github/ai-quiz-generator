@@ -65,22 +65,104 @@
     {
       "id": "offline-works",
       "title": "Offline quiz making: why it works with no connection",
-      "body": "After the first page load, the whole free loop — reading your file, writing questions, editing, grading, flashcards and printing — runs in your browser with no network requests. Turn off Wi-Fi mid-quiz and nothing is lost. No account, no uploads, your notes never leave your device — most online quiz makers stop when the connection does, while this offline quiz maker keeps working on a plane, in a basement classroom or on a spotty school network, and you can verify it yourself by disconnecting."
+      "body": "After the first page load, the whole free loop — reading your file, writing questions, editing, grading, flashcards and printing — runs in your browser with no network requests. Turn off Wi-Fi mid-quiz and nothing is lost.",
+      "items": [
+        {
+          "title": "No account, no uploads",
+          "body": "Your notes never leave your device."
+        },
+        {
+          "title": "Unlike most online quiz makers",
+          "body": "They stop when the connection does; this offline quiz maker keeps working on a plane, in a basement classroom or on a spotty school network."
+        },
+        {
+          "title": "Verify it yourself",
+          "body": "Disconnect at any point in the quiz — everything keeps working."
+        }
+      ]
     },
     {
       "id": "nothing-leaves-device",
       "title": "Your content never leaves your device: what no upload means",
-      "body": "In the free mode your notes, TXT files and PDFs are parsed on your own device. Nothing is uploaded, no account is needed, and no copy of your lesson material is stored on a server. For teachers handling student work or unpublished coursework, that is a privacy guarantee you can check with your own eyes: disconnect and keep working. If your material is a PDF handout, the [quiz generator from pdf](/pdf-quiz-generator/) page runs the same on-device engine and quotes the source excerpt behind every question."
+      "body": "In the free mode your notes, TXT files and PDFs are parsed on your own device. For teachers handling student work or unpublished coursework, that is a privacy guarantee you can check with your own eyes: disconnect and keep working. If your material is a PDF handout, the [quiz generator from pdf](/pdf-quiz-generator/) page runs the same on-device engine and quotes the source excerpt behind every question.",
+      "table": {
+        "caption": "What no upload means",
+        "columns": [
+          "What happens",
+          "In the free mode"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Your notes, TXT files and PDFs",
+              "Parsed on your own device"
+            ]
+          },
+          {
+            "cells": [
+              "Uploads",
+              "None"
+            ]
+          },
+          {
+            "cells": [
+              "Account",
+              "Not needed"
+            ]
+          },
+          {
+            "cells": [
+              "A copy of your lesson material on a server",
+              "Never stored"
+            ]
+          },
+          {
+            "cells": [
+              "Checking the guarantee",
+              "Disconnect mid-quiz and keep working"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
     },
     {
       "id": "for-teachers",
       "title": "For teachers: quizzes before class and a printable answer key",
-      "body": "As an AI quiz generator for teachers, it turns your own handouts into a class-ready quiz in minutes: paste the lesson text or open the file, edit any question before you hand it out, then print the quiz with the answer key on its own page. Every answer quotes the exact excerpt it came from, so you can defend each question against the material you actually taught."
+      "body": "As an AI quiz generator for teachers, it turns your own handouts into a class-ready quiz in minutes. Every answer quotes the exact excerpt it came from, so you can defend each question against the material you actually taught.",
+      "items": [
+        {
+          "title": "Paste the lesson text or open the file",
+          "body": "Your own handouts, not generic banks."
+        },
+        {
+          "title": "Edit any question before you hand it out",
+          "body": "Reword first, then commit."
+        },
+        {
+          "title": "Print the quiz with the answer key on its own page",
+          "body": "Ready for the class set."
+        }
+      ]
     },
     {
       "id": "for-students",
       "title": "For students: retry your mistakes and drill with flashcards",
-      "body": "As an AI quiz generator for students, the free loop is built for revision: answer the quiz, get automatic grading, then retry only the questions you missed until they stick. Flip the same terms and definitions into flashcards for spaced review — all offline, all from your own notes."
+      "body": "As an AI quiz generator for students, the free loop is built for revision — all offline, all from your own notes. Flip the same terms and definitions into flashcards for spaced review.",
+      "items": [
+        {
+          "title": "Answer the quiz",
+          "body": "Automatic grading against the answer key."
+        },
+        {
+          "title": "Retry only what you missed",
+          "body": "Until the ones you missed are the ones you know."
+        },
+        {
+          "title": "Flip into flashcards",
+          "body": "Spaced review from the same terms and definitions."
+        }
+      ]
     },
     {
       "id": "limitations",

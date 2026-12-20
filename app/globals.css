@@ -6,7 +6,8 @@
 
 /* One section rhythm for every page: hero bottom padding, the gap between
    sections and the room before the footer all come from this token. */
-:root { --space-section: 56px; }
+:root { --space-section: 56px;
+  --a-q-measure: 56ch; }
 
 html { scroll-behavior: smooth; }
 body { -webkit-font-smoothing: antialiased; }
@@ -141,13 +142,13 @@ main { display: block; }
    with min-width: 0 the table-wrap's own overflow-x scroller takes over. */
 .a-q-sections > * { min-width: 0; }
 .a-q-section h2 { font-size: clamp(22px, 2.4vw, 28px); margin: 0 0 14px; }
-.a-q-prose p { margin: 0 0 12px; max-width: 64ch; }
+.a-q-prose p { margin: 0 0 12px; max-width: var(--a-q-measure); }
 .a-q-prose:last-child p:last-child { margin-bottom: 0; }
-.a-q-steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 18px; max-width: 64ch; }
-.a-q-steps li { display: flex; gap: 14px; }
+.a-q-steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 18px; max-width: var(--a-q-measure); }
+.a-q-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 2px 14px; align-content: start; padding: 16px 18px; background: var(--surface-alt); border-radius: var(--radius-control); }
 .a-q-step-number { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: var(--font-heading); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
-.a-q-steps h3 { font-size: 17px; margin: 4px 0 4px; }
-.a-q-steps p { margin: 0; max-width: 64ch; }
+.a-q-steps h3 { grid-column: 2; font-size: 17px; margin: 3px 0 0; }
+.a-q-steps p { margin: 8px 0 0; grid-column: 2; max-width: var(--a-q-measure); }
 .a-q-table-wrap { overflow-x: auto; margin-top: 14px; }
 .a-q-table-wrap table { width: 100%; min-width: min(560px, 100%); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-control); font-size: 15px; }
 .a-q-table-wrap caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
@@ -163,10 +164,10 @@ main { display: block; }
 .a-q-page-index a { color: var(--accent); font-size: 14px; font-weight: 600; }
 .a-q-closing { text-align: center; padding: 0 0 8px; }
 .a-q-closing h2 { font-size: clamp(22px, 2.4vw, 28px); margin: 0 0 10px; }
-.a-q-closing p { max-width: 60ch; margin: 0 auto 18px; }
+.a-q-closing p { max-width: var(--a-q-measure); margin: 0 auto 18px; }
 
 /* FAQ uses the kit's .ss-faq; give it room */
-.a-q-section .ss-faq { max-width: 76ch; }
+.a-q-section .ss-faq { max-width: var(--a-q-measure); }
 
 /* Footer */
 .a-q-site-footer { background: var(--ink); color: #D9DED4; margin-top: 24px; }
@@ -288,8 +289,8 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 #main .a-q-example-figure { margin: 20px auto; max-width: none; text-align: left; color: var(--ink); }
 #main .a-q-example-figure figcaption { color: #475947; margin-bottom: 12px; }
 :is(.a-q-container, .ss-container) > .a-q-sections { margin: 44px auto 0; }
-.a-q-sections > :is(section,div):not(#plans):not(:has(table)), .a-q-container > .a-q-page-index, .a-q-container > .a-q-contact-grid { width: min(100%,760px); margin-inline: auto; }
-.a-q-sections .a-q-steps, .a-q-steps p, .a-q-section .ss-faq { max-width: none; }
+.a-q-sections > *, .a-q-container > .a-q-page-index, .a-q-container > .a-q-contact-grid { width: min(100%, 1080px); margin-inline: auto; }
+.a-q-section h2 { max-width: var(--a-q-measure); }
 .a-q-section :is(th,td) { padding: 12px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 .a-q-section .a-q-faq-list > div { padding: 22px 0; border-top: 1px solid var(--line); }
 .a-q-section .a-q-faq-list dt { font-weight: 650; }

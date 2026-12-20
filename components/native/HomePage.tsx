@@ -40,7 +40,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   <summary style={{ cursor: "pointer" }}><strong>Check the answer</strong></summary>
                   <p>{example.answer}</p>
                 </details>
-                <p>Comparing tools? An AI quiz generator for teachers might rephrase a lesson. Here, you can check each question against the exact wording before printing.</p>
+                <p>Rule-based questions keep the source wording: check each one against the exact text before printing.</p>
                 <p>If you’re looking for an AI quiz generator for students, try covering the source sentence first. Say the missing word aloud, then check your answer. See <a href="https://www.retrievalpractice.org/why-it-works">why this works</a> and how to use <a href="https://www.learningscientists.org/blog/2016/6/23-1">retrieval practice</a>.</p>
               </div>
             </figure>
