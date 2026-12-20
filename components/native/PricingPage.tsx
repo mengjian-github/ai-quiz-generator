@@ -15,6 +15,27 @@ const PLAN_LIMITS: Record<string, string> = {
   "Studio yearly — the same headroom, cheaper per month": "studio-annual",
 };
 
+// Visible "last updated" marker, drawn from this page's own
+// content/pricing.json `seo.dateModified` (2026-12-15 — the date the plans and
+// prices were last written). The platform re-check on ver_2f204e01-1b7 flagged
+// that strategy commits show_last_updated but no `time`/`dateModified` renders,
+// so visitors see no update date. This is the site's own copy (a wrong word in
+// it is corrected, not removed), so the date lives in content/pricing.json and
+// the marker only reads it.
+function formatLastUpdated(dateModified: string): { iso: string; label: string } {
+  // Accept a full ISO timestamp or a bare YYYY-MM-DD; both come from copy.
+  const match = dateModified.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return { iso: dateModified, label: dateModified };
+  const [, year, month, day] = match;
+  const months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ];
+  const monthName = months[Number(month) - 1] ?? month;
+  const iso = `${year}-${month}-${day}`;
+  return { iso, label: `${monthName} ${Number(day)}, ${year}` };
+}
+
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const plans = content.sections[0];
   const rest = content.sections.slice(1);
@@ -97,6 +118,21 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               <a className="a-q-button a-q-button-primary" href="/">Open the quiz generator</a>
               <p>Have a PDF instead of pasted notes? The <a href="/pdf-quiz-generator/">PDF quiz generator</a> makes the same quiz straight from the file.</p>
             </section>
+            {/* The pricing page's own update marker, from content/pricing.json
+                `seo.dateModified`. Same <p><small><time> pattern as the
+                home page's marker (HomePage.tsx line 57). */}
+            {(() => {
+              const dateModified = content.seo?.dateModified;
+              if (typeof dateModified !== "string" || !dateModified) return null;
+              const { iso, label } = formatLastUpdated(dateModified);
+              return (
+                <p>
+                  <small>
+                    Last updated <time dateTime={iso}>{label}</time>
+                  </small>
+                </p>
+              );
+            })()}
           </div>
         </div>
       </main>
