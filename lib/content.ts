@@ -75,6 +75,12 @@ export type PageContent = {
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;
+  // The page's own SEO object, where content files carry their
+  // `dateModified` (content/refund.json, content/cookies.json already do).
+  // A page whose strategy sets show_last_updated reads it for the visible
+  // "Last updated" marker; without this the field could not exist on the
+  // content type and no marker could ever render (TS2339).
+  seo?: { dateModified?: string };
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];
