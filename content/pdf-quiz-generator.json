@@ -4,6 +4,10 @@
   "h1": "PDF Quiz Generator – Free, Offline, No Upload",
   "heroText": "Choose a text-based PDF and generate an editable quiz directly in your browser, or try the sample to see how this quiz generator from PDF works. Nothing is uploaded and no account is needed; after the page loads, you can keep working offline.",
   "ctas": [],
+  "seo": { "dateModified": "2026-12-16" },
+  "seo": {
+    "dateModified": "2026-12-16"
+  },
   "sections": [
     {
       "id": "tool",
