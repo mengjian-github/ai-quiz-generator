@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Faq, Points } from "@/components/Layout";
+import { Faq, Points, Section } from "@/components/Layout";
 import type { PageContent, PageSection } from "@/lib/content";
 
 export function InlineCopy({ text }: { text: string }) {
@@ -18,7 +18,18 @@ export function Prose({ text, className = "" }: { text: string; className?: stri
   </div>;
 }
 
+/** Sections that carry a picture of their own: the picture stays beside the prose, so they are not a column of text alone. */
+const ILLUSTRATED = new Set(["workflow", "who-runs-it"]);
+
 export function SectionBody({ section }: { section: PageSection }) {
+  const wide = Boolean(section.items?.length || section.steps?.length || section.table || ILLUSTRATED.has(section.id));
+  if (section.body && !wide) {
+    // A section that is text alone: the kit's Section sets it in an 80ch column centred in the container (and, on a
+    // long read, puts the page's index beside it), so no half of the screen beside the prose is left empty.
+    return <Section id={section.id} title={section.title} className="a-q-section">
+      {section.body.split(/\n\s*\n/).map((paragraph, index) => <p key={index}><InlineCopy text={paragraph} /></p>)}
+    </Section>;
+  }
   return <section id={section.id} className="a-q-section" aria-labelledby={`${section.id}-title`}>
     <h2 id={`${section.id}-title`}>{section.title}</h2>
     {section.id === "workflow" && <img src="/images/printed-quiz-sheets.png" alt="Printed quiz sheets" loading="lazy" />}
