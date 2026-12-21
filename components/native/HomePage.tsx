@@ -48,7 +48,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <div className="a-q-container">
           <PageLinks content={content} />
           <p>Using AI Quiz Generator for revision? Turn questions you missed into a study list by noting the answers as you grade your quiz.</p>
-          <Sections content={content} pairs={["workflow", "offline-works", "for-teachers", "limitations"]} />
+          <Sections content={content} pairs={["offline-works", "for-teachers", "limitations"]} />
           <section className="a-q-closing">
             <h2>Make a quiz from your own notes</h2>
             <p>Paste a lesson or drop a file, and the first questions are on screen in seconds — nothing leaves your device.</p>
