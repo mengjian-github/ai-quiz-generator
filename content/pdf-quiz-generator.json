@@ -12,7 +12,7 @@
     },
     {
       "id": "questions",
-      "title": "One question checked against the PDF",
+      "title": "More options",
       "body": "The example below is the first result from the running sample: its source excerpt, generated term question and answer are shown together. In your own quiz, open “Hint: see the source passage” to compare a question with its excerpt. Click “Edit question” to correct the wording or answer, then enter your response and check it. Sentences become fill-in-the-blank cloze questions; a line such as “Mitosis: Cell division for growth and repair” becomes an editable term question with “Cell division for growth and repair” as its answer. This quiz generator from PDF uses browser-local rules, not an AI service, so checking the excerpt remains essential. See [PDF.js text extraction](https://mozilla.github.io/pdf.js/api/draft/module-pdfjsLib-PDFPageProxy.html#getTextContent) for the underlying document concept.",
       "items": [
         {
@@ -61,12 +61,13 @@
     },
     {
       "id": "free-offline",
-      "title": "Your PDF stays on your device — no upload, no account",
+      "title": "Does my PDF get uploaded anywhere?",
       "body": "Every local feature on this page — parsing, generation, grading, flashcards and printing — is permanently free. After the first load, the whole workflow runs with zero network requests, so you can switch off your connection and confirm it yourself. Questions said to be \"AI\" on other pages are a separate paid service; here the output is honestly rule-based. If you later want AI-drafted questions from the same documents, see [pricing](/pricing/)."
     }
   ],
   "faq": [
     {
+      "id": "questions-people-ask",
       "question": "Can I use a scanned PDF?",
       "answer": "No. This tool does no OCR in the browser, and a scanned PDF is just images with no text layer to read. Run it through OCR software first, then load the resulting text-based PDF, or paste the text in directly."
     },

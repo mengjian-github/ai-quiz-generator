@@ -1,7 +1,7 @@
 {
+  "h1": "AI Quiz Generator",
   "title": "AI Quiz Generator – Free, Offline, from Your Notes",
   "description": "Make a quiz from your notes, a text PDF or a TXT file. Free, rule-based and on-device — works offline after the first load, and nothing is uploaded.",
-  "h1": "AI Quiz Generator",
   "heroText": "Paste your notes, open a text-based PDF or a TXT file, and this AI quiz generator turns them into an editable quiz right in your browser: cloze questions and term-definition questions with an answer key that quotes the source excerpt every answer comes from. The free mode is rule-based and runs on your device — no account, nothing uploaded — and it keeps working offline after the first page load. From there you grade answers, retry your mistakes, flip through flashcards or print the whole quiz.",
   "ctas": [
     {
@@ -16,6 +16,17 @@
     }
   ],
   "sections": [
+    {
+      "id": "what-is-an-ai-quiz-generator",
+      "title": "What is an AI quiz generator?",
+      "body": "An AI quiz generator reads text you provide — class notes, a textbook chapter, a slide deck, a study guide or a text-based PDF — and turns it into questions you can answer and check. This one runs the rule engine on your device: it finds sentences with a key term, blanks the term out and writes the answer from the same sentence, so every answer quotes the excerpt it came from. Paste your notes, generate, edit, then answer, retry, make flashcards or print the sheet with the answer key.",
+      "items": [
+        {
+          "title": "A real example from this page",
+          "body": "Take the sentence \"The green pigment chlorophyll absorbs light energy in plant cells.\" The generator blanks the term and produces a fill-in-the-blank question with the answer \"cells\" and that exact sentence as its source excerpt."
+        }
+      ]
+    },
     {
       "id": "workflow",
       "title": "From notes to printed quiz",
@@ -216,6 +227,28 @@
     {
       "question": "Who is this for?",
       "answer": "Teachers who write weekly quizzes from their own handouts, and students revising from their own notes. Both get the same tool: paste the material, get an answer key you can defend, and print what the lesson needs."
+    }
+  ],
+  "links": [
+    {
+      "href": "/pdf-quiz-generator/",
+      "label": "PDF quiz generator",
+      "text": "Turn a text-based PDF into a printable quiz with an answer key. Scanned PDFs are not read — see the page for what to check."
+    },
+    {
+      "href": "/pricing/",
+      "label": "Pricing",
+      "text": "What free includes and what the paid plans cost, in the same table."
+    },
+    {
+      "href": "/about/",
+      "label": "About",
+      "text": "What the tool is, who makes it and how the questions are produced."
+    },
+    {
+      "href": "/contact/",
+      "label": "Contact",
+      "text": "Questions about the tool, a bug in a file, or a plan you are on."
     }
   ],
   "schema": {
