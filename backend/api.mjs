@@ -530,9 +530,19 @@ export async function handleApi(request, env, ctx) {
       const props = body?.props && typeof body?.props === "object"
         ? JSON.stringify(body.props).slice(0, 4000)
         : "{}";
-      // Count tab entrances without retaining identifiers or attribution in aggregate mode.
-      const aggregateProps = name === "page_view" && body?.props?.entrance === true
-        ? JSON.stringify({ entrance: true }) : "{}";
+      // Aggregate rows keep no identifiers and no attribution: no sid, referrer host,
+      // utm or any other prop. The build this visit was rendered from
+      // (props.site_version_id, carried from the page's own shipsite-version meta tag)
+      // and the visit's entrance flag are measurement about the build, not visitor
+      // attribution, so they stay: a page view has to be attributable to a build.
+      // Anything else is dropped here; never infer a version from the timestamp.
+      const src = body?.props && typeof body.props === "object" ? body.props : {};
+      const rawVersion = typeof src.site_version_id === "string" ? src.site_version_id : "";
+      const siteVersion = /^ver_[A-Za-z0-9_.-]{8,124}$/.test(rawVersion) ? rawVersion.slice(0, 130) : "";
+      const aggregate = {};
+      if (name === "page_view" && src.entrance === true) aggregate.entrance = true;
+      if (siteVersion) aggregate.site_version_id = siteVersion;
+      const aggregateProps = Object.keys(aggregate).length ? JSON.stringify(aggregate) : "{}";
       await env.DB.prepare(
         `INSERT INTO shipsite_events(id, name, path, sid, props, created_at)
          VALUES (?, ?, ?, ?, ?, ?)`,
