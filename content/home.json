@@ -19,8 +19,16 @@
     {
       "id": "what-is-an-ai-quiz-generator",
       "title": "What is an AI quiz generator?",
-      "body": "An AI quiz generator reads text you provide — class notes, a textbook chapter, a slide deck, a study guide or a text-based PDF — and turns it into questions you can answer and check. This one runs the rule engine on your device: it finds sentences with a key term, blanks the term out and writes the answer from the same sentence, so every answer quotes the excerpt it came from. Paste your notes, generate, edit, then answer, retry, make flashcards or print the sheet with the answer key.",
+      "body": "An AI quiz generator reads text you provide — class notes, a textbook chapter, a slide deck, a study guide or a text-based PDF — and turns it into questions you can answer and check.",
       "items": [
+        {
+          "title": "How this one writes questions",
+          "body": "It runs the rule engine on your device: it finds sentences with a key term, blanks the term out and writes the answer from the same sentence, so every answer quotes the excerpt it came from."
+        },
+        {
+          "title": "From paste to print",
+          "body": "Paste your notes, generate, edit, then answer, retry, make flashcards or print the sheet with the answer key."
+        },
         {
           "title": "A real example from this page",
           "body": "Take the sentence \"The green pigment chlorophyll absorbs light energy in plant cells.\" The generator blanks the term and produces a fill-in-the-blank question with the answer \"cells\" and that exact sentence as its source excerpt."
