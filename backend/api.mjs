@@ -1,3 +1,5 @@
+import { handlePayRelay, verifyRelaySignature } from "./pay-relay.mjs"
+
 // AI Quiz Generator — Worker API (backend contract: .shipsite/plan/backend-contract.md).
 // All routes are same-origin JSON; D1 bound as DB. No platform layer, no
 // third-party runtime: the Worker owns sign-in, payments, AI queue and contact.
@@ -115,8 +117,12 @@ const oauthReady = (env) => Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SE
 const payKey = (env) => env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || null;
 const payConnected = (env) => Boolean(payKey(env));
 
+// One call site for provider requests, so an offline harness can inject a mock
+// provider (capture requests, no network) while the Worker keeps calling the
+// real API. Tests set __payProvider; production never does.
 async function stripe(env, path, params) {
   const body = new URLSearchParams(params);
+  if (typeof env.__payProvider === "function") return env.__payProvider(path, body);
   const response = await fetch(`https://api.stripe.com/v1/${path}`, {
     method: "POST",
     headers: {
@@ -334,7 +340,11 @@ export async function handleApi(request, env, ctx) {
       return redirect(session.url, 302);
     }
 
-    // ----- pay return -----
+    // ----- pay return: never grants from the redirect alone -----
+    // Payment is settled by the signed webhook/relay path (fulfilOnce), which
+    // verifies mode, project, durable order, purchaser, plan, currency and
+    // amount. The browser return may only refresh an entitlement the provider
+    // itself already confirmed for this exact checkout session, server-side.
     if (method === "GET" && path === "/api/pay/return") {
       if (await rateLimit(env, "payreturn:" + clientIp(request), 60, 60000)) return fail("rate_limited", 429);
       const sessionId = url.searchParams.get("session_id");
@@ -381,9 +391,41 @@ export async function handleApi(request, env, ctx) {
     }
 
     // ----- pay webhook -----
+    // Signed relay events take the same route; without a PAYMENT_WEBHOOK_SECRET
+    // (setup, not an error) they are verified with OWNER_RELAY_SECRET instead,
+    // which fails closed when that secret is absent.
+    if (method === "POST" && path === "/api/pay/relay") return handlePayRelay(request, env)
     if (method === "POST" && path === "/api/pay/webhook") {
       if (await rateLimit(env, "webhook:" + clientIp(request), 120, 60000)) return fail("rate_limited", 429);
       const secret = env.PAYMENT_WEBHOOK_SECRET || env.PAYMENT_SECRET_KEY || null;
+      const relaySignature = request.headers.get("stripe-signature") ?? "";
+      let relayHandled = null;
+      // A signed relay event has no PAYMENT_WEBHOOK_SECRET of its own: it is
+      // verified with OWNER_RELAY_SECRET and handled by the relay path. An
+      // unsigned request must fail here (401) instead of falling through to
+      // the direct path, which would treat a missing key as a 503.
+      if (!secret) {
+        if (!relaySignature) return fail("payment_not_connected", 503);
+        const relayVerified = await verifyRelaySignature({
+          secret: env.OWNER_RELAY_SECRET ?? null,
+          header: relaySignature,
+          body: await request.text(),
+        });
+        if (!relayVerified.ok) {
+          return relayVerified.code === "missing_secret"
+            ? fail("payment_not_connected", 503)
+            : fail(relayVerified.error, relayVerified.status);
+        }
+        return handlePayRelay(request, env);
+      } else if (relaySignature) {
+        const relayVerified = await verifyRelaySignature({
+          secret: env.OWNER_RELAY_SECRET ?? null,
+          header: relaySignature,
+          body: await request.text(),
+        })
+        if (relayVerified.ok) relayHandled = await handlePayRelay(request, env)
+      }
+      if (relayHandled) return relayHandled
       if (!secret) return fail("payment_not_connected", 503);
       const payload = await request.text();
       let event;
@@ -393,6 +435,8 @@ export async function handleApi(request, env, ctx) {
       const parts = Object.fromEntries(sigHeader.split(",").map((p) => p.split("=", 2)));
       const expected = await hmacHexAsync(secret, `${parts.t ?? ""}.${payload}`);
       if (!parts.v1 || parts.v1 !== expected) return fail("invalid_signature", 401);
+      const relayResult = await handlePayRelay(request, env)
+      if (relayResult) return relayResult
       const inserted = await env.DB.prepare(
         "INSERT OR IGNORE INTO payment_events(provider_event_id, processed_at) VALUES (?, ?)",
       ).bind(event.id, nowIso()).run();
