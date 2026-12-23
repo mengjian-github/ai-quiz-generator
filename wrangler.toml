@@ -20,7 +20,6 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 SHIPSITE_SITE_DOMAIN = "aiquizgenerator.net"
-OWNER_RELAY_SECRET = ""
 NEXT_PUBLIC_SITE_URL = "https://prj-4bb35255-bae-ai-quiz-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_4bb35255-bae"
@@ -49,7 +48,6 @@ database_id = "1e6acaf6-8b73-49b5-a8ca-aadc34eb0816"
 [env.preview.vars]
 SHIPSITE_PROJECT_ID = "prj_4bb35255-bae"
 SHIPSITE_SITE_DOMAIN = "aiquizgenerator.net"
-OWNER_RELAY_SECRET = ""
 NEXT_PUBLIC_SITE_URL = "https://prj-4bb35255-bae-ai-quiz-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -77,6 +75,5 @@ database_id = "7789246a-224f-476e-bf3a-b6d9271cbec9"
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_4bb35255-bae"
 SHIPSITE_SITE_DOMAIN = "aiquizgenerator.net"
-OWNER_RELAY_SECRET = ""
 NEXT_PUBLIC_SITE_URL = "https://aiquizgenerator.net"
 SHIPSITE_ENVIRONMENT = "production"
