@@ -313,6 +313,12 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 .a-q-hero-intro .a-q-hero-links a, .a-q-hero-intro .a-q-hero-links a:hover { color: var(--accent); }
 #main .a-q-example-figure { margin: 20px auto; max-width: none; text-align: left; color: var(--ink); }
 #main .a-q-example-figure figcaption { color: #475947; margin-bottom: 12px; }
+/* The hero band paints the dark accent ground, so its example figure keeps the
+   hero's own light ink instead of the light-section ink above. */
+#main .a-q-hero .a-q-example-figure { color: #F4F3EA; }
+#main .a-q-hero .a-q-example-figure figcaption { color: #E7EFE6; }
+#main .a-q-hero .quiz-example-note a { color: #F4F3EA; font-weight: 600; text-underline-offset: 3px; }
+#main .a-q-hero .quiz-example-note a:hover { color: var(--secondary); }
 :is(.a-q-container, .ss-container) > .a-q-sections { margin: 44px auto 0; }
 .a-q-sections > *, .a-q-container > .a-q-page-index, .a-q-container > .a-q-contact-grid { width: min(100%, 1080px); margin-inline: auto; }
 .a-q-section h2 { max-width: var(--a-q-measure); }
