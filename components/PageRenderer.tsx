@@ -264,7 +264,12 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // else about the composition contract changes per locale.
   const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
   const preview = isPreviewDeployment();
-  const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
+  // The build's version id. The build environment names it SHIPSITE_VERSION_ID; next.config.ts
+  // passes it on as NEXT_PUBLIC_SHIPSITE_VERSION_ID so the measurement kit's own bundle and this
+  // meta tag always name the same build (the kit sends no version when the two disagree). Only a
+  // validated id is rendered: the kit and the Worker both test it against this shape.
+  const rawVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID || process.env.SHIPSITE_VERSION_ID || "";
+  const deployedVersionId = /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(rawVersionId) ? rawVersionId : "unversioned";
   // No analytics, ads, sign-in or checkout script, preview notice or skip
   // link is stamped here (owner 2026-11-20): the site's own code adds each
   // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
