@@ -38,7 +38,7 @@
     {
       "id": "workflow",
       "title": "From notes to printed quiz",
-      "body": "The whole loop happens on one page, in order. Here is what each step gives you.",
+      "body": "The whole loop happens on one page, in order. Here is what each step gives you. The free mode is what these steps run on; [what the paid plans include](/pricing/) is on the pricing page.",
       "steps": [
         {
           "title": "Add your material",
@@ -230,7 +230,7 @@
     },
     {
       "question": "Why is there a paid plan at all?",
-      "answer": "The free rules cover recall practice on any text you already have, at no cost to you or to us. AI drafting is different: it runs on a paid cloud model, so it is sold as a subscription instead of being given away thin. The free loop stays complete for what it does."
+      "answer": "The free rules cover recall practice on any text you already have, at no cost to you or to us. AI drafting is different: it runs on a paid cloud model, so it is sold as a subscription instead of being given away free. [What the paid plans include](/pricing/) is on the pricing page; the free loop stays complete for what it does."
     },
     {
       "question": "Who is this for?",
