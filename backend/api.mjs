@@ -49,6 +49,62 @@ function cookieHeader(name, value, maxAgeSeconds, extra = "") {
   return extra ? `${base}; ${extra}` : base;
 }
 
+// ---------- first-party event rows ----------
+
+// The build a page view was rendered from. Same shape the measurement kit validates
+// (lib/shipsite-events.ts): ver_ plus 1-124 letters, digits, underscore, dot or dash.
+const EVENT_VERSION_RE = /^ver_[a-zA-Z0-9_.-]{1,124}$/;
+const EVENT_NAME_RE = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
+const EVENT_SID_RE = /^[0-9a-f]{16}$/;
+
+// The props the measurement kit sends (lib/shipsite-events.ts, lib/shipsite-funnel.js)
+// and this site's own calls. Everything else, free text included, is dropped before a row
+// is written, and a string value never carries a URL, a query or a title.
+const EVENT_PROPS = new Set([
+  "site_version_id", "probe", "entrance",
+  "attempt_id", "ref", "retry", "sample", "sample_code", "demo", "source", "referrer",
+  "offer_id", "variant", "moment", "plan_id", "tier_id", "period", "amount_usd", "currency",
+  "order_id_digest", "provider", "method", "mode", "livemode", "status", "error_code", "reason",
+  "format", "count", "result_count", "question_count", "quiz_type", "kind", "type", "state", "step",
+  "language", "file_kind", "file_count", "size_bucket", "bucket", "tool", "tool_id",
+]);
+const EVENT_PROP_PATTERNS = [/^utm_(?:source|medium|campaign|content)$/];
+// An anonymous count keeps only what is measured about the build and the probe: no session id,
+// no join ids, no attribution, no checkout references, nothing the visitor typed.
+const EVENT_ANONYMOUS_PROPS = new Set(["site_version_id", "probe", "entrance"]);
+
+const eventMarked = (value) =>
+  value === 1 || value === true || (typeof value === "string" && /^(?:1|true)$/i.test(value.trim()));
+
+// Only the page's own path is stored: a pathname, never a query string, a fragment or a full URL.
+function eventPath(value) {
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//")) return "";
+  const clean = value.split(/[?#]/)[0].slice(0, 256);
+  return clean.includes("\\") ? "" : clean;
+}
+
+function eventProps(src, name, linked) {
+  const out = {};
+  for (const [field, value] of Object.entries(src)) {
+    if (!/^[a-z][a-z0-9_]{0,39}$/.test(field)) continue;
+    if (!EVENT_PROPS.has(field) && !EVENT_PROP_PATTERNS.some((re) => re.test(field))) continue;
+    if (!linked && !EVENT_ANONYMOUS_PROPS.has(field)) continue;
+    if (field === "site_version_id") {
+      // The page's own build id, validated; never inferred from anything else.
+      if (typeof value === "string" && EVENT_VERSION_RE.test(value)) out.site_version_id = value;
+    } else if (field === "entrance") {
+      if (name === "page_view" && value === true) out.entrance = true;
+    } else if (field === "probe") {
+      if (eventMarked(value)) out.probe = 1;
+    } else if (typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value))) {
+      out[field] = value;
+    } else if (typeof value === "string" && value.length > 0 && value.length <= 120 && !/[\s?#]|:\/\//.test(value)) {
+      out[field] = value;
+    }
+  }
+  return out;
+}
+
 // ---------- rate limiting (rate_limits fixed window, cleaned by expiry) ----------
 
 async function rateLimit(env, key, limit, windowMs) {
@@ -567,30 +623,24 @@ export async function handleApi(request, env, ctx) {
       if (!env.DB) return fail("storage_unavailable", 503);
       let body;
       try { body = await request.json(); } catch { return fail("invalid_payload", 400); }
-      const name = typeof body?.name === "string" ? body.name.slice(0, 64) : "";
-      const pathValue = typeof body?.path === "string" ? body.path.slice(0, 256) : "";
-      if (!name) return fail("invalid_payload", 400);
-      const sid = typeof body?.sid === "string" && body.sid ? body.sid.slice(0, 64) : "";
-      const props = body?.props && typeof body?.props === "object"
-        ? JSON.stringify(body.props).slice(0, 4000)
-        : "{}";
+      const name = typeof body?.name === "string" ? body.name : "";
+      if (!EVENT_NAME_RE.test(name)) return fail("invalid_payload", 400);
+      const pathValue = eventPath(body?.path);
+      const sid = typeof body?.sid === "string" && EVENT_SID_RE.test(body.sid) ? body.sid : "";
       // Aggregate rows keep no identifiers and no attribution: no sid, referrer host,
       // utm or any other prop. The build this visit was rendered from
-      // (props.site_version_id, carried from the page's own shipsite-version meta tag)
-      // and the visit's entrance flag are measurement about the build, not visitor
-      // attribution, so they stay: a page view has to be attributable to a build.
-      // Anything else is dropped here; never infer a version from the timestamp.
+      // (props.site_version_id, carried from the page's own shipsite-version meta tag),
+      // the probe flag of an automated browser and the visit's entrance flag are
+      // measurement about the build, not visitor attribution, so they stay: a page view
+      // has to be attributable to a build. Anything else is dropped here; never infer a
+      // version from the timestamp. A row with a session id keeps the kit's own props,
+      // filtered through the same allowlist.
       const src = body?.props && typeof body.props === "object" ? body.props : {};
-      const rawVersion = typeof src.site_version_id === "string" ? src.site_version_id : "";
-      const siteVersion = /^ver_[A-Za-z0-9_.-]{8,124}$/.test(rawVersion) ? rawVersion.slice(0, 130) : "";
-      const aggregate = {};
-      if (name === "page_view" && src.entrance === true) aggregate.entrance = true;
-      if (siteVersion) aggregate.site_version_id = siteVersion;
-      const aggregateProps = Object.keys(aggregate).length ? JSON.stringify(aggregate) : "{}";
+      const props = JSON.stringify(eventProps(src, name, Boolean(sid)));
       await env.DB.prepare(
         `INSERT INTO shipsite_events(id, name, path, sid, props, created_at)
          VALUES (?, ?, ?, ?, ?, ?)`,
-      ).bind(randomId(), name, pathValue, sid || null, sid ? props : aggregateProps, nowIso()).run();
+      ).bind(randomId(), name, pathValue, sid || null, props, nowIso()).run();
       return json({ ok: true }, 202);
     }
 
