@@ -22,6 +22,9 @@
 const cspManifestCache = new WeakMap();
 
 import { handleApi } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/pay-fulfill.mjs";
 
 export const scheduled = (event, env, ctx) => handleScheduled(env, ctx);
 
@@ -217,6 +220,17 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform-owned auth and relay kit: mounted before the static fallback,
+    // the catch-all 404 and handleApi, so Google sign-in and relayed Stripe
+    // events are handled by lib/shipsite-auth.mjs and lib/shipsite-relay.mjs.
+    // /api/auth/me, /api/auth/logout and /api/pay/webhook stay on the site's
+    // own handlers below these mounts (owner-accounts.md).
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
+
     const { pathname } = new URL(request.url);
     if (pathname === "/api" || pathname.startsWith("/api/")) return handleApi(request, env, ctx);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);

@@ -6,6 +6,9 @@ import { handlePayRelay, verifyRelaySignature } from "./pay-relay.mjs"
 const SESSION_COOKIE = "aq_session";
 const OAUTH_STATE_COOKIE = "aq_oauth_state";
 const SESSION_TTL_DAYS = 30;
+// Platform session cookies (lib/shipsite-auth.mjs): the signed-in visitor.
+const SHIPSESSION_COOKIE = "shipsite_session";
+const SHIPSESSION_HINT_COOKIE = "shipsite_session_hint";
 
 // ---------- small helpers ----------
 
@@ -146,6 +149,39 @@ async function createSession(env, userId) {
 }
 
 // ---------- entitlement ----------
+
+// ---------- platform session (shipsite_sessions, written by handleShipsiteAuth) ----------
+
+const acceptsHtml = (request) =>
+  (request.headers.get("accept") ?? "").includes("text/html");
+
+// One unexpired shipsite_sessions row for the shipsite_session cookie token:
+// token_hash is the token's SHA-256 hex. Returns null for no cookie, no row
+// or an expired row — /api/auth/me answers 401 then.
+async function identityForRequest(env, request) {
+  const token = parseCookies(request)[SHIPSESSION_COOKIE];
+  if (!token) return null;
+  const tokenHash = await sha256Hex(token);
+  const row = await env.DB.prepare(
+    `SELECT user_sub, user_email, user_name, user_picture FROM shipsite_sessions
+     WHERE token_hash = ? AND expires_at > ? LIMIT 1`,
+  ).bind(tokenHash, nowIso()).first();
+  if (!row || !row.user_sub) return null;
+  return row;
+}
+
+// The visitor's plan: a paid tier while this project holds an active
+// entitlement grant for them, free otherwise.
+async function planForSub(env, userSub) {
+  const grant = await env.DB.prepare(
+    `SELECT tier_id FROM entitlement_grants
+     WHERE project_id = ? AND (user_sub = ? OR account_id = ?)
+       AND status = 'active' AND expires_at > ?
+     ORDER BY expires_at DESC LIMIT 1`,
+  ).bind(env.SHIPSITE_PROJECT_ID ?? "", userSub, userSub, nowIso()).first();
+  if (!grant || !grant.tier_id) return { tier: "free", subscription: false };
+  return { tier: String(grant.tier_id), subscription: true };
+}
 
 async function activeOrders(env, userId) {
   const { results } = await env.DB.prepare(
@@ -334,24 +370,40 @@ export async function handleApi(request, env, ctx) {
     // ----- me -----
     if (method === "GET" && path === "/api/auth/me") {
       if (await rateLimit(env, "me:" + clientIp(request), 60, 60000)) return fail("rate_limited", 429);
-      const user = await userForRequest(env, request);
-      if (!user) return json({ authenticated: false, user: null });
-      const orders = await activeOrders(env, user.id);
+      const identity = await identityForRequest(env, request);
+      if (!identity) return json({ signedIn: false }, 401);
+      const plan = await planForSub(env, identity.user_sub);
       return json({
-        authenticated: true,
-        user: { id: user.id, email: user.email, name: user.name },
-        plan: orders[0]
-          ? { tier: orders[0].plan_id, billing_period: orders[0].billing_period, status: "active", current_period_end: orders[0].current_period_end }
-          : { tier: "free", billing_period: "none", status: "free" },
+        signedIn: true,
+        user: { email: identity.user_email, name: identity.user_name, picture: identity.user_picture },
+        plan: plan.tier,
+        subscription: plan.subscription,
       });
     }
 
     // ----- logout -----
     if (method === "POST" && path === "/api/auth/logout") {
       if (await rateLimit(env, "logout:" + clientIp(request), 30, 60000)) return fail("rate_limited", 429);
-      const token = parseCookies(request)[SESSION_COOKIE];
-      if (token) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await sha256Hex(token)).run();
-      return json({ ok: true }, 200, { "set-cookie": cookieHeader(SESSION_COOKIE, "", 0) });
+      const token = parseCookies(request)[SHIPSESSION_COOKIE];
+      if (token) {
+        await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?")
+          .bind(await sha256Hex(token)).run();
+      }
+      // Browser navigation lands on the home page; a fetch gets the JSON.
+      if (acceptsHtml(request)) {
+        return redirect("/", 303, {
+          "set-cookie": [
+            cookieHeader(SHIPSESSION_COOKIE, "", 0),
+            cookieHeader(SHIPSESSION_HINT_COOKIE, "", 0),
+          ].join(", "),
+        });
+      }
+      return json({ ok: true, signedIn: false }, 200, {
+        "set-cookie": [
+          cookieHeader(SHIPSESSION_COOKIE, "", 0),
+          cookieHeader(SHIPSESSION_HINT_COOKIE, "", 0),
+        ].join(", "),
+      });
     }
 
     // ----- pay checkout -----
