@@ -1,5 +1,5 @@
 import { generateQuiz } from "@/lib/quiz-engine";
-import { QuizTool, SampleLink } from "./QuizTool";
+import { QuizTool, SampleLink, QuizExampleOutput } from "./QuizTool";
 import { Sections, Prose, PageLinks } from "./ContentBlocks";
 import { SiteHeader, SiteFooter, SkipLink } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -19,6 +19,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <h1 id="page-title">{content.h1}</h1>
           <div className="a-q-tool-slot">
             <QuizTool strings={strings} />
+            <QuizExampleOutput strings={strings} />
           </div>
         </section>
         <section className="a-q-hero-intro" aria-label="Quiz example">

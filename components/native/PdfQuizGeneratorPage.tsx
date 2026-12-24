@@ -1,4 +1,4 @@
-import { QuizTool } from "./QuizTool";
+import { QuizTool, QuizExampleOutput } from "./QuizTool";
 import { Prose, Sections } from "./ContentBlocks";
 import { SiteHeader, SiteFooter, SkipLink } from "@/components/site/SiteChrome";
 import { Points } from "@/components/Layout";
@@ -21,6 +21,7 @@ export default function PdfQuizGeneratorPage({ route, content, config }: NativeR
           <Prose text={content.heroText} />
           <div id="quiz" className="a-q-tool-slot">
             <QuizTool strings={strings} toolId="pdf-quiz" />
+            <QuizExampleOutput strings={strings} />
           </div>
         </section>
         <div className="a-q-container">

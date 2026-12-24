@@ -7,7 +7,36 @@ import { ToolFrame } from "@/components/Layout";
 import { generateQuiz, isAnswerCorrect, type QuizQuestion } from "@/lib/quiz-engine";
 import type { UiStrings } from "@/lib/ui-strings";
 
-const SAMPLE = `The planet Jupiter is the largest planet in our solar system. It is a gas giant with a diameter of about 139,820 kilometres. Jupiter's Great Red Spot is an enormous storm that has lasted for centuries. The planet has at least 95 recognised moons. Its four largest moons are called the Galilean moons because Galileo Galilei observed them in 1610. Europa has an icy surface and may hold a salty ocean underneath. Jupiter rotates faster than any other planet, completing one day in just under ten hours. Its strong magnetic field creates intense radiation belts around the planet.`;
+export const SAMPLE = `The planet Jupiter is the largest planet in our solar system. It is a gas giant with a diameter of about 139,820 kilometres. Jupiter's Great Red Spot is an enormous storm that has lasted for centuries. The planet has at least 95 recognised moons. Its four largest moons are called the Galilean moons because Galileo Galilei observed them in 1610. Europa has an icy surface and may hold a salty ocean underneath. Jupiter rotates faster than any other planet, completing one day in just under ten hours. Its strong magnetic field creates intense radiation belts around the planet.`;
+
+/**
+ * The tool's own output, computed from the same sample text the sample button loads,
+ * shown next to the tool before any input so a visitor can verify what comes back.
+ * It is a static preview: no customer action, no result state of its own.
+ */
+export function QuizExampleOutput({ strings, toolId = "quiz" }: { strings: UiStrings; toolId?: string }) {
+  const t = strings.tool;
+  const [example] = generateQuiz(SAMPLE, 1).questions;
+  const [before, after] = example.prompt.split("_____");
+  const source = SAMPLE.split(". ")[0] + ".";
+  return (
+    <figure className="a-q-example-figure quiz-example-output">
+      <figcaption><strong>{t.sample}</strong> · {t.resultTitle}</figcaption>
+      <div className="quiz-card">
+        <p className="quiz-card-meta"><span>{example.type === "cloze" ? t.typeCloze : t.typeDefinition}</span></p>
+        <p className="quiz-source"><mark>{source}</mark></p>
+        <p className="quiz-question">{example.type === "cloze" ? <>{before}<strong aria-label={t.yourAnswer}>_____</strong>{after}</> : example.prompt}</p>
+        <details className="quiz-hint">
+          <summary>{t.answer}</summary>
+          <p>{example.answer}</p>
+        </details>
+      </div>
+      <p className="quiz-example-note">
+        <a href={`#${toolId}-notes`}>{t.pasteNotes}</a> · <a href={`#${toolId}`}>{t.sample}</a>
+      </p>
+    </figure>
+  );
+}
 
 type Tab = "quiz" | "answers" | "cards";
 type ToolStage = "idle" | "working" | "result" | "error";

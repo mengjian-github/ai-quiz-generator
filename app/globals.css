@@ -64,6 +64,24 @@ main { display: block; }
 .a-q-hero-links a:hover { color: var(--secondary); }
 .a-q-example-figure { margin: 28px 0 0; text-align: left; }
 .a-q-example-figure figcaption { font-size: 14px; color: #E7EFE6; margin-bottom: 10px; }
+
+/* The tool's own sample output block (components/ToolResults.tsx): the input the
+   sample came from, its exact wording, and the expected answer to check against. */
+.ss-results { margin: 24px 0 0; text-align: left; display: grid; gap: 14px; }
+.ss-results .ss-results-input,
+.ss-results .ss-results-answer { font-size: 16px; line-height: 1.7; color: var(--ink); }
+.ss-results .ss-results-label,
+.ss-results .ss-results-expected { font-size: 13px; color: var(--text-muted); }
+.ss-results .ss-results-answer { margin-top: 4px; }
+.ss-results .ss-results-try { margin-top: 4px; }
+
+/* Its example sits below the tool rather than beside it: on narrow screens the
+   result column would run to 287px, and a 139-character passage needs a real measure. */
+.ss-tool-column { min-width: 0; }
+.ss-tool-column .ss-results { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1080px) {
+  .ss-tool-column .ss-results { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; }
+}
 .a-q-example-figure .quiz-card,
 .a-q-example-figure .quiz-card > p,
 .a-q-example-figure .quiz-card .blank,
