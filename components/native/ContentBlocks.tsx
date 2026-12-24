@@ -14,7 +14,14 @@ export function InlineCopy({ text }: { text: string }) {
 
 export function Prose({ text, className = "" }: { text: string; className?: string }) {
   return <div className={`a-q-prose ${className}`}>
-    {text.split(/\n\s*\n/).map((paragraph, index) => <p key={index}><InlineCopy text={paragraph} /></p>)}
+    {text.split(/\n\s*\n/).map((paragraph, index) => {
+      const lines = paragraph.split(/\n/).map(line => line.trim()).filter(Boolean);
+      // One long block of text is read less; a paragraph broken into short
+      // lines becomes a scannable list instead, with every line kept whole.
+      // \n\n stays a paragraph break; single \n inside a paragraph is the list break.
+      if (lines.length > 1) return <ul key={index} className="a-q-prose-list">{lines.map(line => <li key={line}><InlineCopy text={line.replace(/^\s*[-*]\s+/, "")} /></li>)}</ul>;
+      return <p key={index}><InlineCopy text={lines.join(" ")} /></p>;
+    })}
   </div>;
 }
 
