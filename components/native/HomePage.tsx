@@ -11,7 +11,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <SkipLink label="Skip to main content" />
       <SiteHeader config={config} route={route} />
       <main id="main">
-        <section className="a-q-hero" aria-labelledby="page-title">
+        <section id="home" className="a-q-hero" aria-labelledby="page-title">
           <h1 id="page-title">{content.h1}</h1>
           <div className="a-q-tool-slot">
             <QuizTool strings={strings} toolId="home" />
@@ -41,7 +41,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <section className="a-q-closing">
             <h2>Make a quiz from your own notes</h2>
             <p>Paste a lesson or drop a file, and the first questions are on screen in seconds — nothing leaves your device.</p>
-            <a className="a-q-button a-q-button-primary" href="#quiz">Add your notes and make the quiz</a>
+            <a className="a-q-button a-q-button-primary" href="#home">Add notes or choose a file</a>
           </section>
           <p><small>Last updated <time dateTime="2026-12-20">December 20, 2026</time></small></p>
         </div>
