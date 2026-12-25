@@ -225,10 +225,10 @@ export default {
     // events are handled by lib/shipsite-auth.mjs and lib/shipsite-relay.mjs.
     // /api/auth/me, /api/auth/logout and /api/pay/webhook stay on the site's
     // own handlers below these mounts (owner-accounts.md).
-    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: "prj_4bb35255-bae" });
     if (authResponse) return authResponse;
 
-    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: "prj_4bb35255-bae", fulfill: (event, e) => fulfillStripeEvent(event, e) });
     if (relayResponse) return relayResponse;
 
     const { pathname } = new URL(request.url);

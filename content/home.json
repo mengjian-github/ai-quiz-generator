@@ -38,7 +38,7 @@
     {
       "id": "workflow",
       "title": "From notes to printed quiz",
-      "body": "The whole loop happens on one page, in order. Here is what each step gives you. The free mode is what these steps run on; [what the paid plans include](/pricing/) is on the pricing page.",
+      "body": "The whole loop happens on one page, in order. Here is what each step gives you. The free mode is what these steps run on.",
       "steps": [
         {
           "title": "Add your material",
@@ -169,10 +169,6 @@
       "body": "As an AI quiz generator for students, the free loop is built for revision — all offline, all from your own notes. Flip the same terms and definitions into flashcards for spaced review.",
       "items": [
         {
-          "title": "Answer the quiz",
-          "body": "Automatic grading against the answer key."
-        },
-        {
           "title": "Retry only what you missed",
           "body": "Until the ones you missed are the ones you know."
         },
@@ -214,7 +210,7 @@
   "faq": [
     {
       "question": "Does it work without an internet connection?",
-      "answer": "Yes. Once the page has loaded the first time, the entire free loop — reading your file, writing questions, editing, grading, flashcards and printing — runs offline. Disconnecting mid-quiz loses nothing. The only mode that needs a connection is the paid AI drafting."
+      "answer": "Yes. Once the page has loaded the first time, everything runs in your browser with no network requests, so disconnecting mid-quiz loses nothing. The only mode that needs a connection is the paid AI drafting."
     },
     {
       "question": "Are my notes uploaded anywhere?",
@@ -282,7 +278,7 @@
             "name": "Does it work without an internet connection?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Once the page has loaded the first time, the entire free loop — reading your file, writing questions, editing, grading, flashcards and printing — runs offline. The only mode that needs a connection is the paid AI drafting."
+              "text": "Yes. Once the page has loaded the first time, everything runs in your browser with no network requests, so disconnecting mid-quiz loses nothing. The only mode that needs a connection is the paid AI drafting."
             }
           },
           {
