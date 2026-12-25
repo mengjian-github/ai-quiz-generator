@@ -21,7 +21,7 @@ export default function PdfQuizGeneratorPage({ route, content, config }: NativeR
           <Prose text={content.heroText} />
           <div id="quiz" className="a-q-tool-slot">
             <QuizTool strings={strings} toolId="pdf-quiz" />
-            <QuizExampleOutput strings={strings} />
+            <QuizExampleOutput strings={strings} toolId="pdf-quiz" />
           </div>
         </section>
         <div className="a-q-container">
