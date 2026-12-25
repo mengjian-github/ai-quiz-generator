@@ -204,6 +204,23 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// Test-facing router (offline checkout harness): the same API path the live
+// fetch uses — platform auth mount, relay mount, then the site's handleApi —
+// without static assets or redirect layers. Injected env supplies bindings.
+export function createRouter({ projectId } = {}) {
+  return {
+    async handle(request, env, ctx) {
+      const authResponse = await handleShipsiteAuth(request, env, { projectId });
+      if (authResponse) return authResponse;
+      const relayResponse = await handleShipsiteRelay(request, env, { projectId, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+      if (relayResponse) return relayResponse;
+      const { pathname } = new URL(request.url);
+      if (pathname === "/api" || pathname.startsWith("/api/")) return handleApi(request, env, ctx);
+      return new Response("not found", { status: 404 });
+    },
+  };
+}
+
 export default {
   async fetch(request, env, ctx) {
     const incoming = new URL(request.url);

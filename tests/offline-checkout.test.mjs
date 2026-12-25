@@ -228,7 +228,7 @@ function dbQuery(db, sqlRaw, args) {
     return { results: [] };
   }
 
-  const insert = /^INSERT\s+OR\s+\w+\s+INTO\s+"?(\w+)"?\s*(?:\(([^)]*)\))?\s*VALUES\s*\(([\s\S]*?)\)\s*(?:ON CONFLICT[\s\S]*)?$/i.exec(head);
+  const insert = /^INSERT(?:\s+OR\s+\w+)?\s+INTO\s+"?(\w+)"?\s*(?:\(([^)]*)\))?\s*VALUES\s*\(([\s\S]*?)\)\s*(ON CONFLICT[\s\S]*)?$/i.exec(head);
   if (insert) {
     const table = ensureTable(db, insert[1]);
     const cols = (insert[2] || table.columns.join(",")).split(",").map((c) => c.trim().replace(/"/g, ""));
@@ -238,6 +238,32 @@ function dbQuery(db, sqlRaw, args) {
       row[col] = values[i];
     });
     for (const col of cols) if (!(col in row)) row[col] = null;
+    const conflict = insert[4];
+    if (conflict) {
+      const colsM = /ON CONFLICT\s*\(([^)]*)\)/i.exec(conflict);
+      const doUpdate = /DO\s+UPDATE\s+SET\s+([\s\S]*)/i.exec(conflict);
+      if (colsM) {
+        const keyCols = colsM[1].split(",").map((c) => c.trim().replace(/"/g, ""));
+        const target = table.rows.find((r) => keyCols.every((k) => eq(r[k], row[k])));
+        if (target && doUpdate) {
+          for (const piece of doUpdate[1].split(/,(?![^(]*\))/)) {
+            const m = /^"?(\w+)"?\s*=\s*([\s\S]*?)$/.exec(piece.trim());
+            if (!m) continue;
+            const [_, col, rhsRaw] = m;
+            const rhs = rhsRaw.trim();
+            const inc = /^(?:"?(\w+)"?)\s*\+\s*(\d+)$/.exec(rhs);
+            if (inc) target[inc[1]] = Number(target[inc[1]] || 0) + Number(inc[2]);
+            else if (rhs === "?") target[col] = row[col] ?? null;
+            else if (/^'([^']*)'$/.test(rhs)) target[col] = rhs.slice(1, -1);
+            else if (/^\d+(\.\d+)?$/.test(rhs)) target[col] = Number(rhs);
+          }
+          return { results: [], meta: { rows_written: 1 } };
+        }
+        if (target && !doUpdate) {
+          return { results: [], meta: { rows_written: 0 } }; // DO NOTHING
+        }
+      }
+    }
     table.rows.push(row);
     return { results: [], meta: { rows_written: 1 } };
   }
@@ -305,46 +331,49 @@ function createHarnessDb(seed = {}) {
       table.rows.push({ ...row });
     }
   }
-  const prepare = (sql) => ({
-    bind: (...values) => run(sql, values),
-    run: () => run(sql, []),
-    all: () => Promise.resolve(run(sql, [])),
-    first: () => Promise.resolve(run(sql, []).results[0] ?? null),
-  });
+  const prepare = (sql) => {
+    const stmt = {
+      bind: (...values) => ({
+        run: () => stmt._run(values),
+        all: () => stmt._run(values),
+        first: () => stmt._run(values).then((result) => result.results[0] ?? null),
+        raw: () => stmt._run(values),
+      }),
+      run: () => stmt._run([]),
+      all: () => stmt._run([]),
+      first: () => stmt._run([]).then((result) => result.results[0] ?? null),
+      _run: (values) => run(sql, values),
+    };
+    return stmt;
+  };
   const run = (sql, args) => Promise.resolve(dbQuery(db, sql, args));
-  return { prepare };
+  return { prepare, tables: db.tables, _tables: db.tables };
 }
 
 // ---------- a mock provider: every request is captured, none is sent ----------
 
 function createMockProvider({ plans }) {
   const calls = [];
-  const impl = async (apiPath, params) => {
+  const sessions = new Map();
+  const impl = async (apiPath, params, method = "POST") => {
     const body = Object.fromEntries(params.entries());
-    calls.push({ path: apiPath, body });
-    if (apiPath !== "checkout/sessions") return { ok: true, data: {} };
-    const plan = plans.find((p) => p.id === body.client_reference_id);
-    if (!plan) return { ok: false, data: { error: { message: "Unknown price" } } };
-    if (body.mode === "subscription") {
-      return {
-        ok: true,
-        data: {
-          id: `cs_test_sub_${plan.id}`,
-          url: "https://checkout.mock.test/pay/sub",
-          mode: "subscription",
-        },
-      };
+    calls.push({ path: apiPath, body, method });
+    if (apiPath === "checkout/sessions" && method !== "GET") {
+      const id = `cs_test_${body.client_reference_id || crypto.randomUUID()}`;
+      const record = { id, url: `https://checkout.mock.test/pay/${id}`, mode: body.mode || "subscription" };
+      sessions.set(id, record);
+      return { ok: true, data: record };
     }
-    return {
-      ok: true,
-      data: {
-        id: `cs_test_${plan.id}`,
-        url: "https://checkout.mock.test/pay/one",
-        mode: "payment",
-      },
-    };
+    const retrieve = /^checkout\/sessions\/(cs_\w+)$/.exec(apiPath);
+    if (retrieve) {
+      const record = sessions.get(retrieve[1]);
+      return record
+        ? { ok: true, data: record }
+        : { ok: false, data: { error: { message: "No such checkout session" } } };
+    }
+    return { ok: true, data: {} };
   };
-  return { impl, calls };
+  return { impl, calls, sessions };
 }
 
 async function postApi(pathname, env, init = {}) {

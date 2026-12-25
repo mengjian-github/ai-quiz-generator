@@ -173,14 +173,21 @@ async function identityForRequest(env, request) {
 // The visitor's plan: a paid tier while this project holds an active
 // entitlement grant for them, free otherwise.
 async function planForSub(env, userSub) {
-  const grant = await env.DB.prepare(
-    `SELECT tier_id FROM entitlement_grants
-     WHERE project_id = ? AND (user_sub = ? OR account_id = ?)
-       AND status = 'active' AND expires_at > ?
-     ORDER BY expires_at DESC LIMIT 1`,
-  ).bind(env.SHIPSITE_PROJECT_ID ?? "", userSub, userSub, nowIso()).first();
-  if (!grant || !grant.tier_id) return { tier: "free", subscription: false };
-  return { tier: String(grant.tier_id), subscription: true };
+  // Orders are the one entitlement store this Worker writes, so the plan is
+  // read from them, joined through the account behind this shipsite session
+  // (users.google_sub). An unreadable store answers free, never an error.
+  try {
+    const row = await env.DB.prepare(
+      `SELECT o.plan_id FROM users u
+       JOIN orders o ON o.user_id = u.id AND o.status = 'active' AND o.current_period_end > ?
+       WHERE u.google_sub = ?
+       ORDER BY o.current_period_end DESC LIMIT 1`,
+    ).bind(nowIso(), userSub).first();
+    if (!row || !row.plan_id) return { tier: "free", subscription: false };
+    return { tier: String(row.plan_id), subscription: true };
+  } catch {
+    return { tier: "free", subscription: false };
+  }
 }
 
 async function activeOrders(env, userId) {
@@ -209,19 +216,51 @@ const oauthReady = (env) => Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SE
 const payKey = (env) => env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || null;
 const payConnected = (env) => Boolean(payKey(env));
 
+// Resolves the plan's live provider price id from PAYMENT_PRICE_IDS, a JSON
+// var: {"pro":"price_…","pro-annual":"price_…",…} or the same per period
+// ({"pro":{"month":"price_…","year":"price_…"}}). Checkout never falls back to
+// price_data: a missing id for an amount/period the pricing contract sells is
+// a setup gap, answered with missing_price, not an ad-hoc price.
+function resolvePriceId(env, plan) {
+  let ids = {};
+  try { ids = JSON.parse(typeof env.PAYMENT_PRICE_IDS === "string" && env.PAYMENT_PRICE_IDS.trim() ? env.PAYMENT_PRICE_IDS : "{}"); } catch { ids = {}; }
+  const entry = ids?.[plan.id];
+  if (typeof entry === "string" && /^price_/.test(entry)) return entry;
+  if (entry && typeof entry === "object" && /^price_/.test(String(entry[plan.billing_period] ?? ""))) return entry[plan.billing_period];
+  return null;
+}
+
+// The first-period intro (plans.intro_price_cents) is made the platform's own
+// way: a Stripe coupon applied at checkout, restricted to a customer's first
+// transaction, so a returning buyer never sees it again. Coupon ids come from
+// PAYMENT_INTRO_COUPONS ({"pro":"coupon_…"}); a plan with no coupon id keeps
+// its full price.
+async function introCouponFor(env, plan, userId) {
+  if (!plan.intro_price_cents || plan.intro_price_cents <= 0) return null;
+  let coupons = {};
+  try { coupons = JSON.parse(typeof env.PAYMENT_INTRO_COUPONS === "string" && env.PAYMENT_INTRO_COUPONS.trim() ? env.PAYMENT_INTRO_COUPONS : "{}"); } catch { coupons = {}; }
+  const coupon = coupons?.[plan.id];
+  if (!coupon || typeof coupon !== "string") return null;
+  // First-time only: a buyer with any prior order has already used the intro.
+  const prior = await env.DB.prepare("SELECT 1 FROM orders WHERE user_id = ? LIMIT 1").bind(userId).first();
+  if (prior) return null;
+  return coupon;
+}
+
 // One call site for provider requests, so an offline harness can inject a mock
 // provider (capture requests, no network) while the Worker keeps calling the
 // real API. Tests set __payProvider; production never does.
-async function stripe(env, path, params) {
+async function stripe(env, path, params, method = "POST") {
   const body = new URLSearchParams(params);
   if (typeof env.__payProvider === "function") return env.__payProvider(path, body);
-  const response = await fetch(`https://api.stripe.com/v1/${path}`, {
-    method: "POST",
+  const query = method === "GET" && String(body) ? `?${body}` : "";
+  const response = await fetch(`https://api.stripe.com/v1/${path}${query}`, {
+    method,
     headers: {
       authorization: `Bearer ${payKey(env)}`,
-      "content-type": "application/x-www-form-urlencoded",
+      ...(method === "POST" ? { "content-type": "application/x-www-form-urlencoded" } : {}),
     },
-    body,
+    ...(method === "POST" ? { body } : {}),
   });
   const data = await response.json();
   return { ok: response.ok, data };
@@ -421,14 +460,26 @@ export async function handleApi(request, env, ctx) {
       const held = orders.find((o) => o.plan_id === plan.id);
       if (held) return redirect(`${sameOrigin(request)}/api/pay/portal`);
       if (!payConnected(env)) return fail("payment_not_connected", 503);
+      const priceId = resolvePriceId(env, plan);
+      if (!priceId) return fail("missing_price", 400, { plan: plan.id, interval: plan.billing_period });
+      // Idempotency on double-click / network loss: a pending order for the
+      // same buyer and plan younger than 15 minutes reuses its provider
+      // checkout session (retrieved server-side), so no second session and no
+      // second pending order is created.
+      const pending = await env.DB.prepare(
+        "SELECT id, checkout_session_id FROM orders WHERE user_id = ? AND plan_id = ? AND status = 'pending' AND updated_at >= ? ORDER BY updated_at DESC LIMIT 1",
+      ).bind(user.id, plan.id, new Date(Date.now() - 15 * 60 * 1000).toISOString()).first();
+      if (pending?.checkout_session_id) {
+        const reused = await stripe(env, `checkout/sessions/${pending.checkout_session_id}`, { }, "GET");
+        if (reused.ok && reused.data?.url) return redirect(reused.data.url, 302);
+      }
       const origin = sameOrigin(request);
+      const coupon = await introCouponFor(env, plan, user.id);
       const created = await stripe(env, "checkout/sessions", {
         mode: "subscription",
-        "line_items[0][price_data][currency]": "usd",
-        "line_items[0][price_data][unit_amount]": String(plan.price_cents),
-        "line_items[0][price_data][recurring][interval]": plan.billing_period,
-        "line_items[0][price_data][product_data][name]": `AI Quiz Generator — ${plan.id}`,
+        "line_items[0][price]": priceId,
         "line_items[0][quantity]": "1",
+        ...(coupon ? { "discounts[0][coupon]": coupon } : {}),
         client_reference_id: user.id,
         success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${origin}/pricing/?checkout=cancelled`,
@@ -440,11 +491,25 @@ export async function handleApi(request, env, ctx) {
       if (!created.ok) return fail("payment_not_connected", 503, { detail: "checkout_create_failed" });
       const session = created.data;
       const now = nowIso();
+      const orderId = randomId();
       await env.DB.prepare(
         `INSERT INTO orders(id, user_id, plan_id, checkout_session_id, status, amount_cents, currency, created_at, updated_at)
          VALUES (?, ?, ?, ?, 'pending', ?, 'USD', ?, ?)
          ON CONFLICT(checkout_session_id) DO UPDATE SET updated_at = excluded.updated_at`,
-      ).bind(randomId(), user.id, plan.id, session.id, plan.price_cents, now, now).run();
+      ).bind(orderId, user.id, plan.id, session.id, plan.price_cents, now, now).run();
+      try {
+        await env.DB.prepare(
+          "INSERT INTO shipsite_events(id, name, path, sid, props, created_at) VALUES (?, ?, '', NULL, ?, ?)",
+        ).bind(randomId(), "checkout_started", JSON.stringify({
+          order_id: orderId,
+          provider: "stripe",
+          tier: plan.id,
+          interval: plan.billing_period,
+          amount_usd: plan.price_cents / 100,
+          currency: "USD",
+          session_id: session.id,
+        }), now).run();
+      } catch { /* analytics must never block checkout */ }
       return redirect(session.url, 302);
     }
 
