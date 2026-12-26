@@ -1,4 +1,5 @@
 import { handlePayRelay, verifyRelaySignature } from "./pay-relay.mjs"
+import { fulfillStripeEvent } from "./pay-fulfill.mjs"
 
 // AI Quiz Generator — Worker API (backend contract: .shipsite/plan/backend-contract.md).
 // All routes are same-origin JSON; D1 bound as DB. No platform layer, no
@@ -570,52 +571,48 @@ export async function handleApi(request, env, ctx) {
     if (method === "POST" && path === "/api/pay/relay") return handlePayRelay(request, env)
     if (method === "POST" && path === "/api/pay/webhook") {
       if (await rateLimit(env, "webhook:" + clientIp(request), 120, 60000)) return fail("rate_limited", 429);
-      const secret = env.PAYMENT_WEBHOOK_SECRET || env.PAYMENT_SECRET_KEY || null;
-      const relaySignature = request.headers.get("stripe-signature") ?? "";
-      let relayHandled = null;
-      // A signed relay event has no PAYMENT_WEBHOOK_SECRET of its own: it is
-      // verified with OWNER_RELAY_SECRET and handled by the relay path. An
-      // unsigned request must fail here (401) instead of falling through to
-      // the direct path, which would treat a missing key as a 503.
-      if (!secret) {
-        if (!relaySignature) return fail("payment_not_connected", 503);
-        const relayVerified = await verifyRelaySignature({
-          secret: env.OWNER_RELAY_SECRET ?? null,
-          header: relaySignature,
-          body: await request.text(),
-        });
-        if (!relayVerified.ok) {
-          return relayVerified.code === "missing_secret"
-            ? fail("payment_not_connected", 503)
-            : fail(relayVerified.error, relayVerified.status);
-        }
-        return handlePayRelay(request, env);
-      } else if (relaySignature) {
-        const relayVerified = await verifyRelaySignature({
-          secret: env.OWNER_RELAY_SECRET ?? null,
-          header: relaySignature,
-          body: await request.text(),
-        })
-        if (relayVerified.ok) relayHandled = await handlePayRelay(request, env)
-      }
-      if (relayHandled) return relayHandled
-      if (!secret) return fail("payment_not_connected", 503);
-      const payload = await request.text();
-      let event;
-      try { event = JSON.parse(payload); } catch { return fail("invalid_payload", 400); }
-      if (!event?.id || !event?.type) return fail("invalid_payload", 400);
+      // The raw body is read exactly once: the signature is computed over it
+      // and the same text is parsed after verification.
+      const body = await request.text();
       const sigHeader = request.headers.get("stripe-signature") ?? "";
-      const parts = Object.fromEntries(sigHeader.split(",").map((p) => p.split("=", 2)));
-      const expected = await hmacHexAsync(secret, `${parts.t ?? ""}.${payload}`);
-      if (!parts.v1 || parts.v1 !== expected) return fail("invalid_signature", 401);
-      const relayResult = await handlePayRelay(request, env)
-      if (relayResult) return relayResult
+      const webhookSecret = env.PAYMENT_WEBHOOK_SECRET || env.PAYMENT_SECRET_KEY || null;
+      const relaySecret = env.OWNER_RELAY_SECRET ?? null;
+      // Signature FIRST, fail closed: any missing, malformed or mismatched
+      // signature answers 400 — never 503, never fulfillment, never a write.
+      if (!sigHeader) return fail("invalid_signature", 400);
+      let signedDirect = false;
+      if (webhookSecret) {
+        const parts = Object.fromEntries(sigHeader.split(",").map((p) => p.split("=", 2)));
+        if (parts.v1 && parts.t && parts.v1 === (await hmacHexAsync(webhookSecret, `${parts.t}.${body}`))) {
+          signedDirect = true;
+        }
+      }
+      if (!signedDirect) {
+        // Not the site's own Stripe signature: it may still be a signed relay
+        // envelope, verified with OWNER_RELAY_SECRET only.
+        const relayVerified = await verifyRelaySignature({
+          secret: relaySecret,
+          header: sigHeader,
+          body,
+        });
+        if (!relayVerified.ok) return fail("invalid_signature", 400);
+        // The relay handler reads the body itself; hand it a fresh Request
+        // carrying the same raw body and headers.
+        return handlePayRelay(new Request(request.url, {
+          method: "POST",
+          headers: request.headers,
+          body,
+        }));
+      }
+      let event;
+      try { event = JSON.parse(body); } catch { return fail("invalid_payload", 400); }
+      if (!event?.id || !event?.type) return fail("invalid_payload", 400);
+      const now = nowIso();
       const inserted = await env.DB.prepare(
         "INSERT OR IGNORE INTO payment_events(provider_event_id, processed_at) VALUES (?, ?)",
-      ).bind(event.id, nowIso()).run();
+      ).bind(event.id, now).run();
       if (!inserted.meta.changes) return json({ ok: true, deduped: true });
       const object = event.data?.object ?? {};
-      const now = nowIso();
       if (event.type === "checkout.session.completed") {
         await env.DB.prepare(
           `UPDATE orders SET status = CASE
@@ -635,6 +632,11 @@ export async function handleApi(request, env, ctx) {
           object.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null,
           object.cancel_at_period_end ? 1 : 0, now, object.id).run();
       }
+      // Entitlement grant parity with the relay route: pay-fulfill.mjs is
+      // idempotent (grantOnce), reads ids from the event's own metadata and
+      // never grants an order this site did not persist. A write failure
+      // throws so the provider retries.
+      try { await fulfillStripeEvent(event, env); } catch { return fail("fulfillment_failed", 500); }
       return json({ ok: true });
     }
 
