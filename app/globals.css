@@ -191,7 +191,10 @@ main { display: block; }
 .a-q-closing p { max-width: var(--a-q-measure); margin: 0 auto 18px; }
 
 /* FAQ uses the kit's .ss-faq; give it room */
-.a-q-section .ss-faq { max-width: var(--a-q-measure); }
+  .a-q-section .ss-faq { max-width: var(--a-q-measure); }
+  /* Long links inside a closed <details> keep layout boxes in Chromium and
+     push scrollWidth past the viewport; wrap them at the shared rule. */
+  .ss-faq-answer, .ss-faq-answer a { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
 
 /* Footer */
 .a-q-site-footer { background: var(--ink); color: #D9DED4; margin-top: 24px; }
@@ -227,8 +230,8 @@ main { display: block; }
   .a-q-brand { flex: 1 1 auto; min-width: 0; overflow: hidden; }
   .a-q-brand > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .a-q-site-header .a-q-header-action { display: none; }
-  .a-q-header-account { margin-inline-start: auto; min-width: 0; max-width: 96px; }
-  .a-q-header-account button { max-width: 96px; padding: 4px; gap: 6px; }
+  .a-q-header-account { margin-inline-start: auto; min-width: 0; flex: 0 1 auto; max-width: 44px; }
+  .a-q-header-account button { max-width: 44px; padding: 4px; gap: 6px; min-width: 0; }
   .a-q-header-account button > span:not([aria-hidden="true"]) { display: none; }
   .a-q-menu-button { flex: none; margin-left: 0; width: 40px; height: 40px; }
   .a-q-mobile-quiz-link { font-weight: 600; }
