@@ -548,6 +548,26 @@ export async function handleApi(request, env, ctx) {
     }
 
     // ----- pay portal -----
+    // GET serves the plain "Manage or cancel subscription" links (pricing page,
+    // mobile menu): signed-in subscribers go to the provider's billing portal,
+    // signed-in visitors without a purchase go back to pricing, and signed-out
+    // visitors go through Google sign-in first. POST keeps the same behaviour
+    // for the account menu.
+    if (method === "GET" && path === "/api/pay/portal") {
+      if (await rateLimit(env, "portal:" + clientIp(request), 10, 60000)) return fail("rate_limited", 429);
+      const user = await userForRequest(env, request);
+      if (!user) return redirect(`${sameOrigin(request)}/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`);
+      const orders = await activeOrders(env, user.id);
+      if (!orders.length) return redirect(`${sameOrigin(request)}/pricing/?portal=nosub`);
+      if (!payConnected(env) || !orders[0].provider_customer_id) return fail("payment_not_connected", 503);
+      const origin = sameOrigin(request);
+      const created = await stripe(env, "billing_portal/sessions", {
+        customer: orders[0].provider_customer_id,
+        return_url: `${origin}/api/pay/plan`,
+      });
+      if (!created.ok || !created.data.url) return fail("payment_not_connected", 503, { detail: "portal_create_failed" });
+      return redirect(created.data.url, 302);
+    }
     if (method === "POST" && path === "/api/pay/portal") {
       if (await rateLimit(env, "portal:" + clientIp(request), 10, 60000)) return fail("rate_limited", 429);
       const user = await userForRequest(env, request);

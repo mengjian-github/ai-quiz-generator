@@ -97,6 +97,12 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   );
                 })}
               </Plans>
+              {/* The manage-and-cancel entry for every visitor, not only signed-in
+                  subscribers: the billing portal may ask the visitor to sign in. */}
+              <div className="a-q-billing-row">
+                <p className="a-q-muted">Already have a paid plan? You can manage or cancel your billing any time in the{" "}
+                  <a href="/api/pay/portal" data-shipsite-billing-portal="true">billing portal</a> (sign-in may be required).</p>
+              </div>
               <Prose text={(plans.body ?? "").replace("Monthly and yearly sit side by side;", "Choose monthly or yearly billing above.").replace("every paid plan", "Every paid plan")} />
               <p className="a-q-muted">Questions about the plans? The <a href="/contact/">contact form</a> reaches us.</p>
             </section>

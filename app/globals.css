@@ -334,9 +334,20 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 .a-q-contact-form :is(input,textarea) { min-width: 0; width: 100%; }
 @media(max-width: 860px) {
   .a-q-site-header .a-q-header-action { display: none; }
-  .a-q-site-header .a-q-header-inner { min-height: 62px; gap: 10px; padding-inline: 16px; }
+  .a-q-site-header .a-q-header-inner { min-height: 62px; gap: 10px; padding-inline: 16px; flex-wrap: wrap; }
+  .a-q-site-header .a-q-header-inner > * { min-width: 0; }
+  .a-q-site-header .a-q-brand { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+  .a-q-site-header .a-q-brand > span:last-child { white-space: normal; overflow-wrap: anywhere; }
+  .a-q-site-header .a-q-menu-button { flex: 0 0 auto; margin-left: auto; position: static; }
+  .a-q-site-header .a-q-account-area { overflow: hidden; max-width: 46%; }
+  .a-q-site-header .a-q-account-area [data-shipsite-google-login] { padding: 6px 8px !important; font: 600 12px/1.2 inherit !important; min-height: 36px; }
   .a-q-tool-slot .quiz-options-row label:last-child { margin-left: 0; }
 }
+@media(max-width: 380px) {
+  .a-q-site-header .a-q-header-inner { gap: 8px; }
+  .a-q-site-header .a-q-account-area [data-shipsite-google-login] { padding: 6px 6px !important; font: 600 11px/1.2 inherit !important; }
+}
+.a-q-billing-row { margin-top: 18px; }
 .quiz-input-step { display: contents; }
 .quiz-input-step-complete { display: none; }
 @media(max-width: 690px) {

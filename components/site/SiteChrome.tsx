@@ -43,13 +43,14 @@ export function SiteHeader({ config, route, locale, currentPath }: ChromeProps) 
       {/* Sign-in sits at the right end of the header on every page. The kit's
           AccountArea renders the data-shipsite-google-login control and keeps it
           in place whether or not /api/auth/config has answered yet. */}
-      <AccountArea />
+      <AccountArea className="a-q-account-area" />
       <button className="a-q-menu-button" type="button" aria-expanded={open} aria-controls="site-menu" aria-label={open ? t.common.closeMenu : t.common.menu} onClick={() => setOpen((value) => !value)}>
         <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
       </button>
     </div>
     {open ? <div className="a-q-mobile-menu" id="site-menu">
       <nav aria-label={t.common.navigation}>{config.nav.map((item) => <a key={item.href} href={item.href} aria-current={item.href === path ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}</a>)}</nav>
+      <a href="/api/pay/portal" onClick={() => setOpen(false)}>Manage subscription</a>
     </div> : null}
   </header>;
 }
