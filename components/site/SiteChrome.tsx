@@ -43,13 +43,17 @@ export function SiteHeader({ config, route, locale, currentPath }: ChromeProps) 
       {/* Sign-in sits at the right end of the header on every page. The kit's
           AccountArea renders the data-shipsite-google-login control and keeps it
           in place whether or not /api/auth/config has answered yet. */}
-      <AccountArea />
+      <AccountArea className="a-q-header-account" />
       <button className="a-q-menu-button" type="button" aria-expanded={open} aria-controls="site-menu" aria-label={open ? t.common.closeMenu : t.common.menu} onClick={() => setOpen((value) => !value)}>
         <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
       </button>
     </div>
     {open ? <div className="a-q-mobile-menu" id="site-menu">
       <nav aria-label={t.common.navigation}>{config.nav.map((item) => <a key={item.href} href={item.href} aria-current={item.href === path ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}</a>)}</nav>
+      {/* The header's quiz CTA is hidden under 480px, so it lives here too,
+          along with the billing-portal link every buyer must be able to find. */}
+      <a href={quizHref} className="a-q-mobile-quiz-link" onClick={() => setOpen(false)}>{t.tool.makeQuiz}</a>
+      <a href="/api/pay/portal" data-shipsite-billing-portal="true" onClick={() => setOpen(false)}>Manage subscription</a>
     </div> : null}
   </header>;
 }
@@ -61,6 +65,6 @@ export function SiteFooter({ config, locale }: ChromeProps) {
       <div className="a-q-footer-brand"><Brand config={config} /><p>{config.footerNote}</p><a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></div>
       <div className="a-q-footer-groups">{(config.footerGroups ?? []).map((group) => <div key={group.title} className="a-q-footer-group"><h2>{group.title}</h2><ul>{group.links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul></div>)}</div>
     </div>
-    <div className="a-q-footer-bottom"><div><span>© {new Date().getFullYear()} {config.brandName}</span><a href="https://shipsite.ai" rel="noopener noreferrer">{t.common.builtWith}</a></div></div>
+    <div className="a-q-footer-bottom"><div><span>© {new Date().getFullYear()} {config.brandName}</span><a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage subscription</a><a href="https://shipsite.ai" rel="noopener noreferrer">{t.common.builtWith}</a></div></div>
   </footer>;
 }

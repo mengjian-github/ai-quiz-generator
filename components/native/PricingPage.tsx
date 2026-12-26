@@ -98,6 +98,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 })}
               </Plans>
               <Prose text={(plans.body ?? "").replace("Monthly and yearly sit side by side;", "Choose monthly or yearly billing above.").replace("every paid plan", "Every paid plan")} />
+              <p><a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel subscription</a> — sign in and Stripe's own billing portal opens, where you change the card or cancel; the plan then runs to the end of the period you paid for.</p>
               <p className="a-q-muted">Questions about the plans? The <a href="/contact/">contact form</a> reaches us.</p>
             </section>
             {comparison ? <SectionBody section={comparison} /> : null}

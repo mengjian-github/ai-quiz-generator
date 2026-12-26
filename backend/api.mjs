@@ -548,12 +548,15 @@ export async function handleApi(request, env, ctx) {
     }
 
     // ----- pay portal -----
-    if (method === "POST" && path === "/api/pay/portal") {
+    if ((method === "GET" || method === "POST") && path === "/api/pay/portal") {
       if (await rateLimit(env, "portal:" + clientIp(request), 10, 60000)) return fail("rate_limited", 429);
       const user = await userForRequest(env, request);
       if (!user) return redirect(`${sameOrigin(request)}/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`);
       const orders = await activeOrders(env, user.id);
-      if (!orders.length) return fail("no_purchase", 403);
+      // No active purchase is not an error page: send the buyer back to the
+      // pricing page, where the "Manage or cancel subscription" link and the
+      // billing FAQ live.
+      if (!orders.length) return redirect(`${sameOrigin(request)}/pricing/`);
       if (!payConnected(env) || !orders[0].provider_customer_id) return fail("payment_not_connected", 503);
       const origin = sameOrigin(request);
       const created = await stripe(env, "billing_portal/sessions", {

@@ -216,15 +216,24 @@ main { display: block; }
   .a-q-footer-grid { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 480px) {
-  .a-q-site-header .a-q-header-inner { gap: 12px; min-width: 0; }
-  .a-q-brand { flex: 1 1 auto; min-width: 0; overflow: hidden; }
-  .a-q-brand > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .a-q-hero { padding: 16px 14px 32px; }
   .quiz-run-row .primary-button { width: 100%; min-width: 0; }
   .quiz-result-heading, .quiz-card-footer, .quiz-grade-row { flex-direction: column; align-items: flex-start; }
   .quiz-tabs { width: 100%; }
   .quiz-tabs button { flex: 1; padding: 9px 8px; }
 }
+@media (max-width: 480px) {
+  .a-q-site-header .a-q-header-inner { gap: 8px; min-width: 0; width: 100%; flex-wrap: nowrap; padding-inline: 12px; }
+  .a-q-brand { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+  .a-q-brand > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .a-q-site-header .a-q-header-action { display: none; }
+  .a-q-header-account { margin-inline-start: auto; min-width: 0; max-width: 96px; }
+  .a-q-header-account button { max-width: 96px; padding: 4px; gap: 6px; }
+  .a-q-header-account button > span:not([aria-hidden="true"]) { display: none; }
+  .a-q-menu-button { flex: none; margin-left: 0; width: 40px; height: 40px; }
+  .a-q-mobile-quiz-link { font-weight: 600; }
+}
+
 @media print {
   .a-q-site-header, .a-q-site-footer, .a-q-skip-link, .quiz-run-row, .quiz-result-bottom, .a-q-hero-links { display: none !important; }
   body { background: #fff; }
