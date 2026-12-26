@@ -17,7 +17,9 @@ try {
     return route.fulfill({ path: file }).catch(() => route.abort());
   });
   await page.goto(origin, { waitUntil: 'networkidle' });
-  assert.equal(await page.locator('[data-shipsite-checkout],[data-shipsite-google-login]').count(), 0);
+  // Selling is on: the header must carry the sign-in control on every page.
+  // The checkout links live on /pricing/, which this home-page pass does not load.
+  assert.ok((await page.locator('[data-shipsite-google-login]').count()) >= 1, 'header must carry the Sign in with Google control');
   const result = page.locator('[data-tool-output]').first();
   assert.equal(await result.isVisible(), false);
   await page.getByRole('button', { name: /try a sample/i }).first().click();

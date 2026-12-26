@@ -4,9 +4,10 @@ import { SiteHeader, SiteFooter, SkipLink } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 
 // Plan cards are written from the approved copy's five plan items; the
-// comparison table and FAQ come straight from the content file. Public
-// sales are paused (site-config publicSalesAllowed: false), so no checkout
-// control is rendered — the cards state what each plan includes.
+// comparison table and FAQ come straight from the content file. Every paid
+// card carries its own checkout link (data-shipsite-checkout + data-product)
+// so monthly and yearly each buy their own tier; the free card keeps its
+// link into the tool. Prices and plan wording come from the copy untouched.
 const PLAN_LIMITS: Record<string, string> = {
   "Free — for trying it and for students": "free",
   "Pro — for a teacher who quizzes every week": "pro",
@@ -70,7 +71,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <div className="a-q-sections">
             <section id="plans" className="a-q-section" aria-labelledby="plans-title">
               <h2 id="plans-title">{plans.title}</h2>
-<p>Local quizzes are free. Paid plans are coming soon.</p>
+<p>Local quizzes are free. Paid plans add AI-drafted questions and their monthly allowances.</p>
               <Plans periods={{ month: "Monthly", year: "Yearly" }}>
                 {plans.items?.map((item) => {
                   const id = PLAN_LIMITS[item.title];
@@ -89,7 +90,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                       <ul className="ss-plan-features">
                         {description.split(/(?<=\.)\s+/).map((feature) => <li key={feature}><span>{feature}</span></li>)}
                       </ul>
-                      {id === "free" ? <a href="/" className="a-q-button a-q-button-primary">Make a free quiz</a> : <span className="plan-state">Coming soon</span>}
+                      {id === "free"
+                        ? <a href="/" className="a-q-button a-q-button-primary">Make a free quiz</a>
+                        : <a href={`/api/pay/checkout?plan=${id}`} data-shipsite-checkout data-product={id} className="a-q-button a-q-button-primary">{annual ? `Get ${name} yearly` : `Get ${name}`}</a>}
                     </article>
                   );
                 })}

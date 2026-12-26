@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
 
 export type ChromeProps = {
   config: SiteConfig;
@@ -39,6 +40,10 @@ export function SiteHeader({ config, route, locale, currentPath }: ChromeProps) 
       <Brand config={config} />
       <nav className="a-q-desktop-nav" aria-label={t.common.navigation}>{config.nav.map((item) => <a key={item.href} href={item.href} aria-current={item.href === path ? "page" : undefined}>{item.label}</a>)}</nav>
       <div className="a-q-header-action"><a className="a-q-button a-q-button-primary a-q-button-small" href={quizHref}>{t.tool.makeQuiz}</a></div>
+      {/* Sign-in sits at the right end of the header on every page. The kit's
+          AccountArea renders the data-shipsite-google-login control and keeps it
+          in place whether or not /api/auth/config has answered yet. */}
+      <AccountArea />
       <button className="a-q-menu-button" type="button" aria-expanded={open} aria-controls="site-menu" aria-label={open ? t.common.closeMenu : t.common.menu} onClick={() => setOpen((value) => !value)}>
         <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
       </button>
