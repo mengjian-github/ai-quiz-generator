@@ -237,15 +237,26 @@ function resolvePriceId(env, plan) {
 // PAYMENT_INTRO_COUPONS ({"pro":"coupon_…"}); a plan with no coupon id keeps
 // its full price.
 async function introCouponFor(env, plan, userId) {
-  if (!plan.intro_price_cents || plan.intro_price_cents <= 0) return null;
+  if (!plan.intro_price_cents || plan.intro_price_cents <= 0) return { state: "regular" };
   let coupons = {};
   try { coupons = JSON.parse(typeof env.PAYMENT_INTRO_COUPONS === "string" && env.PAYMENT_INTRO_COUPONS.trim() ? env.PAYMENT_INTRO_COUPONS : "{}"); } catch { coupons = {}; }
   const coupon = coupons?.[plan.id];
-  if (!coupon || typeof coupon !== "string") return null;
+  // A plan whose intro offer has no coupon id configured can never be honoured:
+  // checking it out would silently charge the regular price, so refuse instead.
+  if (!coupon || typeof coupon !== "string") return { state: "unverified" };
   // First-time only: a buyer with any prior order has already used the intro.
-  const prior = await env.DB.prepare("SELECT 1 FROM orders WHERE user_id = ? LIMIT 1").bind(userId).first();
-  if (prior) return null;
-  return coupon;
+  // If the purchase history cannot be read, first-time status is unverified and
+  // the intro must not be applied — and the regular price must not be charged
+  // on an unverified intro either, so the whole checkout is refused (fail
+  // closed, 503) until the history is readable again.
+  let prior;
+  try {
+    prior = await env.DB.prepare("SELECT 1 FROM orders WHERE user_id = ? LIMIT 1").bind(userId).first();
+  } catch {
+    return { state: "unverified" };
+  }
+  if (prior) return { state: "regular" };
+  return { state: "intro", coupon };
 }
 
 // One call site for provider requests, so an offline harness can inject a mock
@@ -488,7 +499,14 @@ export async function handleApi(request, env, ctx) {
         if (reused.ok && reused.data?.url) return redirect(reused.data.url, 302);
       }
       const origin = sameOrigin(request);
-      const coupon = await introCouponFor(env, plan, user.id);
+      const intro = await introCouponFor(env, plan, user.id);
+      if (intro.state === "unverified") {
+        // The intro price could not be verified (no coupon id configured, or
+        // the buyer's order history was unreadable). Fail closed: never charge
+        // the regular price on an unverified first-time discount.
+        return fail("intro_unverified", 503, { detail: "intro_price_not_verifiable" });
+      }
+      const coupon = intro.state === "intro" ? intro.coupon : null;
       const created = await stripe(env, "checkout/sessions", {
         mode: "subscription",
         "line_items[0][price]": priceId,
