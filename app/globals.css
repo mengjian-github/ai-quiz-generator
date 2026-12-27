@@ -601,3 +601,59 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
   .a-q-site-header .a-q-header-inner { flex-wrap:nowrap; gap:12px; }
   .a-q-site-header .a-q-menu-button { display:inline-flex; margin-left:0; flex:none; }
 }
+
+/* Keep account actions visible next to the drawer button on smaller screens. */
+@media (max-width: 1100px) {
+  .a-q-site-header .a-q-header-inner > .a-q-brand {
+    flex: 1 1 auto;
+    min-height: 44px;
+    overflow: visible;
+  }
+  .a-q-site-header .a-q-header-inner .a-q-brand > span:last-child {
+    min-width: min-content;
+    line-height: 1.18;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .a-q-site-header .a-q-header-inner > .a-q-narrow-account {
+    flex: 0 0 auto;
+    max-width: none;
+    overflow: visible;
+  }
+  .a-q-site-header .a-q-narrow-account [data-shipsite-account] :is(a,button) {
+    overflow: visible;
+  }
+  .a-q-site-header .a-q-narrow-account [data-shipsite-google-login]:disabled {
+    --accent: var(--background);
+    --on-accent: var(--text);
+  }
+}
+@media (max-width: 460px) {
+  .a-q-site-header .a-q-header-inner { gap: 8px; padding-inline: 12px; }
+  .a-q-site-header .a-q-header-inner > .a-q-brand { gap: 6px; font-size: 15px; }
+  .a-q-site-header .a-q-header-inner > .a-q-brand :is(img,.a-q-brand-mark) { width: 28px; height: 28px; }
+  .a-q-site-header .a-q-header-inner .a-q-narrow-account { font-size: 15px; }
+  .a-q-narrow-account button[aria-expanded] > span:last-child { display: none; }
+}
+@media (max-width: 410px) {
+  .a-q-site-header .a-q-header-inner:has(.a-q-narrow-account [data-shipsite-google-login]:disabled) {
+    column-gap: 6px;
+    padding-inline: 10px;
+  }
+  .a-q-site-header .a-q-header-inner:has(.a-q-narrow-account [data-shipsite-google-login]:disabled) > .a-q-brand {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .a-q-site-header .a-q-header-inner:has(.a-q-narrow-account [data-shipsite-google-login]:disabled) > .a-q-brand :is(img,.a-q-brand-mark) {
+    width: 22px;
+    height: 22px;
+  }
+  .a-q-site-header .a-q-header-inner .a-q-narrow-account:has([data-shipsite-google-login]:disabled) {
+    font-size: 13px;
+  }
+}
+@media (max-width: 359px) {
+  .a-q-site-header .a-q-header-inner:has(.a-q-narrow-account [data-shipsite-google-login]:disabled) > .a-q-brand :is(img,.a-q-brand-mark) {
+    display: none;
+  }
+}
