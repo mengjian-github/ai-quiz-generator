@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import PdfQuizGeneratorPage from "./PdfQuizGeneratorPage";
+import VocabularyQuizGeneratorPage from "./VocabularyQuizGeneratorPage";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
 import { CookiesPage } from "./LegalPage";
@@ -28,6 +29,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/pdf-quiz-generator/": PdfQuizGeneratorPage,
+  "/vocabulary-quiz-generator/": VocabularyQuizGeneratorPage,
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
