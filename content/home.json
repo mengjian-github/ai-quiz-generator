@@ -60,7 +60,46 @@
           "title": "Print or drill",
           "body": "Turn the same set into flashcards, or print it as a printable PDF with the answer key on its own page for the class set."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The loop, step by step",
+        "columns": [
+          "Step",
+          "What it gives you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Add your material",
+              "Notes pasted or a TXT / text-based PDF chosen, read locally in your browser"
+            ]
+          },
+          {
+            "cells": [
+              "Generate the questions",
+              "Cloze and term-definition questions, each with its source excerpt"
+            ]
+          },
+          {
+            "cells": [
+              "Edit before you teach",
+              "Every question editable — stem, blank, answer, delete"
+            ]
+          },
+          {
+            "cells": [
+              "Practice and grade",
+              "Automatic grading against the answer key, then retry your mistakes only"
+            ]
+          },
+          {
+            "cells": [
+              "Print or drill",
+              "Flashcards from the same set, or a printable PDF with the answer key on its own page"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "modes-and-privacy",
@@ -176,7 +215,28 @@
           "title": "Flip into flashcards",
           "body": "Spaced review from the same terms and definitions."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Two revision modes from one quiz",
+        "columns": [
+          "Revision mode",
+          "What it does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Retry your mistakes",
+              "Automatic grading marks each answer against the answer key; retry runs only what you missed, until the ones you missed are the ones you know"
+            ]
+          },
+          {
+            "cells": [
+              "Flashcards",
+              "The same terms and definitions flipped into cards for spaced review"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "limitations",

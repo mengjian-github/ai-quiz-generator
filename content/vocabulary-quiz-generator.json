@@ -52,7 +52,28 @@
           "title": "When input cannot produce questions",
           "body": "The generator does not invent content to conceal an unreadable paste or a source with too little text. Instead, it reports its specific reason for stopping and gives the next step it can take from that condition. Read that message before changing formats: if the cause is insufficient usable text, add or repair source lines; if the cause concerns the input you supplied, correct that input and run Generate again. Do not treat an empty result screen as a grading or printing problem. It happens earlier, at parsing and generation, and the tool’s message identifies that stage. This is also why a failed sample edit is useful: you can restore “Try a sample” and compare the working list’s structure with yours, line by line, until you find the missing separator, a wrapped definition or a block of text that contains no usable pair."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the rule engine makes of each line",
+        "columns": [
+          "Line shape",
+          "What the engine does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Term: definition",
+              "A usable pair — builds a term-definition item with that exact wording as its excerpt"
+            ]
+          },
+          {
+            "cells": [
+              "Empty line, swapped order or plain block of text",
+              "No usable pair — reported, never invented around"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "worked-example",
@@ -95,7 +116,7 @@
     {
       "id": "honest-limits",
       "title": "Honest limits of this term definition quiz maker",
-      "body": "From a Term: definition list, the rule engine writes only the question types it supports: term-definition questions and cloze. It does not write multiple-choice questions and it does not write matching grids. A term and definition quiz generator based on fixed rules also does not infer a richer format merely because your list contains interesting vocabulary. The questions are rule-generated, not AI-written, and the interface labels that workflow honestly. That difference matters when checking quality. Rules reliably preserve the pair you supplied, which makes the source excerpt a direct check; they do not judge whether a definition is pedagogically ideal, add distractors, or invent an explanation for a difficult distinction. You remain responsible for curriculum accuracy and for deciding whether the wording suits your learners. As a definition quiz maker, the tool is strongest when your source is already clean and you want rapid drafts plus editing, grading, mistake retry, flashcards and printing. It is not a substitute for writing carefully designed assessment items where several plausible options must be composed and reviewed.",
+      "body": "From a Term: definition list, the rule engine writes only the question types it supports: term-definition questions and cloze. It does not write multiple-choice questions and it does not write matching grids. A term and definition quiz generator based on fixed rules also does not infer a richer format merely because your list contains interesting vocabulary. The questions are rule-generated, not AI-written, and the interface labels that workflow honestly. That difference matters when checking quality. Rules reliably preserve the pair you supplied, which makes the source excerpt a direct check; they do not judge whether a definition is pedagogically ideal, add distractors, or invent an explanation for a difficult distinction. You remain responsible for curriculum accuracy and for deciding whether the wording suits your learners. As a definition quiz maker, the tool is strongest when your source is already clean and you want rapid drafts plus editing, grading, mistake retry, flashcards and printing. It is not a substitute for writing carefully designed assessment items where several plausible options must be composed and reviewed. That habit lines up with the evidence researchers call the [testing effect](https://en.wikipedia.org/wiki/Testing_effect): answering first, then checking, beats re-reading.",
       "items": [
         {
           "title": "Troubleshooting a disappointing set",
