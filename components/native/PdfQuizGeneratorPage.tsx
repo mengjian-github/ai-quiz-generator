@@ -49,7 +49,7 @@ export default function PdfQuizGeneratorPage({ route, content, config }: NativeR
               </section>
             ) : null}
             <Sections content={{ ...content, sections: rest }} />
-            <p>For file support, see the <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file" target="_blank" rel="noopener noreferrer">MDN documentation</a>. Answers are never final until you check them. If your source is a glossary instead of prose, the <a href="/vocabulary-quiz-generator/">Vocabulary Quiz Generator</a> is preset for Term: definition lists.</p>
+            <p>For file support, see the <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file" target="_blank" rel="noopener noreferrer">MDN documentation</a>. Answers are never final until you check them. If your source is a glossary instead of prose, the <a href="/vocabulary-quiz-generator/">Vocabulary Quiz Generator</a> is preset for Term: definition lists, and the <a href="/fill-in-the-blank-quiz-generator/">Fill in the Blank Quiz Generator</a> is preset for cloze questions with answers and source excerpts.</p>
             <section className="a-q-closing">
               <h2>Start with your PDF</h2>
               <p>Everything on this page is free and stays on your device.</p>

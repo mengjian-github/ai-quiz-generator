@@ -19,6 +19,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-27 · QA keeps finding: commerce:google-sign-in: the Google sign-in control is on the page but never visible to a visitor — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_f7472468-bfe-infra-qa)
 - 2026-12-15 · 本工作区设计阶段的 render_draft 被站长浏览器额度挡住（owner_browser_unavailable）时不要反复重试：先 self_check_draft 源码级校验草稿并把问题如实记录，交由构建阶段落地；额度恢复后才有出图。 — why: 2026-12 回合 2、3 两次渲染均报 owner_browser_unavailable:cloud_browser_held，每次重试浪费一个回合；self_check_draft 可替代源码校验。 (from run_95a8745c-7b7-design)
 
 ## Lessons

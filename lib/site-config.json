@@ -289,6 +289,17 @@
       "navLabel": "Vocabulary Quiz Generator",
       "lastModified": "2026-12-27",
       "canonical": "/vocabulary-quiz-generator/"
+    },
+    {
+      "path": "/fill-in-the-blank-quiz-generator/",
+      "contentKey": "fill-in-the-blank-quiz-generator",
+      "role": "tool_variant",
+      "title": "Fill in the Blank Quiz Generator – Free, Offline, from Notes",
+      "description": "Turn your notes into fill-in-the-blank questions with a full answer key and the source excerpt for each item. Editable, printable and offline.",
+      "index": true,
+      "navLabel": "Fill in the Blank",
+      "lastModified": "2026-12-27",
+      "canonical": "/fill-in-the-blank-quiz-generator/"
     }
   ],
   "nav": [
@@ -307,6 +318,10 @@
     {
       "label": "Vocabulary Quiz Generator",
       "href": "/vocabulary-quiz-generator/"
+    },
+    {
+      "label": "Fill in the Blank",
+      "href": "/fill-in-the-blank-quiz-generator/"
     }
   ],
   "navGroups": [],

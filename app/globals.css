@@ -199,6 +199,7 @@ main { display: block; }
 .a-q-footer-brand .a-q-brand { color: #F4F3EA; }
 .a-q-footer-brand .a-q-brand-mark { background: var(--secondary); color: var(--ink); }
 .a-q-footer-brand p { font-size: 14px; color: #B9C2B3; max-width: 34ch; margin: 12px 0 0; }
+.a-q-footer-brand > a[href^="mailto:"] { color: #F4F3EA; }
 .a-q-footer-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; }
 .a-q-footer-group h2 { color: #F4F3EA; font-size: 14px; margin: 0 0 10px; font-family: var(--font-body); text-transform: none; }
 .a-q-footer-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -217,8 +218,8 @@ main { display: block; }
 }
 @media (max-width: 480px) {
   .a-q-site-header .a-q-header-inner { gap: 12px; min-width: 0; }
-  .a-q-brand { flex: 1 1 auto; min-width: 0; overflow: hidden; }
-  .a-q-brand > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .a-q-brand { flex: 1 1 auto; min-width: 0; }
+  .a-q-brand > span:last-child { white-space: normal; }
   .a-q-hero { padding: 16px 14px 32px; }
   .quiz-run-row .primary-button { width: 100%; min-width: 0; }
   .quiz-result-heading, .quiz-card-footer, .quiz-grade-row { flex-direction: column; align-items: flex-start; }
@@ -336,8 +337,8 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
   .a-q-site-header .a-q-header-action { display: none; }
   .a-q-site-header .a-q-header-inner { min-height: 62px; gap: 10px; padding-inline: 16px; flex-wrap: wrap; }
   .a-q-site-header .a-q-header-inner > * { min-width: 0; }
-  .a-q-site-header .a-q-brand { flex: 0 1 auto; min-width: 0; overflow-wrap: normal; }
-  .a-q-site-header .a-q-brand > span:last-child { display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+  .a-q-site-header .a-q-brand { flex: 0 1 auto; min-width: 0; }
+  .a-q-site-header .a-q-brand > span:last-child { display: block; min-width: 0; white-space: normal; }
   .a-q-site-header .a-q-menu-button { flex: 0 0 auto; margin-left: auto; position: static; }
   .a-q-site-header .a-q-account-area { overflow: hidden; max-width: 46%; }
   .a-q-site-header .a-q-account-area [data-shipsite-google-login] { padding: 6px 8px !important; font: 600 12px/1.2 inherit !important; min-height: 36px; }
