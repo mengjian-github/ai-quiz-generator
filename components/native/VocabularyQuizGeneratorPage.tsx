@@ -51,7 +51,7 @@ export default function VocabularyQuizGeneratorPage({ route, content, config }: 
             <Sections content={{ ...content, sections: rest }} />
             <section className="a-q-closing">
               <h2>Start with your term list</h2>
-              <p>Everything on this page is free and stays on your device. Starting from prose notes or a text-based PDF instead? The <a href="/pdf-quiz-generator/">PDF quiz generator</a> covers that route.</p>
+              <p>Everything on this page is free and stays on your device. Starting from prose notes or a text-based PDF instead? The <a href="/pdf-quiz-generator/">PDF quiz generator</a> covers that route, and the <a href="/fill-in-the-blank-quiz-generator/">Fill in the Blank Quiz Generator</a> turns the same notes into cloze sentences.</p>
               <a className="a-q-button a-q-button-primary" href="#quiz">Paste your list or try the sample</a>
             </section>
           </div>

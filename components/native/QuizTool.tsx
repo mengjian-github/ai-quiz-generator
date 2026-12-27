@@ -14,9 +14,10 @@ export const SAMPLE = `The planet Jupiter is the largest planet in our solar sys
  * shown next to the tool before any input so a visitor can verify what comes back.
  * It is a static preview: no customer action, no result state of its own.
  */
-export function QuizExampleOutput({ strings, toolId = "quiz", sample = SAMPLE }: { strings: UiStrings; toolId?: string; sample?: string }) {
+export function QuizExampleOutput({ strings, toolId = "quiz", sample = SAMPLE, cloze = false }: { strings: UiStrings; toolId?: string; sample?: string; cloze?: boolean }) {
   const t = strings.tool;
-  const [example] = generateQuiz(sample, 1).questions;
+  const pool = generateQuiz(sample, 4).questions;
+  const example = (cloze ? pool.find((q) => q.type === "cloze") : undefined) ?? pool[0];
   const [before, after] = example.prompt.split("_____");
   const first = sample.trim().split(/\n/)[0];
   const source = /[.!?]$/.test(first) ? first : `${first}.`;
@@ -97,13 +98,14 @@ export function SampleLink({label}: {label: string}) {
   return <a href="#quiz" className="a-q-cta-strong" onClick={() => document.querySelector<HTMLButtonElement>("#quiz [data-shipsite-example]")?.click()}>{label}</a>;
 }
 
-export function QuizTool({ strings, toolId = "quiz", sample = SAMPLE }: { strings: UiStrings; toolId?: string; sample?: string }) {
+export function QuizTool({ strings, toolId = "quiz", sample = SAMPLE, clozePreset = false }: { strings: UiStrings; toolId?: string; sample?: string; clozePreset?: boolean }) {
   const t = strings.tool;
   const e = strings.errors;
   const [notes, setNotes] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [count, setCount] = useState("8");
   const [shuffle, setShuffle] = useState(false);
+  const [format, setFormat] = useState<"cloze" | "all">(clozePreset ? "cloze" : "all");
   const [stage, setStage] = useState<ToolStage>("idle");
   const [phase, setPhase] = useState("");
   const [error, setError] = useState("");
@@ -150,7 +152,8 @@ export function QuizTool({ strings, toolId = "quiz", sample = SAMPLE }: { string
       await new Promise<void>((resolve) => setTimeout(resolve, 30));
       setPhase(t.writingQuestions); await pause();
       const generated = generateQuiz(text, Number(count), shuffle, t.pdfTitle);
-      setQuestions(generated.questions); setSourceWords(text.trim().split(/\s+/).filter(Boolean).length); setStage("result");
+      const clozeOnly = format === "cloze" ? generated.questions.filter((q) => q.type === "cloze") : [];
+      setQuestions(clozeOnly.length > 0 ? clozeOnly : generated.questions); setSourceWords(text.trim().split(/\s+/).filter(Boolean).length); setStage("result");
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "auto", block: "start" }), 60);
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : "";
@@ -228,6 +231,7 @@ export function QuizTool({ strings, toolId = "quiz", sample = SAMPLE }: { string
         <div className="quiz-options-row">
           <label htmlFor={`${toolId}-count`}>{t.questionCount}<select id={`${toolId}-count`} data-tool-input="question-count" value={count} onChange={(event) => setCount(event.target.value)}>{["4", "6", "8", "10", "12", "16", "20"].map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
           <span>{t.questionCountHint}</span>
+          {clozePreset && <label htmlFor={`${toolId}-format`}>Question type<select id={`${toolId}-format`} value={format} onChange={(event) => setFormat(event.target.value as "cloze" | "all")}><option value="cloze">{t.typeCloze}</option><option value="all">{t.typeDefinition} + {t.typeCloze}</option></select></label>}
           <label className="quiz-check"><input type="checkbox" checked={shuffle} onChange={(event) => setShuffle(event.target.checked)} />{t.shuffle}</label>
         </div>
       </details>
