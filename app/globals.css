@@ -427,6 +427,8 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 #plans .ss-plan .ss-plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; line-height: 1.15; }
 #plans .ss-plan-amount { font-size: clamp(34px,3vw,44px); font-weight: 650; letter-spacing: -.035em; color: var(--accent); }
 #plans .ss-plan-period { font-size: 14px; font-weight: 500; color: inherit; }
+#plans .ss-plan-was { font-size: 15px; font-weight: 500; color: inherit; opacity: .6; }
+#plans .ss-plan-then { font-size: 14px; color: inherit; opacity: .75; }
 #plans .ss-plan .plan-terms { min-height: 4.25em; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
 #plans .ss-plan .plan-terms::first-letter { text-transform: uppercase; }
 #plans .ss-plan > :is(a,.plan-state) { margin-top: auto; }

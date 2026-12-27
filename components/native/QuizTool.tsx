@@ -242,7 +242,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
         <div className="quiz-result-heading"><div><span className="quiz-result-kicker">{t.questionsReady.replace("{count}", String(questions.length))}</span><h3>{t.resultTitle}</h3></div><span>{t.sourceWords.replace("{count}", sourceWords.toLocaleString())}</span></div>
         <div className="quiz-result-actions" role="group" aria-label={t.resultTitle}>
           <div className="quiz-tabs">{(["quiz", "answers", "cards"] as Tab[]).map((value) => <button key={value} type="button" data-tab={value} aria-current={tab === value ? "true" : undefined} onClick={() => { setTab(value); setEditing(false); setRevealed(false); }}>{value === "quiz" ? t.quizTab : value === "answers" ? t.answersTab : t.cardsTab}</button>)}</div>
-          <button className="secondary-button" type="button" data-export="pdf" disabled={pdfBusy} aria-busy={pdfBusy} onClick={download}>{pdfBusy ? t.preparingPdf : t.downloadPdf}</button>
+          <button className="secondary-button" type="button" data-shipsite-export="pdf" disabled={pdfBusy} aria-busy={pdfBusy} onClick={download}>{pdfBusy ? t.preparingPdf : t.downloadPdf}</button>
         </div>
 
         {question && <div className="quiz-card" hidden={tab !== "quiz"}>

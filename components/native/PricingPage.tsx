@@ -79,14 +79,19 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   const intro = id === "pro";
                   const name = item.title.split(" — ")[0].replace(" yearly", "");
                   const copy = item.body ?? "";
-                  const amount = intro ? copy.match(/then (\$[\d.]+)\/mo/)?.[1] : copy.match(/^\$\d+(?:\.\d+)?/)?.[0];
+                  const amount = copy.match(/^\$\d+(?:\.\d+)?/)?.[0];
+                  // Intro offer (item 1): the big figure is today's intro price, the
+                  // regular price sits struck beside it and "then $9/mo" under it.
+                  const regular = intro ? copy.match(/then (\$[\d.]+)\/mo/)?.[1] : undefined;
                   const terms = intro || annual ? copy.split(". ").at(0) : undefined;
+                  const introTerms = intro ? terms?.replace(/^\$\d+(?:\.\d+)?\s*/, "").replace(/,\s*then \$[\d.]+\/mo$/, "") : undefined;
                   const description = terms ? copy.slice(terms.length + 2) : copy.replace(/^\$\d+(?:\/mo)?\. /, "");
                   return (
                     <article key={item.title} className="ss-plan" data-plan={id} data-billing={id === "free" ? undefined : annual ? "year" : "month"}>
                       <h3>{name}</h3>
-                      <p className="ss-plan-price"><span className="ss-plan-amount">{amount}</span><span className="ss-plan-period">{id === "free" ? "forever" : annual ? "/ month equivalent" : "/ month"}</span></p>
-                      <p className="plan-terms">{terms ? (annual ? terms.replace(/^\$\d+(?:\.\d+)?\/mo, /, "") : terms) : item.title.split(" — ")[1]}</p>
+                      <p className="ss-plan-price">{intro && regular ? <s className="ss-plan-was" aria-label={`regular price ${regular}`}>{regular}</s> : null}<span className="ss-plan-amount">{amount}</span><span className="ss-plan-period">{id === "free" ? "forever" : annual ? "/ month equivalent" : "/ month"}</span></p>
+                      {intro && regular ? <p className="ss-plan-then">then {regular}/mo</p> : null}
+                      <p className="plan-terms">{terms ? (intro ? introTerms : annual ? terms.replace(/^\$\d+(?:\.\d+)?\/mo, /, "") : terms) : item.title.split(" — ")[1]}</p>
                       <ul className="ss-plan-features">
                         {description.split(/(?<=\.)\s+/).map((feature) => <li key={feature}><span>{feature}</span></li>)}
                       </ul>
