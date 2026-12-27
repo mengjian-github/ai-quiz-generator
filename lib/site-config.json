@@ -278,6 +278,17 @@
       "navLabel": "PDF Quiz Generator",
       "lastModified": "2026-12-16",
       "canonical": "/pdf-quiz-generator/"
+    },
+    {
+      "path": "/vocabulary-quiz-generator/",
+      "contentKey": "vocabulary-quiz-generator",
+      "role": "tool_variant",
+      "title": "Vocabulary Quiz Generator – From a Term: Definition List",
+      "description": "Paste a Term: definition list and get an editable, printable term-definition quiz with an answer key and source excerpts. Runs offline, nothing uploaded.",
+      "index": true,
+      "navLabel": "Vocabulary Quiz Generator",
+      "lastModified": "2026-12-27",
+      "canonical": "/vocabulary-quiz-generator/"
     }
   ],
   "nav": [
@@ -292,6 +303,10 @@
     {
       "label": "PDF Quiz Generator",
       "href": "/pdf-quiz-generator/"
+    },
+    {
+      "label": "Vocabulary Quiz Generator",
+      "href": "/vocabulary-quiz-generator/"
     }
   ],
   "navGroups": [],
@@ -1559,6 +1574,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Vocabulary Quiz Generator",
+          "href": "/vocabulary-quiz-generator/"
         }
       ]
     },

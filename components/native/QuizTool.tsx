@@ -14,11 +14,12 @@ export const SAMPLE = `The planet Jupiter is the largest planet in our solar sys
  * shown next to the tool before any input so a visitor can verify what comes back.
  * It is a static preview: no customer action, no result state of its own.
  */
-export function QuizExampleOutput({ strings, toolId = "quiz" }: { strings: UiStrings; toolId?: string }) {
+export function QuizExampleOutput({ strings, toolId = "quiz", sample = SAMPLE }: { strings: UiStrings; toolId?: string; sample?: string }) {
   const t = strings.tool;
-  const [example] = generateQuiz(SAMPLE, 1).questions;
+  const [example] = generateQuiz(sample, 1).questions;
   const [before, after] = example.prompt.split("_____");
-  const source = SAMPLE.split(". ")[0] + ".";
+  const first = sample.trim().split(/\n/)[0];
+  const source = /[.!?]$/.test(first) ? first : `${first}.`;
   return (
     <figure className="a-q-example-figure quiz-example-output">
       <figcaption><strong>{t.sample}</strong> · {t.resultTitle}</figcaption>
@@ -96,7 +97,7 @@ export function SampleLink({label}: {label: string}) {
   return <a href="#quiz" className="a-q-cta-strong" onClick={() => document.querySelector<HTMLButtonElement>("#quiz [data-shipsite-example]")?.click()}>{label}</a>;
 }
 
-export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; toolId?: string }) {
+export function QuizTool({ strings, toolId = "quiz", sample = SAMPLE }: { strings: UiStrings; toolId?: string; sample?: string }) {
   const t = strings.tool;
   const e = strings.errors;
   const [notes, setNotes] = useState("");
@@ -209,7 +210,7 @@ export function QuizTool({ strings, toolId = "quiz" }: { strings: UiStrings; too
         <div className="quiz-notes-field">
           <div className="ss-repel">
             <label htmlFor={`${toolId}-notes`}>{t.pasteNotes}</label>
-            <div className="quiz-field-under"><span id={`${toolId}-notes-hint`}>{t.pasteHint}</span><button className={!ready && stage !== "working" ? "primary-button" : "quiet-action"} type="button" data-shipsite-example data-shipsite-example-credit="Original sample text © AI Quiz Generator" onClick={() => { setNotes(SAMPLE); setQuestions([]); setFile(null); setError(""); setStage("idle"); void run(SAMPLE); }}>{t.sample}</button></div>
+            <div className="quiz-field-under"><span id={`${toolId}-notes-hint`}>{t.pasteHint}</span><button className={!ready && stage !== "working" ? "primary-button" : "quiet-action"} type="button" data-shipsite-example data-shipsite-example-credit="Original sample text © AI Quiz Generator" onClick={() => { setNotes(sample); setQuestions([]); setFile(null); setError(""); setStage("idle"); void run(sample); }}>{t.sample}</button></div>
           </div>
           <textarea id={`${toolId}-notes`} ref={notesRef} data-tool-input="notes" value={notes} onChange={(event) => { setNotes(event.target.value); setFile(null); setQuestions([]); setError(""); setStage("idle"); }} placeholder="Paste your notes here…" rows={6} aria-describedby={`${toolId}-notes-hint`} />
         </div>

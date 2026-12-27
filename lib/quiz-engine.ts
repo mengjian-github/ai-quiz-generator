@@ -110,6 +110,25 @@ function makeCloze(sentence: string, usedAnswers: Set<string>): QuizQuestion | n
 }
 
 function makeDefinition(sentence: string, usedAnswers: Set<string>): QuizQuestion | null {
+  // "Term: definition" lists (glossary lines) are a first-class input shape:
+  // a plain colon line reads as term plus definition with no linking verb needed.
+  const colonMatch = sentence.match(/^[\u201c"']?([A-Za-z][A-Za-z0-9'’ -]{1,71})\s*:\s+(.{12,300}?)[.!?]?["\u201d'’]?$/);
+  if (colonMatch) {
+    const answer = properTerm(colonMatch[1]);
+    const normalized = answer.toLocaleLowerCase();
+    if (answer.length >= 3 && answer.length <= 64 && !usedAnswers.has(normalized) && !STOP_WORDS.has(normalized)) {
+      usedAnswers.add(normalized);
+      return {
+        id: "",
+        type: "term-definition",
+        prompt: `Which term matches this definition? ${colonMatch[2].trim()}`,
+        answer,
+        acceptedAnswers: [answer, colonMatch[1].trim()],
+        source: sentence,
+      };
+    }
+    return null;
+  }
   const match = sentence.match(/^[“\"']?(.{2,72}?)\s+(?:is|are|refers to|means|describes)\s+(.{12,300}?)[.!?][\"'”’]?$/i);
   if (!match) return null;
   const answer = properTerm(match[1]);

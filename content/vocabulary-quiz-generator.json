@@ -1,0 +1,111 @@
+{
+  "title": "Vocabulary Quiz Generator – From a Term: Definition List",
+  "description": "Paste a Term: definition list and get an editable, printable term-definition quiz with an answer key and source excerpts. Runs offline, nothing uploaded.",
+  "h1": "Vocabulary Quiz Generator for Term: Definition Lists",
+  "heroText": "Paste your vocabulary list in Term: definition format and use this vocabulary quiz generator directly on the page. The embedded tool runs on your device: try its real sample, edit the questions, and check every answer against the line it came from.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Paste your list and generate on this page",
+      "body": "The working generator above is preset for Term: definition input rather than general notes. Click “Try a sample” to load its ready term list and run it, or replace the text with your own lines and select Generate. The input remains on screen while you work, so you can correct a line without moving to another page. After this page has loaded, parsing, generation and grading continue locally in your browser. Nothing is uploaded, no account is required, and you can disconnect from the internet to verify that the workflow still runs. If your glossary starts as a text-based PDF rather than a pasted list, use the [PDF quiz generator](/pdf-quiz-generator/) to extract and work with its text. For sentences, lecture notes and other prose rather than paired terms and definitions, the [main paste-notes tool](/) is the better starting point.",
+      "items": [
+        {
+          "title": "Keep the tool visible while you edit",
+          "body": "The input box, sample control and Generate action belong to the same compact working area. On a small screen, start with the list already in view and scroll only after generating; on desktop, you can keep the source visible beside the results."
+        },
+        {
+          "title": "Check output against your own text",
+          "body": "A generated question is a draft for review, not an authority on your vocabulary. Open the question editor when a stem or accepted answer needs a change, and use the source excerpt beside an answer to see exactly where that answer came from."
+        }
+      ]
+    },
+    {
+      "id": "ready-term-list",
+      "title": "Try the vocabulary generator with a ready term list",
+      "body": "Clicking “Try a sample” is a complete run of the tool, not a static screenshot or a list of questions written specially for this explanation. From the loaded Term: definition lines, Generate produces editable term-definition questions, an answer key, and the source excerpt beneath each answer. Each excerpt is the evidence for checking the result: compare the answer with the original line, then revise either the question or the definition if your teaching wording needs to differ. The same screen then supports the full practice loop rather than ending at a printable list. Answer the questions and the tool grades them automatically. After checking your results, choose to retry only the mistakes, so a second pass concentrates on the items that actually need work. When you want recognition practice instead of another written attempt, switch the same set to flashcards. When you need paper copies, use the printable quiz and its separate answer key. None of these steps requires re-entering your list or rebuilding questions in another document.",
+      "items": [
+        {
+          "title": "Answer and get automatic feedback",
+          "body": "Enter a response for each generated item and check it against the answer key built from your own definitions. The source excerpt remains part of the result, so an unexpected mark can be investigated against the wording you supplied."
+        },
+        {
+          "title": "Retry mistakes, then change mode",
+          "body": "Mistake retry narrows the next round to items you missed instead of forcing every correct item into another pass. Flashcards use the same set when you would rather recall a term from its definition, or a definition from its term, without maintaining a second list."
+        },
+        {
+          "title": "Print for classroom or paper study",
+          "body": "The printable layout separates student questions from the answer key. That lets you hand out a clean worksheet while keeping a checking copy with answers and their source evidence."
+        }
+      ]
+    },
+    {
+      "id": "clean-source-list",
+      "title": "Paste Term: definition lines: what makes a clean source list",
+      "body": "Use plain text with one term and its definition on each line, and put the term first. Separate the two parts with a colon, as in “Mitosis: Cell division for growth and repair.” That consistent structure tells the rule engine where the term ends and the definition begins. A line written in that shape can be used to build a term-definition item; suitable plain-text sentences can also support the cloze items described under the limits below. Headings, blank lines and other material do not become useful vocabulary pairs merely by being present. If you copy from a spreadsheet or document, paste into the box first and inspect the result: a broken line, a missing colon, or two entries merged onto one line can change what the parser sees. Put each pair back on its own line rather than adding extra instructions to the list. Avoid decoration that separates a term from its definition, and avoid splitting a long definition across several lines when it is meant to belong to one term.",
+      "items": [
+        {
+          "title": "Lines the rule engine can use",
+          "body": "A usable pair has a readable term before the colon and a non-empty definition after it, all on one line. Plain sentences can provide context for cloze generation. Duplicated or empty definitions, stray headings and unrelated fragments give the engine less reliable material to work with, even though they may look tidy in your original document."
+        },
+        {
+          "title": "When input cannot produce questions",
+          "body": "The generator does not invent content to conceal an unreadable paste or a source with too little text. Instead, it reports its specific reason for stopping and gives the next step it can take from that condition. Read that message before changing formats: if the cause is insufficient usable text, add or repair source lines; if the cause concerns the input you supplied, correct that input and run Generate again. Do not treat an empty result screen as a grading or printing problem. It happens earlier, at parsing and generation, and the tool’s message identifies that stage. This is also why a failed sample edit is useful: you can restore “Try a sample” and compare the working list’s structure with yours, line by line, until you find the missing separator, a wrapped definition or a block of text that contains no usable pair."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: source, question and checked answer together",
+      "body": "Below is a worked run using a small Term: definition list of the kind loaded by the sample control. It is shown as readable text here so you can inspect the relationship between input and output; the editable generator itself is above, where you can run “Try a sample” and change the lines yourself. The important verification unit is not the question alone. It is the three-part set of stem, answer and exact source excerpt. Read them together: the stem asks for the meaning attached to the term, the answer supplies that meaning, and the excerpt reproduces the line that justifies it.",
+      "items": [
+        {
+          "title": "Source line 1",
+          "body": "Mitosis: Cell division for growth and repair\n\nGenerated term-definition question stem: What is the definition of Mitosis?\nChecked answer: Cell division for growth and repair\nExact source excerpt: Mitosis: Cell division for growth and repair"
+        },
+        {
+          "title": "Source line 2",
+          "body": "Osmosis: Movement of water across a semi-permeable membrane\n\nGenerated term-definition question stem: What is the definition of Osmosis?\nChecked answer: Movement of water across a semi-permeable membrane\nExact source excerpt: Osmosis: Movement of water across a semi-permeable membrane"
+        },
+        {
+          "title": "Source line 3",
+          "body": "Photosynthesis: Process by which plants use light energy to make food\n\nGenerated term-definition question stem: What is the definition of Photosynthesis?\nChecked answer: Process by which plants use light energy to make food\nExact source excerpt: Photosynthesis: Process by which plants use light energy to make food"
+        },
+        {
+          "title": "What to edit in this example",
+          "body": "If you teach “semipermeable membrane” without the hyphen, edit the answer to match the wording your class should produce, then check the edited item rather than leaving a discrepancy between your lesson and your key. If a stem would read more naturally for your students, change only the stem and leave the definition intact. Keeping source excerpts visible during this review distinguishes a deliberate wording edit from an accidental change that no longer matches the source."
+        }
+      ]
+    },
+    {
+      "id": "edit-print-drill",
+      "title": "Edit, print and drill",
+      "body": "Before practice, open any question’s edit controls to revise its stem or accepted answer. This matters for vocabulary teaching because a source glossary is often written in abbreviated notes, while a classroom question needs fuller wording. Make the correction once in the generated set; the revised set is then what you practise, print and turn into cards. Use the printable PDF when learners will write on paper. The quiz is clean for handout distribution, and the answer key is produced on its own page rather than appended to the student questions. Every answer on that key is shown with its exact source excerpt, so a teacher checking a disputed response can return to the original line without opening the lesson notes again. For digital study, use the loop already built around the set: answer and receive automatic grading, choose retry mistakes only to repeat missed items, and switch to flashcards when recall in a different rhythm is more useful. These are modes of one set, not three separate uploads or three separately maintained documents.",
+      "items": [
+        {
+          "title": "A checking routine before printing",
+          "body": "Read each stem once for clarity, then read its answer beside the excerpt. Correct spelling and punctuation in the question editor where necessary, and remove or rewrite an item whose source wording is ambiguous. Finally, preview the print output so you know which pages students receive and which page stays with you."
+        },
+        {
+          "title": "A short drill routine in class",
+          "body": "Have learners complete a full pass, review the graded results, and immediately retry only the missed questions. Use flashcards afterward for the same vocabulary without preparing new prompts. Send home the printed quiz when paper practice is preferable, keeping the separate answer key for later marking."
+        }
+      ]
+    },
+    {
+      "id": "honest-limits",
+      "title": "Honest limits of this term definition quiz maker",
+      "body": "From a Term: definition list, the rule engine writes only the question types it supports: term-definition questions and cloze. It does not write multiple-choice questions and it does not write matching grids. A term and definition quiz generator based on fixed rules also does not infer a richer format merely because your list contains interesting vocabulary. The questions are rule-generated, not AI-written, and the interface labels that workflow honestly. That difference matters when checking quality. Rules reliably preserve the pair you supplied, which makes the source excerpt a direct check; they do not judge whether a definition is pedagogically ideal, add distractors, or invent an explanation for a difficult distinction. You remain responsible for curriculum accuracy and for deciding whether the wording suits your learners. As a definition quiz maker, the tool is strongest when your source is already clean and you want rapid drafts plus editing, grading, mistake retry, flashcards and printing. It is not a substitute for writing carefully designed assessment items where several plausible options must be composed and reviewed.",
+      "items": [
+        {
+          "title": "Troubleshooting a disappointing set",
+          "body": "If every item looks too similar, check whether your source is mainly short term-definition pairs and use editing or flashcards for variety rather than expecting unsupported formats. If a question is confusing, inspect its exact excerpt first. If the excerpt is wrong for the item, fix or remove the source line and generate again. If the excerpt is right but the teaching point is not, edit the stem or answer. If generation stops altogether, follow the specific reason and next step in the tool’s message rather than repeatedly pasting the same unreadable text."
+        },
+        {
+          "title": "Choosing the right input route",
+          "body": "Bring term-and-definition pairs here. Use [the main paste-notes tool](/) when your source is mostly explanatory prose. Use the [PDF quiz generator](/pdf-quiz-generator/) when a glossary arrives as a text-based PDF and you want to start from that document. Whatever route you choose, this term definition quiz maker keeps generation and the later practice steps on your own device."
+        }
+      ]
+    }
+  ]
+}
