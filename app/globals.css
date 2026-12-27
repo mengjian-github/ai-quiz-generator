@@ -336,8 +336,8 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
   .a-q-site-header .a-q-header-action { display: none; }
   .a-q-site-header .a-q-header-inner { min-height: 62px; gap: 10px; padding-inline: 16px; flex-wrap: wrap; }
   .a-q-site-header .a-q-header-inner > * { min-width: 0; }
-  .a-q-site-header .a-q-brand { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-  .a-q-site-header .a-q-brand > span:last-child { white-space: normal; overflow-wrap: anywhere; }
+  .a-q-site-header .a-q-brand { flex: 0 1 auto; min-width: 0; overflow-wrap: normal; }
+  .a-q-site-header .a-q-brand > span:last-child { display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
   .a-q-site-header .a-q-menu-button { flex: 0 0 auto; margin-left: auto; position: static; }
   .a-q-site-header .a-q-account-area { overflow: hidden; max-width: 46%; }
   .a-q-site-header .a-q-account-area [data-shipsite-google-login] { padding: 6px 8px !important; font: 600 12px/1.2 inherit !important; min-height: 36px; }
@@ -591,7 +591,7 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 .a-q-narrow-account { display:none; }
 .a-q-site-header .a-q-narrow-account { min-width:0; max-width:44vw; overflow:hidden; }
 .a-q-site-header .a-q-narrow-account [data-shipsite-account] { margin-inline-start:0; min-width:0; max-width:100%; }
-.a-q-site-header .a-q-narrow-account [data-shipsite-account] :is(a, button) { max-width:100%; min-width:0; }
+.a-q-site-header .a-q-narrow-account [data-shipsite-account] :is(a, button) { max-width:100%; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .a-q-site-header .a-q-header-inner { column-gap:18px; }
 .a-q-site-header .a-q-desktop-nav { gap:18px; }
 @media(max-width:1100px) {
