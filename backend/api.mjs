@@ -1,5 +1,6 @@
 import { handlePayRelay, verifyRelaySignature } from "./pay-relay.mjs"
 import { fulfillStripeEvent } from "./pay-fulfill.mjs"
+import { settleTrialTask, accountHasTrialHit } from "./trial-task.mjs"
 
 // AI Quiz Generator — Worker API (backend contract: .shipsite/plan/backend-contract.md).
 // All routes are same-origin JSON; D1 bound as DB. No platform layer, no
@@ -60,6 +61,11 @@ function cookieHeader(name, value, maxAgeSeconds, extra = "") {
 const EVENT_VERSION_RE = /^ver_[a-zA-Z0-9_.-]{1,124}$/;
 const EVENT_NAME_RE = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 const EVENT_SID_RE = /^[0-9a-f]{16}$/;
+// Measurement the server alone may write (backend/trial-task.mjs, pay paths).
+const SERVER_ONLY_EVENTS = new Set([
+  "trial_task", "checkout_started", "checkout_completed", "purchase", "refund",
+  "paid_task", "checkout_expired", "payment_failed", "checkout_error",
+]);
 
 // The props the measurement kit sends (lib/shipsite-events.ts, lib/shipsite-funnel.js)
 // and this site's own calls. Everything else, free text included, is dropped before a row
@@ -730,10 +736,10 @@ export async function handleApi(request, env, ctx) {
         const now = nowIso();
         const jobId = randomId();
         await env.DB.prepare(
-          `INSERT INTO ai_jobs(id, account_id, status, idempotency_key, source_text, question_count, word_count, consent_at,
+          `INSERT INTO ai_jobs(id, account_id, access, status, idempotency_key, source_text, question_count, word_count, consent_at,
              priority, quota_counted, lease_until, created_at, updated_at, expires_at, purge_at)
-           VALUES (?, ?, 'queued', ?, ?, ?, ?, ?, ?, 1, NULL, ?, ?, ?, ?)`,
-        ).bind(jobId, user.id, idempotencyKey, source, questionCount, words, now, order.plan_priority, now, now,
+           VALUES (?, ?, ?, 'queued', ?, ?, ?, ?, ?, ?, 1, NULL, ?, ?, ?, ?)`,
+        ).bind(jobId, user.id, order.plan_id === "free" ? "free" : "paid", idempotencyKey, source, questionCount, words, now, order.plan_priority, now, now,
           new Date(Date.now() + 7 * 86400000).toISOString(), new Date(Date.now() + 30 * 86400000).toISOString()).run();
         ctx?.waitUntil?.(processQueue(env).catch(() => {}));
         return json({ id: jobId, status: "queued", poll_url: `/api/ai/quiz/${jobId}` }, 202);
@@ -795,6 +801,9 @@ export async function handleApi(request, env, ctx) {
       try { body = await request.json(); } catch { return fail("invalid_payload", 400); }
       const name = typeof body?.name === "string" ? body.name : "";
       if (!EVENT_NAME_RE.test(name)) return fail("invalid_payload", 400);
+      // Server-only measurement names are never accepted from a browser: a
+      // visitor post cannot mint a trial_task, checkout or purchase row.
+      if (SERVER_ONLY_EVENTS.has(name.toLowerCase())) return fail("server_only_event", 400);
       const pathValue = eventPath(body?.path);
       const sid = typeof body?.sid === "string" && EVENT_SID_RE.test(body.sid) ? body.sid : "";
       // Aggregate rows keep no identifiers and no attribution: no sid, referrer host,
@@ -829,6 +838,47 @@ const safeParse = (text) => {
 
 const AI_JOB_TIMEOUT_MS = 120000;
 
+// ----- trial_task settlement (server-only; backend/trial-task.mjs) -----
+// One row per logical job, from server evidence only: access from the
+// entitlement reserved at creation, outcome from the stored delivery,
+// allowance and hit from the plan actually backing the account.
+async function settleTrialFor(env, job, outcome, reason) {
+  try {
+    if (!env.SHIPSITE_PROJECT_ID || !job.access) return;
+    const access = job.access === "free" ? "free" : "paid";
+    const planRow = access === "free"
+      ? await env.DB.prepare("SELECT ai_limit FROM plans WHERE id = 'free'").first()
+      : await env.DB.prepare(
+          `SELECT p.ai_limit AS ai_limit FROM plans p JOIN orders o ON o.plan_id = p.id
+           WHERE o.user_id = ? AND o.status = 'active' ORDER BY o.updated_at DESC LIMIT 1`,
+        ).bind(job.account_id).first();
+    const allowance = planRow ? planRow.ai_limit : null;
+    const now = Date.now();
+    const periodStart = new Date(now - (now % (30 * 86400000))).toISOString();
+    const usedRow = await env.DB.prepare(
+      "SELECT COALESCE(SUM(success_count), 0) AS used FROM usage_counters WHERE account_id = ? AND period_start = ?",
+    ).bind(job.account_id, periodStart).first();
+    let hit = 0;
+    if (allowance !== null && (usedRow?.used ?? 0) >= allowance) {
+      hit = (await accountHasTrialHit(env, env.SHIPSITE_PROJECT_ID, job.account_id, job.id)) ? 0 : 1;
+    }
+    await settleTrialTask(env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      jobId: job.id,
+      access,
+      outcome,
+      reason,
+      costMicros: null, // no cost ledger yet: unknown, stays null
+      allowance,
+      hit,
+      coveredFrom: nowIso(), // continuous measurement only from this policy on
+      occurredAt: nowIso(),
+    });
+  } catch {
+    // settlement must never break the queue
+  }
+}
+
 export async function processQueue(env) {
   const jobs = await env.DB.prepare(
     `SELECT * FROM ai_jobs WHERE status = 'queued'
@@ -854,10 +904,12 @@ export async function processQueue(env) {
          VALUES (?, ?, ?, 'ai', ?, ?, 1)
          ON CONFLICT(visitor_id, account_id, route, period_start) DO UPDATE SET success_count = success_count + 1`,
       ).bind(randomId(), "account:" + job.account_id, job.account_id, periodStart, job.updated_at).run();
+      await settleTrialFor(env, job, "ok", null);
     } catch (error) {
       await env.DB.prepare(
         `UPDATE ai_jobs SET status = 'failed', error_code = ?, quota_counted = 0, lease_until = NULL, updated_at = ? WHERE id = ?`,
       ).bind(String(error?.code ?? "generation_failed"), nowIso(), job.id).run();
+      await settleTrialFor(env, job, "error", String(error?.code ?? "generation_failed"));
     }
   }
 }
