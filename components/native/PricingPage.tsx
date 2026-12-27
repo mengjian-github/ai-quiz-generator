@@ -93,8 +93,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                       {intro && regular ? <p className="ss-plan-then">then {regular}/mo</p> : null}
                       <p className="plan-terms">{terms ? (intro ? introTerms : annual ? terms.replace(/^\$\d+(?:\.\d+)?\/mo, /, "") : terms) : item.title.split(" — ")[1]}</p>
                       <ul className="ss-plan-features">
-                        {description.split(/(?<=\.)\s+/).map((feature) => <li key={feature}><span>{feature}</span></li>)}
+                        {description.split(/(?<=\.)\s+/).filter((feature) => !/\d+ AI quizzes a month/.test(feature)).map((feature) => <li key={feature}><span>{feature}</span></li>)}
                       </ul>
+                      {description.split(/(?<=\.)\s+/).filter((feature) => /\d+ AI quizzes a month/.test(feature)).map((spec) => <p key={spec} className="ss-plan-smallprint">{spec}</p>)}
                       {id === "free"
                         ? <a href="/" className="a-q-button a-q-button-primary">Make a free quiz</a>
                         : <a href={`/api/pay/checkout?plan=${id}`} data-shipsite-checkout data-product={id} className="a-q-button a-q-button-primary">{annual ? `Get ${name} yearly` : `Get ${name}`}</a>}

@@ -430,6 +430,7 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 #plans .ss-plan-was { font-size: 15px; font-weight: 500; color: inherit; opacity: .6; }
 #plans .ss-plan-then { font-size: 14px; color: inherit; opacity: .75; }
 #plans .ss-plan .plan-terms { min-height: 4.25em; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+#plans .ss-plan-smallprint { font-size: 13px; opacity: .7; }
 #plans .ss-plan .plan-terms::first-letter { text-transform: uppercase; }
 #plans .ss-plan > :is(a,.plan-state) { margin-top: auto; }
 #plans .ss-plan > a { display: flex; justify-content: center; align-items: center; width: 100%; color: white; }
