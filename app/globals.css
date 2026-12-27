@@ -336,8 +336,8 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
   .a-q-site-header .a-q-header-action { display: none; }
   .a-q-site-header .a-q-header-inner { min-height: 62px; gap: 10px; padding-inline: 16px; flex-wrap: wrap; }
   .a-q-site-header .a-q-header-inner > * { min-width: 0; }
-  .a-q-site-header .a-q-brand { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-  .a-q-site-header .a-q-brand > span:last-child { white-space: normal; overflow-wrap: anywhere; }
+  .a-q-site-header .a-q-brand { flex: 0 1 auto; min-width: 0; overflow-wrap: normal; }
+  .a-q-site-header .a-q-brand > span:last-child { display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
   .a-q-site-header .a-q-menu-button { flex: 0 0 auto; margin-left: auto; position: static; }
   .a-q-site-header .a-q-account-area { overflow: hidden; max-width: 46%; }
   .a-q-site-header .a-q-account-area [data-shipsite-google-login] { padding: 6px 8px !important; font: 600 12px/1.2 inherit !important; min-height: 36px; }
@@ -578,3 +578,25 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 
 /* Balance short reading blocks independently of the plan grid. */
 .a-q-balanced :is(.a-q-prose, .a-q-closing) p, .a-q-balanced :is(.a-q-prose, .a-q-closing) li { text-wrap: balance; }
+
+/* Layout and interaction for the shared site navigation. */
+.a-q-wide-account [data-shipsite-account="signed-in"] { background:var(--background,var(--surface,Canvas)); color:var(--text,CanvasText); border-radius:999px; }
+.a-q-site-header .a-q-mobile-menu [data-shipsite-account] { min-width:0; grid-template-columns:minmax(0,1fr); box-sizing:border-box; }
+.a-q-site-header .a-q-mobile-menu [data-shipsite-account="signed-in"] { padding:8px; border-radius:var(--radius,12px); margin-block-start:8px; background:var(--background,var(--surface,Canvas)); color:var(--text,CanvasText); }
+.a-q-site-header .a-q-mobile-menu [data-shipsite-account] > * { min-width:0; box-sizing:border-box; overflow-wrap:anywhere; white-space:normal; }
+.a-q-site-header .a-q-mobile-menu [data-shipsite-account] a { min-block-size:44px; }
+.a-q-site-header .a-q-mobile-menu { max-block-size:calc(100dvh - 88px); overflow-y:auto; overscroll-behavior:contain; }
+.a-q-mobile-menu:has([data-shipsite-account] a[href="/api/pay/portal"]) > a[href="/api/pay/portal"] { display:none; }
+.a-q-wide-account { display:flex; flex:none; }
+.a-q-narrow-account { display:none; }
+.a-q-site-header .a-q-narrow-account { min-width:0; max-width:44vw; overflow:hidden; }
+.a-q-site-header .a-q-narrow-account [data-shipsite-account] { margin-inline-start:0; min-width:0; max-width:100%; }
+.a-q-site-header .a-q-narrow-account [data-shipsite-account] :is(a, button) { max-width:100%; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.a-q-site-header .a-q-header-inner { column-gap:18px; }
+.a-q-site-header .a-q-desktop-nav { gap:18px; }
+@media(max-width:1100px) {
+  .a-q-site-header .a-q-wide-account, .a-q-site-header .a-q-desktop-nav, .a-q-site-header .a-q-header-action { display:none; }
+  .a-q-site-header .a-q-narrow-account { display:flex; flex:none; margin-left:auto; }
+  .a-q-site-header .a-q-header-inner { flex-wrap:nowrap; gap:12px; }
+  .a-q-site-header .a-q-menu-button { display:inline-flex; margin-left:0; flex:none; }
+}
