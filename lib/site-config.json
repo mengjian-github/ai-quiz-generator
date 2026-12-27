@@ -1372,9 +1372,9 @@
       "text-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1603,13 +1603,6 @@
   ],
   "footerNote": "AI Quiz Generator is an independent site and is not affiliated with any school, publisher or quiz platform. The free quiz maker runs entirely in your browser; on paid plans, AI-drafted questions process your text in the cloud only after your explicit consent.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-LRMGKL3670",
     "clarity": "ztpssws7uz",
