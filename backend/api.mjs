@@ -446,6 +446,19 @@ export async function handleApi(request, env, ctx) {
       });
     }
 
+    // ----- pay status: read-only payments diagnostics -----
+    if (method === "GET" && path === "/api/pay/status") {
+      const key = payKey(env);
+      const mode = key === env.PAYMENT_SECRET_KEY && key ? (key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test") : "none";
+      const plans = await env.DB.prepare("SELECT id, billing_period, price_cents FROM plans WHERE price_cents > 0").all().catch(() => null);
+      const products = {};
+      for (const plan of plans?.results ?? []) { const priceId = resolvePriceId(env, plan); if (priceId) products[plan.id] = priceId; }
+      const keysBound = payConnected(env);
+      const ready = keysBound && mode !== "none" && (plans?.results ?? []).length > 0 &&
+        (plans?.results ?? []).every((plan) => Boolean(products[plan.id]));
+      return json({ keysBound, mode, project: env.SHIPSITE_PROJECT_ID ?? "", products, ready });
+    }
+
     // ----- pay checkout -----
     if (method === "GET" && path === "/api/pay/checkout") {
       if (await rateLimit(env, "checkout:" + clientIp(request), 10, 60000)) return fail("rate_limited", 429);

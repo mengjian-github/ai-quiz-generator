@@ -77,3 +77,5 @@ SHIPSITE_PROJECT_ID = "prj_4bb35255-bae"
 SHIPSITE_SITE_DOMAIN = "aiquizgenerator.net"
 NEXT_PUBLIC_SITE_URL = "https://aiquizgenerator.net"
 SHIPSITE_ENVIRONMENT = "production"
+PAYMENT_PRICE_IDS = '{"pro":"price_1Ur5Q5GILeKe9UoaNgGvM5e1","pro-annual":"price_1Ur5Q5GILeKe9Uoah2x1K7bg","studio":"price_1Ur5Q6GILeKe9UoaZhUFlqXt","studio-annual":"price_1Ur5Q7GILeKe9UoaDJi4C3zO"}'
+PAYMENT_INTRO_COUPONS = '{"pro":"yuYoiaa9"}'
