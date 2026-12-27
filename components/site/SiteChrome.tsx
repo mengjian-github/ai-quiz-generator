@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -33,23 +33,52 @@ export function SiteHeader({ config, route, locale, currentPath }: ChromeProps) 
   const rawPath = currentPath ?? pathname;
   const path = rawPath && rawPath !== "/" ? rawPath.replace(/\/?$/, "/") : rawPath;
   const [open, setOpen] = useState(false);
+  const head = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const bar = head.current;
+    const trigger = bar?.querySelector<HTMLButtonElement>(".a-q-menu-button");
+    if (!bar || !trigger) return;
+    const narrow = window.matchMedia("(max-width: 1100px)");
+    const reset = () => {
+      setOpen(false);
+    };
+    const outside = (event: Event) => {
+      const node = event.target;
+      if (!(node instanceof Node)) return;
+      if (!trigger.contains(node) && !bar.querySelector("#site-menu")?.contains(node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog[open]")) return;
+      if (trigger.getAttribute("aria-expanded") !== "true") return;
+      setOpen(false);
+      trigger.focus({ preventScroll: true });
+    };
+    narrow.addEventListener("change", reset);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      narrow.removeEventListener("change", reset);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
   const t = uiStringsFor(locale?.language);
   const quizHref = route.path === "/" ? "#quiz" : "/#quiz";
-  return <header className="a-q-site-header">
+  return <header ref={head} className="a-q-site-header">
     <div className="a-q-header-inner">
       <Brand config={config} />
       <nav className="a-q-desktop-nav" aria-label={t.common.navigation}>{config.nav.map((item) => <a key={item.href} href={item.href} aria-current={item.href === path ? "page" : undefined}>{item.label}</a>)}</nav>
       <div className="a-q-header-action"><a className="a-q-button a-q-button-primary a-q-button-small" href={quizHref}>{t.tool.makeQuiz}</a></div>
-      {/* Sign-in sits at the right end of the header on every page. The kit's
-          AccountArea renders the data-shipsite-google-login control and keeps it
-          in place whether or not /api/auth/config has answered yet. */}
-      <AccountArea className="a-q-account-area" />
+      <div className="a-q-wide-account"><AccountArea className="a-q-account-area" /></div>
       <button className="a-q-menu-button" type="button" aria-expanded={open} aria-controls="site-menu" aria-label={open ? t.common.closeMenu : t.common.menu} onClick={() => setOpen((value) => !value)}>
         <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
       </button>
     </div>
     {open ? <div className="a-q-mobile-menu" id="site-menu">
       <nav aria-label={t.common.navigation}>{config.nav.map((item) => <a key={item.href} href={item.href} aria-current={item.href === path ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}</a>)}</nav>
+      <AccountArea layout="list" />
       <a href="/api/pay/portal" onClick={() => setOpen(false)}>Manage subscription</a>
     </div> : null}
   </header>;

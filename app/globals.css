@@ -578,3 +578,20 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 
 /* Balance short reading blocks independently of the plan grid. */
 .a-q-balanced :is(.a-q-prose, .a-q-closing) p, .a-q-balanced :is(.a-q-prose, .a-q-closing) li { text-wrap: balance; }
+
+/* Layout and interaction for the shared site navigation. */
+.a-q-wide-account [data-shipsite-account="signed-in"] { background:var(--background,var(--surface,Canvas)); color:var(--text,CanvasText); border-radius:999px; }
+.a-q-site-header .a-q-mobile-menu [data-shipsite-account] { min-width:0; grid-template-columns:minmax(0,1fr); box-sizing:border-box; }
+.a-q-site-header .a-q-mobile-menu [data-shipsite-account="signed-in"] { padding:8px; border-radius:var(--radius,12px); margin-block-start:8px; background:var(--background,var(--surface,Canvas)); color:var(--text,CanvasText); }
+.a-q-site-header .a-q-mobile-menu [data-shipsite-account] > * { min-width:0; box-sizing:border-box; overflow-wrap:anywhere; white-space:normal; }
+.a-q-site-header .a-q-mobile-menu [data-shipsite-account] a { min-block-size:44px; }
+.a-q-site-header .a-q-mobile-menu { max-block-size:calc(100dvh - 88px); overflow-y:auto; overscroll-behavior:contain; }
+.a-q-mobile-menu:has([data-shipsite-account] a[href="/api/pay/portal"]) > a[href="/api/pay/portal"] { display:none; }
+.a-q-wide-account { display:flex; flex:none; }
+.a-q-site-header .a-q-header-inner { column-gap:18px; }
+.a-q-site-header .a-q-desktop-nav { gap:18px; }
+@media(max-width:1100px) {
+  .a-q-site-header .a-q-wide-account, .a-q-site-header .a-q-desktop-nav, .a-q-site-header .a-q-header-action { display:none; }
+  .a-q-site-header .a-q-header-inner { flex-wrap:nowrap; gap:12px; }
+  .a-q-site-header .a-q-menu-button { display:inline-flex; margin-left:auto; flex:none; }
+}
