@@ -213,7 +213,7 @@
         },
         {
           "title": "Flip into flashcards",
-          "body": "Spaced review from the same terms and definitions."
+          "body": "Switch to the Cards tab after generating: each card shows the term first and reveals its definition on tap, so one run of the tool gives you both study modes."
         }
       ],
       "table": {

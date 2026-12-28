@@ -1,6 +1,7 @@
 {
   "title": "Vocabulary Quiz Generator – From a Term: Definition List",
   "description": "Paste a Term: definition list and get an editable, printable term-definition quiz with an answer key and source excerpts. Runs offline, nothing uploaded.",
+  "seo": { "dateModified": "2026-12-27" },
   "h1": "Vocabulary Quiz Generator for Term: Definition Lists",
   "heroText": "Paste your vocabulary list in Term: definition format and use this vocabulary quiz generator directly on the page. The embedded tool runs on your device: try its real sample, edit the questions, and check every answer against the line it came from.",
   "ctas": [],
@@ -82,15 +83,15 @@
       "items": [
         {
           "title": "Source line 1",
-          "body": "Mitosis: Cell division for growth and repair\n\nGenerated term-definition question stem: What is the definition of Mitosis?\nChecked answer: Cell division for growth and repair\nExact source excerpt: Mitosis: Cell division for growth and repair"
+          "body": "Mitosis: Cell division for growth and repair\n\nGenerated term-definition question stem: What is the definition of Mitosis?\nChecked answer: Cell division for growth and repair\nExcerpt check: the answer key reproduces this line word for word, so a disputed mark can be settled against it"
         },
         {
           "title": "Source line 2",
-          "body": "Osmosis: Movement of water across a semi-permeable membrane\n\nGenerated term-definition question stem: What is the definition of Osmosis?\nChecked answer: Movement of water across a semi-permeable membrane\nExact source excerpt: Osmosis: Movement of water across a semi-permeable membrane"
+          "body": "Osmosis: Movement of water across a semi-permeable membrane\n\nGenerated term-definition question stem: What is the definition of Osmosis?\nChecked answer: Movement of water across a semi-permeable membrane\nExcerpt check: the excerpt under the answer is this same line, not a paraphrase — that is what makes the mark checkable"
         },
         {
           "title": "Source line 3",
-          "body": "Photosynthesis: Process by which plants use light energy to make food\n\nGenerated term-definition question stem: What is the definition of Photosynthesis?\nChecked answer: Process by which plants use light energy to make food\nExact source excerpt: Photosynthesis: Process by which plants use light energy to make food"
+          "body": "Photosynthesis: Process by which plants use light energy to make food\n\nGenerated term-definition question stem: What is the definition of Photosynthesis?\nChecked answer: Process by which plants use light energy to make food\nExcerpt check: open the details in the generator above to see this line rendered as the evidence beside the answer"
         },
         {
           "title": "What to edit in this example",

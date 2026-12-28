@@ -20,7 +20,11 @@ export function QuizExampleOutput({ strings, toolId = "quiz", sample = SAMPLE, c
   const example = (cloze ? pool.find((q) => q.type === "cloze") : undefined) ?? pool[0];
   const [before, after] = example.prompt.split("_____");
   const first = sample.trim().split(/\n/)[0];
-  const source = /[.!?]$/.test(first) ? first : `${first}.`;
+  // For a Term: definition sample the pair's definition would restate the
+  // answer word for word; naming only the source term keeps the excerpt as
+  // evidence without repeating the claim (post-launch ver_8eda4108 fix).
+  const pair = /^([^:\n]{1,60}):\s*(.+)$/.exec(first);
+  const source = pair ? pair[1] : /[.!?]$/.test(first) ? first : `${first}.`;
   return (
     <figure className="a-q-example-figure quiz-example-output">
       <figcaption><strong>{t.sample}</strong> · {t.resultTitle}</figcaption>

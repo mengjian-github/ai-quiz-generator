@@ -207,6 +207,31 @@ async function activeOrders(env, userId) {
   return results ?? [];
 }
 
+// Public free-plan snapshot: guests and accounts without an active order see
+// only the free plan and its public limits — no buyer identity and no private
+// grants (post-launch ver_8eda4108 fix). Limits come from the plans table so
+// the snapshot matches what pricing promises.
+async function freePlanSnapshot(env) {
+  try {
+    const row = await env.DB.prepare(
+      `SELECT ai_limit, max_input_words, priority FROM plans WHERE id = 'free' LIMIT 1`,
+    ).first();
+    const limit = row ? Number(row.ai_limit) || 0 : 0;
+    return {
+      tier: "free",
+      billing_period: "none",
+      ai_limit: limit,
+      ai_used: 0,
+      ai_remaining: limit,
+      reset_at: null,
+      max_input_words: row ? Number(row.max_input_words) || 0 : 0,
+      priority: Boolean(row && row.priority),
+    };
+  } catch {
+    return { tier: "free", billing_period: "none", ai_limit: 0, ai_used: 0, ai_remaining: 0, reset_at: null, max_input_words: 0, priority: false };
+  }
+}
+
 async function usageForPeriod(env, userId, jobId) {
   // Successful jobs + queued/running jobs still hold their quota slot until
   // they settle; failed jobs release it (quota_counted set to 0 on failure).
@@ -567,10 +592,10 @@ export async function handleApi(request, env, ctx) {
     if (method === "GET" && path === "/api/pay/plan") {
       if (await rateLimit(env, "payplan:" + clientIp(request), 60, 60000)) return fail("rate_limited", 429);
       const user = await userForRequest(env, request);
-      if (!user) return json({ tier: "free", billing_period: "none", ai_limit: 0, ai_used: 0, ai_remaining: 0, reset_at: null, max_input_words: 0, priority: false });
+      if (!user) return json(await freePlanSnapshot(env));
       const orders = await activeOrders(env, user.id);
       const order = orders[0];
-      if (!order) return json({ tier: "free", billing_period: "none", ai_limit: 0, ai_used: 0, ai_remaining: 0, reset_at: null, max_input_words: 0, priority: false });
+      if (!order) return json(await freePlanSnapshot(env));
       const { used } = await usageForPeriod(env, user.id);
       return json({
         tier: order.plan_id,

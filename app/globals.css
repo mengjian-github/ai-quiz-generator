@@ -271,7 +271,8 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 .a-q-tool-slot .quiz-options:not([open]) { grid-column: 2; grid-row: 2; justify-self: end; background: transparent; border: 0; }
 .a-q-tool-slot .quiz-options:not([open]) summary { padding: 10px 4px; color: var(--accent); font-size: 15px; }
 .a-q-tool-slot .quiz-options-row { gap: 12px 24px; }
-.a-q-tool-slot .quiz-options-row label { display: inline-flex; align-items: center; gap: 12px; }
+.a-q-tool-slot .quiz-options-row label { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.a-q-tool-slot .quiz-options-row label > select { min-width: 0; max-width: 100%; }
 .a-q-tool-slot .quiz-options-row label:last-child { margin-left: auto; }
 .a-q-tool-slot .quiz-error { padding: 12px 16px; background: #fff1ec; color: #982e17; border-radius: 8px; }
 .a-q-tool-slot .quiz-run-row { flex-direction: row-reverse; justify-content: space-between; gap: 18px; border-top: 1px solid var(--line); padding-top: 20px; }

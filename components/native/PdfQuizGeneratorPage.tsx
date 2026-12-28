@@ -37,12 +37,12 @@ export default function PdfQuizGeneratorPage({ route, content, config }: NativeR
                 <h2 id="questions-title">{questions.title}</h2>
                 {questions.body && <Prose text={questions.body} />}
                 <figure className="a-q-example-figure">
-                  <figcaption>Actual output from “Try a sample” · Question 1 · Term and definition</figcaption>
+                  <figcaption>Actual output from “Try a sample” · Question 4 · Fill in the blank</figcaption>
                   <div className="quiz-card">
                     <p className="quiz-card-meta"><span>Source excerpt</span></p>
-                    <p className="quiz-source"><mark>The planet Jupiter is the largest planet in our solar system.</mark></p>
-                    <p className="quiz-question">Which term matches this definition? the largest planet in our solar system</p>
-                    <p><strong>Answer:</strong> Jupiter</p>
+                    <p className="quiz-source"><mark>Jupiter's Great Red Spot is an enormous storm that has lasted for centuries.</mark></p>
+                    <p className="quiz-question">Complete the passage: _____ is an enormous storm that has lasted for centuries.</p>
+                    <p><strong>Answer:</strong> Jupiter's Great Red Spot</p>
                   </div>
                 </figure>
                 {questions.items?.length ? <Points items={questions.items.map((item) => ({ title: item.title, text: item.body }))} /> : null}

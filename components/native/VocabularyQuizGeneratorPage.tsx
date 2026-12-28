@@ -54,6 +54,25 @@ export default function VocabularyQuizGeneratorPage({ route, content, config }: 
               <p>Everything on this page is free and stays on your device. Starting from prose notes or a text-based PDF instead? The <a href="/pdf-quiz-generator/">PDF quiz generator</a> covers that route, and the <a href="/fill-in-the-blank-quiz-generator/">Fill in the Blank Quiz Generator</a> turns the same notes into cloze sentences.</p>
               <a className="a-q-button a-q-button-primary" href="#quiz">Paste your list or try the sample</a>
             </section>
+            {/* Visible last-updated marker, from this page's own
+                content/vocabulary-quiz-generator.json `seo.dateModified`.
+                Same <p><small><time> pattern as the pricing page's marker. */}
+            {(() => {
+              const dateModified = content.seo?.dateModified;
+              if (typeof dateModified !== "string" || !dateModified) return null;
+              const match = dateModified.match(/^(\d{4})-(\d{2})-(\d{2})/);
+              const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+              return (
+                <p className="a-q-updated">
+                  <small>
+                    Last updated{" "}
+                    <time dateTime={match ? match[0] : dateModified}>
+                      {match ? `${MONTHS[Number(match[2]) - 1]} ${Number(match[3])}, ${match[1]}` : dateModified}
+                    </time>
+                  </small>
+                </p>
+              );
+            })()}
           </div>
         </div>
       </main>
