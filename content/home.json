@@ -2,7 +2,7 @@
   "h1": "AI Quiz Generator",
   "title": "AI Quiz Generator – Free, Offline, from Your Notes",
   "description": "Make a quiz from your notes, a text PDF or a TXT file. Free, rule-based and on-device — works offline after the first load, and nothing is uploaded.",
-  "heroText": "Paste your notes, open a text-based PDF or a TXT file, and this AI quiz generator turns them into an editable quiz right in your browser:\n\nCloze questions and term-definition questions with an answer key that quotes the source excerpt every answer comes from.\nThe free mode is rule-based and runs on your device — no account, nothing uploaded — and it keeps working offline after the first page load.\nFrom there you grade answers, retry your mistakes, flip through flashcards or print the whole quiz.",
+  "heroText": "Paste a paragraph and see which words you can recall with the notes covered. This AI quiz generator starts with a free, rule-based exercise in your browser.\n\nYou get a question, an editable answer and the sentence that supports it.\nTry the Jupiter sample to see all three before choosing a file.",
   "ctas": [
     {
       "label": "Try a sample",
@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "See the paid AI mode",
+      "label": "Compare plans",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,279 +18,186 @@
   "sections": [
     {
       "id": "what-is-an-ai-quiz-generator",
-      "title": "What is an AI quiz generator?",
-      "body": "An AI quiz generator reads text you provide and turns it into questions you can answer and check.\n\nIt reads the text you give it:\n- class notes\n- a textbook chapter\n- a slide deck\n- a study guide\n- a text-based PDF",
+      "title": "What does an AI quiz generator do with a paragraph?",
+      "body": "Imagine you remember that a map has a set of winding lines but keep mixing up what they measure. You need to tell a line of equal temperature from one of equal pressure. A generic quiz about geography might never test that difference. Start with the exact lines from your notes that you want to tell apart.\n\nUse this short geography lesson to see what the AI quiz generator picks. Copy the four sentences together into Your notes. Open More options, set Number of questions to 4 and leave Shuffle question order off. Choose Make the quiz.\n\nAn isotherm is a line joining places with the same temperature.\nAn isobar is a line joining places with the same air pressure.\nA contour line is a line joining places at the same elevation.\nOn this map, a blue line follows the River Trent through the valley.\n\nThe first prompt asks for the term that matches a line joining places with the same temperature. Type isotherm. Next comes air pressure, which calls for isobar. The third answer is contour line. Predict the fourth answer before opening the key. Did you expect River Trent?",
       "items": [
         {
-          "title": "How this one writes questions",
-          "body": "It runs the rule engine on your device: it finds sentences with a key term, blanks the term out and writes the answer from the same sentence, so every answer quotes the excerpt it came from."
+          "title": "Why the fourth answer is temperature",
+          "body": "The local rules take definitions first. When those run out, they return to an earlier sentence and hide a different word. Here you see the first line again with a blank after “the same”. One sentence has supplied two questions. That is useful for practising a term in both directions, but the river has gone untested."
         },
         {
-          "title": "From paste to print",
-          "body": "Paste your notes, generate, edit, then answer, retry, make flashcards or print the sheet with the answer key."
-        },
-        {
-          "title": "A real example from this page",
-          "body": "Take the sentence \"The green pigment chlorophyll absorbs light energy in plant cells.\" The generator blanks the term and produces a fill-in-the-blank question with the answer \"cells\" and that exact sentence as its source excerpt."
+          "title": "How to make the river count",
+          "body": "Replace the last line with “River Trent is the waterway shown in blue on this map.” Generate a fresh set with the same settings. You now have four definitions, and River Trent appears as the fourth answer. Decide which version you need before printing."
         }
       ]
     },
     {
       "id": "workflow",
-      "title": "From notes to printed quiz",
-      "body": "The whole loop happens on one page, in order. Here is what each step gives you. The free mode is what these steps run on.",
+      "title": "From notes to a checked practice sheet",
+      "body": "Choose one small goal first. You might want a quick review of a chapter, a set of terms for tomorrow or a worksheet for someone else. The AI quiz generator uses the same material for the on-screen quiz and the download, so a minute spent checking the first question can save an entire reprint.",
       "steps": [
         {
-          "title": "Add your material",
-          "body": "Paste notes straight from your lesson plan or document, or choose a TXT file or a text-based PDF from your device. Everything is read locally in your browser."
+          "title": "Choose one source",
+          "body": "Paste your notes or choose a TXT, Markdown or text-based PDF file up to 10 MB. Choosing a file clears the pasted text. Typing in the notes box removes the file selection. Keep the original nearby, especially if you are comparing two drafts. For a handout, [check whether your PDF has readable text](/pdf-quiz-generator/) before making the quiz."
         },
         {
-          "title": "Generate the questions",
-          "body": "The rule engine reads your sentences and writes cloze questions and term-definition questions from them, each with the source excerpt it came from."
+          "title": "Pick a small number",
+          "body": "More options starts at eight questions. Choose four for a first pass through a short excerpt. Read the questions in order so you can find the exact spot where the AI quiz generator switches from definitions to blanks. If a passage appears twice, decide whether the second item tests anything new."
         },
         {
-          "title": "Edit before you teach",
-          "body": "Every generated question is editable. Reword the stem, swap the blank, fix an answer or delete a question — editable questions stay editable during practice too."
+          "title": "Test the prompt without the hint",
+          "body": "Read each question once with the source closed. Write down a plausible answer. If two choices seem equally defensible, open Hint and compare them with the source passage. Look for the one detail that singles out the answer, such as the measured quantity on the map."
         },
         {
-          "title": "Practice and grade",
-          "body": "Answer the quiz and get automatic grading against the answer key. Retry your mistakes only, until the ones you missed are the ones you know."
+          "title": "Edit what the learner will see",
+          "body": "Choose Edit question and change the prompt or correct answer. Save question returns you to the quiz. Verify both fields in Answer key and expand Source passage. Editing a question leaves its original excerpt intact. If the source itself is wrong, correct the notes and generate again."
         },
         {
-          "title": "Print or drill",
-          "body": "Turn the same set into flashcards, or print it as a printable PDF with the answer key on its own page for the class set."
+          "title": "Inspect the PDF before sharing",
+          "body": "Download PDF puts the questions first and starts the answer key on a new page. Open the file and find that break. Print only the question pages for learners. Keep the rest with you so the original evidence is at hand when two students give different answers."
         }
-      ],
-      "table": {
-        "caption": "The loop, step by step",
-        "columns": [
-          "Step",
-          "What it gives you"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Add your material",
-              "Notes pasted or a TXT / text-based PDF chosen, read locally in your browser"
-            ]
-          },
-          {
-            "cells": [
-              "Generate the questions",
-              "Cloze and term-definition questions, each with its source excerpt"
-            ]
-          },
-          {
-            "cells": [
-              "Edit before you teach",
-              "Every question editable — stem, blank, answer, delete"
-            ]
-          },
-          {
-            "cells": [
-              "Practice and grade",
-              "Automatic grading against the answer key, then retry your mistakes only"
-            ]
-          },
-          {
-            "cells": [
-              "Print or drill",
-              "Flashcards from the same set, or a printable PDF with the answer key on its own page"
-            ]
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "modes-and-privacy",
-      "title": "Two ways questions are written",
-      "body": "The same quiz page runs in two modes, and it tells you plainly which one made your questions.",
+      "title": "Which kind of question do you need?",
+      "body": "People looking for an AI quiz generator often have different jobs in mind. One wants to reproduce a term exactly. Another wants a new problem that applies a principle to an unfamiliar case. Try the first task in the box above. The second needs a judgment about meaning that local word matching cannot provide.",
       "items": [
         {
-          "title": "Free: rule-based, on your device",
-          "body": "The free mode finds patterns in your text and builds questions from them. All of it is on-device processing: your notes never leave the browser, and after the first load you can disconnect and keep working."
+          "title": "A term from its meaning",
+          "body": "“Mitosis: Cell division for growth and repair” works as a short glossary entry. The definition appears in the question. The answer is Mitosis. Put each entry on a separate line and make its meaning specific. For a longer list, start with the vocabulary tool linked below."
         },
         {
-          "title": "Paid: AI-drafted, with your consent",
-          "body": "With an active subscription you can draft questions with a stronger cloud model for richer wording and written explanations."
+          "title": "A word missing from a sentence",
+          "body": "A sentence with a named place or distinctive phrase can become a blank. If the rest of the sentence still gives away the answer, rewrite the source to remove the giveaway. The AI quiz generator can hide a word, but you decide whether the remaining clue is fair."
         },
         {
-          "title": "Labelled honestly",
-          "body": "Free results are marked as rule-based, never passed off as AI-generated. If a quiz was made by rules, the page says so."
+          "title": "A question about applying an idea",
+          "body": "Ask a learner why two weather maps might show different patterns on the same day. Read the explanation yourself. A spelling match cannot judge the reasoning. If you want additional drafting options, see the [plan comparison](/pricing/) and check which features are available before relying on them."
         }
       ]
     },
     {
       "id": "offline-works",
-      "title": "Offline quiz making: why it works with no connection",
-      "body": "After the first page load, the whole free loop — reading your file, writing questions, editing, grading, flashcards and printing — runs in your browser with no network requests. Turn off Wi-Fi mid-quiz and nothing is lost.",
+      "title": "Practise when the connection drops",
+      "body": "Going on a train or into a classroom with unreliable Wi-Fi? Open the page before you leave. For a text exercise, make and check a sample in the same tab you plan to use. Leave it open. A page that is already running and a fresh visit with no connection are different situations.",
       "items": [
         {
-          "title": "No account, no uploads",
-          "body": "Your notes never leave your device."
+          "title": "If you will use a PDF",
+          "body": "Read a small text PDF and download a test sheet while connected. The AI quiz generator loads extra software for these steps when needed. Seeing the notes field alone cannot confirm that those files are available offline. Try the exact steps again with your connection off."
         },
         {
-          "title": "Unlike most online quiz makers",
-          "body": "They stop when the connection does; this offline quiz maker keeps working on a plane, in a basement classroom or on a spotty school network."
-        },
-        {
-          "title": "Verify it yourself",
-          "body": "Disconnect at any point in the quiz — everything keeps working."
+          "title": "Keep a plain text fallback",
+          "body": "Save the relevant paragraphs separately. If the PDF reader fails, paste them into the open page and compare the first source excerpt. If downloading fails, open Quiz actions and try Print. Check the print preview before trusting the result."
         }
       ]
     },
     {
       "id": "nothing-leaves-device",
-      "title": "Your content never leaves your device: what no upload means",
-      "body": "In the free mode your notes, TXT files and PDFs are parsed on your own device. For teachers handling student work or unpublished coursework, that is a privacy guarantee you can check with your own eyes: disconnect and keep working. If your material is a PDF handout, the [quiz generator from pdf](/pdf-quiz-generator/) page runs the same on-device engine and quotes the source excerpt behind every question.",
-      "table": {
-        "caption": "What no upload means",
-        "columns": [
-          "What happens",
-          "In the free mode"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Your notes, TXT files and PDFs",
-              "Parsed on your own device"
-            ]
-          },
-          {
-            "cells": [
-              "Uploads",
-              "None"
-            ]
-          },
-          {
-            "cells": [
-              "Account",
-              "Not needed"
-            ]
-          },
-          {
-            "cells": [
-              "A copy of your lesson material on a server",
-              "Never stored"
-            ]
-          },
-          {
-            "cells": [
-              "Checking the guarantee",
-              "Disconnect mid-quiz and keep working"
-            ]
-          }
-        ]
-      }
+      "title": "What stays local and what goes into the answer key",
+      "body": "The free exercise processes notes and files on your device. You can use it without creating an account. The site can still request page resources or send usage events. When evaluating an AI quiz generator for a class, check what information is actually in the material and who will receive the output.",
+      "items": [
+        {
+          "title": "Start with a neutral example",
+          "body": "Use the map exercise or a made-up lesson the first time. Leave out names, grades and personal comments. A line that feels harmless in private notes can become a question on the front of a worksheet."
+        },
+        {
+          "title": "Read the source under each answer",
+          "body": "Every answer in the downloaded key can include the source sentence. A name removed from the prompt can still appear there. Redact the original text first and make a new set if a passage should stay private."
+        },
+        {
+          "title": "Save only the copy you need",
+          "body": "On a shared computer, check where the browser placed the PDF. Close the exercise when you finish and follow your usual process for handling downloaded class material. Starting a new quiz in the AI quiz generator does not delete an existing download."
+        }
+      ]
     },
     {
       "id": "for-teachers",
-      "title": "For teachers: quizzes before class and a printable answer key",
-      "body": "As an AI quiz generator for teachers, it turns your own handouts into a class-ready quiz in minutes. Every answer quotes the exact excerpt it came from, so you can defend each question against the material you actually taught.",
+      "title": "Build a classroom check with one fair answer per item",
+      "body": "Suppose you have five minutes at the start of a lesson to find out which map terms your class confuses. Use the AI quiz generator to prepare a short check. Work backwards from what you would do differently if several learners missed the same item.",
       "items": [
         {
-          "title": "Paste the lesson text or open the file",
-          "body": "Your own handouts, not generic banks."
+          "title": "Look for identical clues",
+          "body": "Try “An isobar is a line on a map.” followed by “An isotherm is a line on a map.” Both questions can have the same wording and different keys. Keep the sentences about pressure and temperature instead. The correct answer should follow from the prompt alone."
         },
         {
-          "title": "Edit any question before you hand it out",
-          "body": "Reword first, then commit."
+          "title": "Watch for answers hidden in other questions",
+          "body": "In the first version of the map exercise, the last blank names the answer to the first question. Use the revised river sentence if the worksheet will be graded. A second pass through the AI quiz generator can serve a different purpose when the same class reviews the material later."
         },
         {
-          "title": "Print the quiz with the answer key on its own page",
-          "body": "Ready for the class set."
+          "title": "Use a wrong answer to plan the next explanation",
+          "body": "If several students write contour line for air pressure, put the two maps side by side. Ask which units belong in each legend. The next exercise can test the units with a different clue. Reusing the same blank would mostly test memory of its position."
         }
       ]
     },
     {
       "id": "for-students",
-      "title": "For students: retry your mistakes and drill with flashcards",
-      "body": "As an AI quiz generator for students, the free loop is built for revision — all offline, all from your own notes. Flip the same terms and definitions into flashcards for spaced review.",
+      "title": "Use a wrong answer to choose what to study next",
+      "body": "Try scoring the four map questions with only the first two filled in. Enter ISOTHERM. for the first and temperature for the second. Leave the other two empty. Check answers shows one correct out of four and two still unanswered. The AI quiz generator accepts the first response despite the capitals and period. The second names the wrong quantity and misses the requested term.",
       "items": [
         {
-          "title": "Retry only what you missed",
-          "body": "Until the ones you missed are the ones you know."
+          "title": "Separate a blank from a misconception",
+          "body": "Retry mistakes brings back the three remaining questions in this example. The one you attempted deserves a closer look. Say out loud why pressure points to isobar. For each blank, make a first attempt before opening the source. This gives you three concrete next steps instead of a single score."
         },
         {
-          "title": "Flip into flashcards",
-          "body": "Spaced review from the same terms and definitions."
+          "title": "Flip the card after answering",
+          "body": "Switch to Flashcards on the missed item. Recall the term, reveal it and then explain the clue in your own words. Move to the next card with the arrows. During a retry, the cards follow the shorter list. Answer key still shows the complete set."
+        },
+        {
+          "title": "Check for wording differences",
+          "body": "A correct idea can receive a wrong mark when you use an unexpected synonym. The AI quiz generator compares wording and handles some punctuation and case differences. Check your course terminology before changing an answer. Download PDF keeps the full worksheet even when you are only practising missed questions."
         }
-      ],
-      "table": {
-        "caption": "Two revision modes from one quiz",
-        "columns": [
-          "Revision mode",
-          "What it does"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Retry your mistakes",
-              "Automatic grading marks each answer against the answer key; retry runs only what you missed, until the ones you missed are the ones you know"
-            ]
-          },
-          {
-            "cells": [
-              "Flashcards",
-              "The same terms and definitions flipped into cards for spaced review"
-            ]
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "limitations",
-      "title": "What the free mode cannot do",
-      "body": "The free engine is a real quiz maker with real ceilings. Knowing them saves you a surprise.",
+      "title": "When the result needs another pass",
+      "body": "Read the first prompt, one from the middle and the last one. They tell you whether the set follows your lesson or is leaning too heavily on one paragraph. Compare the number of ideas covered with the number of questions shown.",
       "items": [
         {
-          "title": "Two question types",
-          "body": "Cloze questions and term-definition questions. If your lesson needs open-response prompts or multi-step reasoning, the free rules will not write them."
+          "title": "The source is too short",
+          "body": "A bare subject such as “weather maps” gives the AI quiz generator little to use. Write one complete sentence about the relationship you want to remember. Include the term and a meaningful description. Short labels spread across lines may still be too brief even if the box looks full."
         },
         {
-          "title": "It needs real text",
-          "body": "A scan or a photo of a page has no text layer, and nothing here reads images remotely. Those files are named for what they are, with a next step."
+          "title": "The same passage keeps appearing",
+          "body": "Reduce the number of questions or paste a second passage that adds a new fact. Shuffle changes the order. It cannot add missing ideas. For a list of definitions, try the dedicated vocabulary page. To concentrate on exact wording, choose the fill-in-the-blank page."
         },
         {
-          "title": "Short or thin text",
-          "body": "A few lines cannot carry a quiz. When a document has too little to work with, you get the specific reason and what would fix it — never an empty quiz dressed up as a result."
-        },
-        {
-          "title": "Recall-level difficulty",
-          "body": "Rule-based questions test recall of what your text says. They are good for vocabulary and fact drills; they do not infer ideas your notes never state."
+          "title": "The question sounds convincing but the fact is wrong",
+          "body": "Compare the original notes with your class reference. The AI quiz generator can reproduce a typo just as faithfully as a correct term. Fix the source before making another set and open the newly generated answer key to confirm that the old error is gone."
         }
       ]
     },
     {
       "id": "faq",
-      "title": "Questions people ask first",
-      "body": "Short answers to the things visitors check before pasting anything."
+      "title": "Questions before your next quiz",
+      "body": "Choose the [vocabulary quiz generator](/vocabulary-quiz-generator/) for a glossary or the [fill-in-the-blank quiz generator](/fill-in-the-blank-quiz-generator/) for passage practice. The questions below cover the free exercise on this page."
     }
   ],
   "faq": [
     {
-      "question": "Does it work without an internet connection?",
-      "answer": "Yes. Once the page has loaded the first time, everything runs in your browser with no network requests, so disconnecting mid-quiz loses nothing. The only mode that needs a connection is the paid AI drafting."
+      "question": "Can I make a quiz from a topic alone?",
+      "answer": "Give the tool actual material to draw from. A topic name cannot supply the definitions or sentences needed for the free exercise. Try the sample if you have no notes yet."
     },
     {
-      "question": "Are my notes uploaded anywhere?",
-      "answer": "Not in the free mode. Your file and your text are processed on your own device and never leave it, and there is no account to create. Only the paid AI mode sends text anywhere, to this site's server, and only when you agree to it for that quiz."
+      "question": "How many questions can I request?",
+      "answer": "Choose 4, 6, 8, 10, 12, 16 or 20 under More options. The tool can return fewer if it runs out of usable answers. A short passage may also supply several different blanks."
     },
     {
-      "question": "What can I make a quiz from?",
-      "answer": "Three inputs: notes you paste in, TXT files, and text-based PDFs — PDFs that already carry selectable text. A scan has no text layer, so it cannot be read here; use the original text file or copy the text out instead."
+      "question": "Does the sample test PDF reading?",
+      "answer": "The sample uses built-in text about Jupiter. To check file reading, choose a small PDF containing selectable English text and compare the excerpts against the document."
     },
     {
-      "question": "Can I change the questions it generates?",
-      "answer": "All of them. Open any question and rewrite the stem, the blank or the answer, and your edits flow through grading, the flashcards and the printed PDF, so the version you hand out is the version you approved."
+      "question": "Can I keep the source but change the question?",
+      "answer": "Yes. Edit question lets you change the wording and answer. The original passage stays attached, so make sure it still supports your revision."
     },
     {
-      "question": "Why is there a paid plan at all?",
-      "answer": "The free rules cover recall practice on any text you already have, at no cost to you or to us. AI drafting is different: it runs on a paid cloud model, so it is sold as a subscription instead of being given away free. [What the paid plans include](/pricing/) is on the pricing page; the free loop stays complete for what it does."
+      "question": "Will the download include my score?",
+      "answer": "The worksheet contains the questions followed by an answer key with source text. Record your score separately if you want to compare practice sessions."
     },
     {
-      "question": "Who is this for?",
-      "answer": "Teachers who write weekly quizzes from their own handouts, and students revising from their own notes. Both get the same tool: paste the material, get an answer key you can defend, and print what the lesson needs."
+      "question": "Do I need a subscription to try the exercise?",
+      "answer": "You can generate, edit, practise and download this local exercise without a subscription. Check the plan comparison for any additional service you are considering."
     }
   ],
   "links": [

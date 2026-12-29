@@ -2,7 +2,7 @@
   "title": "Free Quiz Generator From PDF – Offline, No Upload",
   "description": "Use this free, browser-local quiz generator from PDF on a text-based document, or try the sample first. Rule-based question generation, editable questions and source excerpts — no upload or account.",
   "h1": "PDF Quiz Generator – Free, Offline, No Upload",
-  "heroText": "Choose a text-based PDF and generate an editable quiz directly in your browser, or try the sample to see how this quiz generator from PDF works. Nothing is uploaded and no account is needed; after the page loads, you can keep working offline.",
+  "heroText": "Choose a PDF with selectable English text, then check the first question against your file. This free quiz generator from PDF runs in your browser. No upload or account is needed to try it.",
   "ctas": [],
   "seo": {
     "dateModified": "2026-12-16"
@@ -34,113 +34,96 @@
     {
       "id": "worked-example",
       "title": "Worked example: one sentence, one question, one answer",
-      "body": "This is the third question that “Try a sample” generates from the sample text on this page, with the default settings. The excerpt is one sentence of the sample, the question blanks a key term in that sentence, and the answer is the term the sentence used. Click “Try a sample” in the tool below, open the second question and compare it with this card."
+      "body": "Choose “Try a sample” in the tool above. In the default set of eight questions, open question 3. It asks for the unit that follows 139,820. The word in the source sentence is “kilometres”. Compare your answer and its spelling with the excerpt on this card.\n\nThe storm shown beside the tool is a separate question. If you see the Great Red Spot in a blank, look back one card for the diameter question."
     },
     {
       "id": "tool",
-      "title": "Choose your PDF or try a sample",
-      "body": "Choose one of two separate starting points. Use your own material: click “Choose file”, select a text-based PDF, then click “Make the quiz” to generate directly on this page; a text layer is needed because this quiz generator from PDF reads document text, not scanned handwriting. Or try the sample: click “Try a sample” to generate its quiz immediately, without choosing a file or pasting notes. Pasted notes and TXT files remain available as other input options. Parsing, question generation and grading all happen on your device."
+      "title": "Choose a file you can read and check",
+      "body": "Start with two pages you know well. Pick a paragraph near the beginning and a fact near the end. Can you select and copy both? Those will be your checks on what the reader picked up. A document can look perfect on screen while giving a text reader only the cover.\n\nChoose file accepts a PDF up to 10 MB. Look at the name beside the button before pressing Make the quiz. If you only need one chapter, copy that chapter into Your notes instead. The file picker takes the whole document. Typing into the box clears a selected file, and choosing a file replaces any pasted text.\n\nTo try the quiz generator from PDF selection through printing, use a short handout first. Open More options, set Number of questions to 4 and leave shuffle off. If you have no document handy, Try a sample uses built-in text about Jupiter. It shows how the quiz works but skips the step of reading your PDF."
     },
     {
       "id": "questions",
-      "title": "More options",
-      "body": "The example below is the first result from the running sample: its source excerpt, generated term question and answer are shown together. In your own quiz, open “Hint: see the source passage” to compare a question with its excerpt. Click “Edit question” to correct the wording or answer, then enter your response and check it. Sentences become fill-in-the-blank cloze questions; a line such as “Mitosis: Cell division for growth and repair” becomes an editable term question with “Cell division for growth and repair” as its answer. This quiz generator from PDF uses browser-local rules, not an AI service, so checking the excerpt remains essential. See [PDF.js text extraction](https://mozilla.github.io/pdf.js/api/draft/module-pdfjsLib-PDFPageProxy.html#getTextContent) for the underlying document concept.",
+      "title": "Check the answer and its source side by side",
+      "body": "Take the first question before opening the hint. Now expand the source passage. Does it contain the same words in the same order as the printed paragraph? Go to Answer key and expand the passage under the answer. You should be able to point to the part of the document that settles the question.\n\nThe example below comes from the Jupiter sample. The answer is the name of the planet. The words about its size form the clue. You can check that direction with a one-line glossary in the quiz generator from PDF notes or pasted text. For a technical explanation of what can be read on a PDF page, see the [PDF.js text extraction](https://mozilla.github.io/pdf.js/api/draft/module-pdfjsLib-PDFPageProxy.html#getTextContent) reference. A scanned page with no text layer needs a separate text recognition step.",
       "items": [
         {
-          "title": "Cloze questions",
-          "body": "Key terms are blanked out of sentences from your document — fill in the missing word from context."
+          "title": "A definition becomes a clue",
+          "body": "Try “Mitosis: Cell division for growth and repair” on its own line. The question asks which term matches the definition. Enter Mitosis. Copying “Cell division for growth and repair” into the answer field gives the clue back, so the answer will be marked wrong."
         },
         {
-          "title": "Term-definition questions",
-          "body": "Where your PDF pairs a term with its definition, the tool builds a matching question from that pair."
+          "title": "A blank can test another part of the same line",
+          "body": "That one entry can also generate blanks for division, growth and repair. Four questions do not guarantee four facts. When the goal is to check coverage, count the distinct passages in the key. For an exact wording drill, a second blank in the same sentence can be helpful."
         }
-      ],
-      "table": {
-        "caption": "What each question type is built from",
-        "columns": [
-          "Question type",
-          "Built from",
-          "What you do"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Cloze",
-              "Key terms blanked out of sentences from your document",
-              "Fill in the missing word from context"
-            ]
-          },
-          {
-            "cells": [
-              "Term and definition",
-              "The meaning attached to a term in your source",
-              "Match the term to its meaning; the excerpt reproduces the source line that justifies it"
-            ]
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "text-layer-check",
-      "title": "The text-layer check",
-      "body": "When you run this quiz generator from PDF, it reads only the text layer of a PDF — the selectable text underneath the visuals. If a document yields too little text to build questions from, it tells you specifically what is wrong (for example, that the pages contain no selectable text) rather than failing silently."
+      "title": "A two-page check you can reproduce",
+      "body": "Here is a small exercise for checking a quiz generator from PDF input to answer key. Make a blank document and put the first two sentences below on page one. Insert a page break and put the other two on page two. Save as a PDF that keeps the text selectable. Use a wide enough line for each complete sentence.\n\nLantern Room is the upstairs space reserved for the drawing class.\nJuniper Hall is the downstairs meeting place for the garden club.\nThe blue ticket is the pass that admits one visitor to the print studio.\nCedar Gate is the starting point for the walking tour just before noon.\n\nChoose that file and request four questions with shuffle off. In our two-page exercise the answers, in order, are Lantern Room, Juniper Hall, blue ticket and Cedar Gate. The first two come from the first page and the last two from the second. Open Source passage under Cedar Gate to check the time of the walking tour.\n\nNow imagine someone sends a replacement handout with the same first page and a photo of the second. In that version our quiz generator from PDF text still produced four questions. The last two answers changed to Lantern and Juniper. Both came from the first page. A learner who simply checked the question count would miss the print studio and the meeting point.\n\nTreat that as a reason to investigate. A missing answer can also mean the generator selected other material. Copy the two sentences about the ticket and gate into the notes box on their own and try again. If the expected terms appear, you have a usable two-question check and a starting point for finding the coverage gap.\n\nFor your real handout, choose one distinctive phrase from each section that matters. Find it in the PDF, then follow the answers back to their excerpts. The excerpts contain words from the source without page numbers. Keep a separate note of page references if someone else will need to verify the material."
     },
     {
       "id": "scanned-pdfs",
-      "title": "Scanned PDFs: what to do instead",
-      "body": "A scanned PDF is a photograph of paper wrapped in a PDF file — it has no text layer, only pixels. This browser tool does no OCR, so it cannot extract questions from one. To use it here, run your scan through OCR software first to produce a text-based PDF or TXT file, or paste the recognized text directly into the input area."
+      "title": "When a scan, columns or broken lines change the text",
+      "body": "A PDF is a container. One page may hold ordinary text, a second may be a photograph and a third may have a hidden layer of recognised words. Before using a quiz generator from PDF scans, select one word in the middle of a sentence. Paste it into a blank text editor. If the selection is a rectangle covering the page, look for a selectable version from the source.\n\nFor an image-only handout, use text recognition in a tool you are allowed to use or transcribe a short passage yourself. The reader here has no built-in optical character recognition step. An image-only copy of the two-page exercise produced an “Add more text” message in our test. Adding more pages of the same kind would leave the problem in place.\n\nPay special attention to small words. A missed “no” reverses a rule. A misread digit changes a date. Compare names, numbers and negative statements against the image before generating questions. After correcting the text, paste your clean version directly. This also gives you a way to test the wording before rebuilding a longer document.\n\nColumns need a different check. PDF.js reads text fragments from each page, and the quiz maker joins those fragments for processing. If a clue begins with Lantern Room and abruptly switches to Juniper Hall, the two columns may have been read across the page. Copy one column at a time, put a full stop after each fact and check the result in the notes box.\n\nA list split by a page break can leave the term on one page and the definition on the next. Join them into a single line before trying again. For paragraph text, remove page headers, running footers and stray page numbers. Keep the punctuation that separates complete thoughts.\n\nIf an authorised file still fails to open, try a short selection you can already read. A protected document may disallow copying. Ask the person who supplied it for an accessible study version if you need one. The quickest way to resume is often a few sentences of your own notes."
     },
     {
       "id": "practice-loop",
-      "title": "From quiz to practice",
-      "body": "Generating the questions is only the start. Answer them right on the page and the tool grades automatically, with feedback on each question. Mistakes are not the end: retry just the ones you missed, or flip the same content into flashcards for spaced review.",
+      "title": "Study one section and check what you missed",
+      "body": "Use the quiz generator from PDF lecture notes to make a short practice round. Choose one topic and write a question you expect to see before you open the key. This gives you a concrete standard for judging the set. In the library handout you might expect someone to remember where the tour starts.",
       "items": [
         {
-          "title": "Automatic grading with per-question feedback",
-          "body": "Each answer is checked on the spot against the answer key built from your document."
+          "title": "Make the wording fair",
+          "body": "A prompt asking for a meeting place could refer to the club or the walking tour. Use Edit question to name the activity and check the correct answer field. Save question and open the hint again. The original passage stays attached, so it should support the edited question too."
         },
         {
-          "title": "Retry mistakes only",
-          "body": "Drill the questions you got wrong instead of repeating the whole set."
+          "title": "Separate a misread sentence from a missed fact",
+          "body": "Answer with the hint closed and choose Check answers. If your answer differs, read the passage before deciding what to study. A misplaced line break calls for a source correction. An unfamiliar room name belongs in your next round of practice."
         },
         {
-          "title": "Flashcards",
-          "body": "Turn the terms and definitions from your PDF into cards for later review."
+          "title": "Retry only what needs work",
+          "body": "Retry mistakes brings back wrong answers and blanks. Switch to Flashcards and recall the room name before revealing it. If you can remember the name but still confuse the two activities, reverse the exercise on paper. Write the name first, then recall what happens there."
+        },
+        {
+          "title": "Keep the answer key open during review",
+          "body": "The key contains the whole set even during a shorter retry. Check one item from each part of the document. If the last section supplied nothing useful, make a separate round from it. Requesting more questions from the entire file may just create extra blanks in earlier sentences."
         }
       ]
     },
     {
       "id": "print",
-      "title": "Printable PDF quiz and answer key sheets",
-      "body": "Export a clean printable PDF of the quiz for handouts or exams, with the answer key generated as a separate document — students get the questions, you keep the answers, each with its source excerpt. Printing is free; [what the paid plans include](/pricing/) is on the pricing page."
+      "title": "Download a worksheet and keep the answers separate",
+      "body": "When using a quiz generator from PDF course material, there are two files to keep straight. Your original handout is the source. Download PDF creates a practice worksheet called ai-quiz.pdf. Save it with a name that identifies the chapter or class so you can pair it with the correct source later.\n\nOpen the download before making copies. In the four-question library exercise, the questions occupy the first page and the key begins on the second. Longer prompts may take several pages. Find the Answer key heading in your own copy and print only the pages before it for a closed-book quiz.\n\nRead the first and last lines of each page. Look for a question split across a page break, missing accents in a name or symbols that have changed shape. Compare one printed answer with the source in the browser. If a character does not survive the download, open Quiz actions and try Print. Check the preview before using that version.\n\nThe quiz generator from PDF text keeps the full worksheet when you download during a retry. It does not turn the score into a report or save a separate list of missed items. To make a shorter handout, keep your current copy first. Then start a fresh quiz using the relevant passages.\n\nThe key includes source excerpts. Read them before handing the file to someone else. A private comment that never appeared in the question can still appear below its answer. Remove identifying details from the source and make a new file if necessary. Downloading this practice sheet is part of the local exercise. See [what the plans include](/pricing/) for other options."
     },
     {
       "id": "free-offline",
-      "title": "Does my PDF get uploaded anywhere?",
-      "body": "Every local feature on this page — parsing, generation, grading, flashcards and printing — is permanently free. After the first load, the whole workflow runs with zero network requests, so you can switch off your connection and confirm it yourself. Questions said to be \"AI\" on other pages are a separate paid service; here the output is honestly rule-based. If you later want AI-drafted questions from the same documents, see [pricing](/pricing/)."
+      "title": "How to prepare for an offline study session",
+      "body": "The free quiz generator from PDF files uses local rules for the questions and answers. Your study text stays in the browser during this exercise. The page may still load software or send usage events. You can work without signing in.\n\nBefore leaving a reliable connection, open one small document and download the practice sheet. The PDF reader and writer load when you use those features. Keep the same tab open and test a second file offline. Opening an untouched page on a disconnected device is a different test.\n\nIf the page is open but reading the file fails, paste text you saved earlier. If exporting fails, try the browser print preview. Keep a copy of the original material somewhere you can reach without a connection. Reloading the page or starting over can clear your work.\n\nFor ordinary notes, go straight to the [quiz generator for pasted text](/). To compare optional features, see [pricing](/pricing/). Choose based on the material and question types you need. A problem with the reading order of a scan is best fixed in the source first."
     }
   ],
   "faq": [
     {
-      "id": "questions-people-ask",
-      "question": "Can I use a scanned PDF?",
-      "answer": "No. This tool does no OCR in the browser, and a scanned PDF is just images with no text layer to read. Run it through OCR software first, then load the resulting text-based PDF, or paste the text in directly."
-    },
-    {
-      "question": "Does my PDF get uploaded anywhere?",
-      "answer": "Never. Parsing and question generation happen entirely on your device, there is no account, and after the first load the page makes zero network requests — you can verify this by disconnecting and continuing to work."
-    },
-    {
-      "question": "What does the free mode include compared with paid AI generation?",
-      "answer": "Everything on this page is free forever: rule-based cloze and term-definition questions, grading, mistake retry, flashcards and printing. Paid plans add AI-drafted questions with richer formats and explanations — the details are on the [pricing page](/pricing/)."
-    },
-    {
-      "question": "Are there limits on text or file size?",
-      "answer": "The tool needs a usable text layer and simply tells you when a document has too little text to build questions from. Beyond that, work with as much material as your device handles comfortably — there is no upload, so there is no upload limit either."
-    },
-    {
       "question": "Does it work with scanned PDFs?",
       "answer": "Only when the PDF has a text layer. This tool reads the text already inside a document and does not run OCR, so a scan — a page photographed with no selectable text — gives it nothing to build questions from. Run the scan through OCR software first, or paste the recognised text into the notes box."
+    },
+    {
+      "question": "Can I choose a page range?",
+      "answer": "The file picker reads the whole PDF. Copy the specific pages into Your notes, or use a smaller text document containing only the sections you need."
+    },
+    {
+      "question": "Why did I get questions from only part of the PDF?",
+      "answer": "Some pages may contain only images. The rules can also reuse an early sentence. Compare several source passages and try the missing section separately."
+    },
+    {
+      "question": "Can I check an answer by page number?",
+      "answer": "The answer key includes the source passage. Use a distinctive phrase from that passage to search your document and record the matching page yourself."
+    },
+    {
+      "question": "Does the sample test my PDF?",
+      "answer": "The built-in Jupiter example checks the quiz controls. Choose your own file and generate a new set to check text extraction."
+    },
+    {
+      "question": "Can I print questions without sharing the key?",
+      "answer": "Open the downloaded worksheet and find the page where the answer key begins. Print the preceding pages only. The complete download contains both parts."
     }
   ]
 }
