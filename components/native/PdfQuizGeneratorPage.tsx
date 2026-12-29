@@ -1,5 +1,7 @@
 import { QuizTool, QuizExampleOutput } from "./QuizTool";
-import { Prose, Sections } from "./ContentBlocks";
+import { SAMPLE } from "@/lib/quiz-sample";
+import { Prose, Sections, SectionBody } from "./ContentBlocks";
+import { generateQuiz } from "@/lib/quiz-engine";
 import { SiteHeader, SiteFooter, SkipLink } from "@/components/site/SiteChrome";
 import { Points } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -9,7 +11,11 @@ export default function PdfQuizGeneratorPage({ route, content, config }: NativeR
   const strings = uiStringsFor();
   const tool = content.sections.find((section) => section.id === "tool");
   const questions = content.sections.find((section) => section.id === "questions");
-  const rest = content.sections.filter((section) => !["tool", "questions"].includes(section.id));
+  const howTo = content.sections.find((section) => section.id === "pdf-to-quiz-steps");
+  const workedExample = content.sections.find((section) => section.id === "worked-example");
+  const rest = content.sections.filter((section) => !["pdf-to-quiz-steps", "worked-example", "tool", "questions"].includes(section.id));
+  // The worked example is the tool's own output for the sample text, computed with the same engine the tool runs.
+  const sampleQuestion = generateQuiz(SAMPLE, 8).questions[1];
 
   return (
     <>
@@ -26,6 +32,22 @@ export default function PdfQuizGeneratorPage({ route, content, config }: NativeR
         </section>
         <div className="a-q-container">
           <div className="a-q-sections">
+            {howTo ? <SectionBody section={howTo} /> : null}
+            {workedExample ? (
+              <section id="worked-example" className="a-q-section" aria-labelledby="worked-example-title">
+                <h2 id="worked-example-title">{workedExample.title}</h2>
+                {workedExample.body && <Prose text={workedExample.body} />}
+                <figure className="a-q-example-figure">
+                  <figcaption>Actual output from “Try a sample” · Question 2 of 8 · {strings.tool.typeCloze}</figcaption>
+                  <div className="quiz-card">
+                    <p className="quiz-card-meta"><span>Source excerpt</span></p>
+                    <p className="quiz-source"><mark>{sampleQuestion.source}</mark></p>
+                    <p className="quiz-question">{sampleQuestion.prompt}</p>
+                    <p><strong>Answer:</strong> {sampleQuestion.answer}</p>
+                  </div>
+                </figure>
+              </section>
+            ) : null}
             {tool ? (
               <section id="tool" className="a-q-section" aria-labelledby="tool-title">
                 <h2 id="tool-title">{tool.title}</h2>

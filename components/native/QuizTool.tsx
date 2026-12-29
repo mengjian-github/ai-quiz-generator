@@ -5,9 +5,10 @@ import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ToolFrame } from "@/components/Layout";
 import { generateQuiz, isAnswerCorrect, type QuizQuestion } from "@/lib/quiz-engine";
+import { SAMPLE } from "@/lib/quiz-sample";
 import type { UiStrings } from "@/lib/ui-strings";
 
-export const SAMPLE = `The planet Jupiter is the largest planet in our solar system. It is a gas giant with a diameter of about 139,820 kilometres. Jupiter's Great Red Spot is an enormous storm that has lasted for centuries. The planet has at least 95 recognised moons. Its four largest moons are called the Galilean moons because Galileo Galilei observed them in 1610. Europa has an icy surface and may hold a salty ocean underneath. Jupiter rotates faster than any other planet, completing one day in just under ten hours. Its strong magnetic field creates intense radiation belts around the planet.`;
+export { SAMPLE };
 
 /**
  * The tool's own output, computed from the same sample text the sample button loads,

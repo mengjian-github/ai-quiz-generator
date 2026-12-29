@@ -9,6 +9,34 @@
   },
   "sections": [
     {
+      "id": "pdf-to-quiz-steps",
+      "title": "How do you turn a PDF into a quiz?",
+      "body": "Four steps, all on this page.",
+      "steps": [
+        {
+          "title": "Choose a text-based PDF or paste text",
+          "body": "Click “Choose file” and pick a PDF whose text can be selected, or paste your own text into the notes box."
+        },
+        {
+          "title": "Click “Make the quiz”",
+          "body": "The button reads “Make the quiz” as soon as there is material to work from."
+        },
+        {
+          "title": "Questions are generated in your browser",
+          "body": "Every question is built from the document's own text, on this page, with nothing uploaded."
+        },
+        {
+          "title": "Check the answer key",
+          "body": "Each answer keeps the source excerpt it came from, so you can compare the answer with the passage."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: one sentence, one question, one answer",
+      "body": "This is the second question that “Try a sample” generates from the sample text on this page, with the default settings. The excerpt is one sentence of the sample, the question blanks a key term in that sentence, and the answer is the term the sentence used. Click “Try a sample” in the tool below, open the second question and compare it with this card."
+    },
+    {
       "id": "tool",
       "title": "Choose your PDF or try a sample",
       "body": "Choose one of two separate starting points. Use your own material: click “Choose file”, select a text-based PDF, then click “Make the quiz” to generate directly on this page; a text layer is needed because this quiz generator from PDF reads document text, not scanned handwriting. Or try the sample: click “Try a sample” to generate its quiz immediately, without choosing a file or pasting notes. Pasted notes and TXT files remain available as other input options. Parsing, question generation and grading all happen on your device."
@@ -109,6 +137,10 @@
     {
       "question": "Are there limits on text or file size?",
       "answer": "The tool needs a usable text layer and simply tells you when a document has too little text to build questions from. Beyond that, work with as much material as your device handles comfortably — there is no upload, so there is no upload limit either."
+    },
+    {
+      "question": "Does it work with scanned PDFs?",
+      "answer": "Only when the PDF has a text layer. This tool reads the text already inside a document and does not run OCR, so a scan — a page photographed with no selectable text — gives it nothing to build questions from. Run the scan through OCR software first, or paste the recognised text into the notes box."
     }
   ]
 }
