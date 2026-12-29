@@ -34,7 +34,7 @@
     {
       "id": "worked-example",
       "title": "Worked example: one sentence, one question, one answer",
-      "body": "This is the second question that “Try a sample” generates from the sample text on this page, with the default settings. The excerpt is one sentence of the sample, the question blanks a key term in that sentence, and the answer is the term the sentence used. Click “Try a sample” in the tool below, open the second question and compare it with this card."
+      "body": "This is the third question that “Try a sample” generates from the sample text on this page, with the default settings. The excerpt is one sentence of the sample, the question blanks a key term in that sentence, and the answer is the term the sentence used. Click “Try a sample” in the tool below, open the second question and compare it with this card."
     },
     {
       "id": "tool",

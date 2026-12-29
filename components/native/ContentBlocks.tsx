@@ -35,11 +35,12 @@ export function SectionBody({ section }: { section: PageSection }) {
     {section.steps?.length ? <ol className="a-q-steps">{section.steps.map((step, index) => <li key={step.title}>
       <span className="a-q-step-number" aria-hidden="true">{index + 1}</span><div><h3>{step.title}</h3><p><InlineCopy text={step.body} /></p></div>
     </li>)}</ol> : null}
-    {section.table ? <div className="ss-scroll a-q-table-wrap">
-      <table>
+    {section.table ? <div className={`ss-scroll a-q-table-wrap${section.table.columns.length === 2 ? " a-q-table-two" : ""}`}>
+      {/* The roles stay when a narrow two-column table lays its parts out as blocks. */}
+      <table role="table">
         {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-        <thead><tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
-        <tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.cells.map((cell, cellIndex) => cellIndex === 0 ? <th key={cellIndex} scope="row"><InlineCopy text={cell} /></th> : <td key={cellIndex} data-column={section.table?.columns[cellIndex]}><InlineCopy text={cell} /></td>)}</tr>)}</tbody>
+        <thead role="rowgroup"><tr role="row">{section.table.columns.map((column) => <th key={column} scope="col" role="columnheader">{column}</th>)}</tr></thead>
+        <tbody role="rowgroup">{section.table.rows.map((row, index) => <tr key={index} role="row">{row.cells.map((cell, cellIndex) => cellIndex === 0 ? <th key={cellIndex} scope="row" role="rowheader"><InlineCopy text={cell} /></th> : <td key={cellIndex} role="cell" data-column={section.table?.columns[cellIndex]}><InlineCopy text={cell} /></td>)}</tr>)}</tbody>
       </table>
       {section.table.lastCheckedAt ? <p className="a-q-checked">Data last checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>.</p> : null}
     </div> : null}

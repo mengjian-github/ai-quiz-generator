@@ -62,7 +62,14 @@ main { display: block; }
 .a-q-hero-links { display: flex; gap: 24px; justify-content: center; margin-top: 14px; }
 .a-q-hero-links a { color: #F4F3EA; font-weight: 600; text-underline-offset: 3px; }
 .a-q-hero-links a:hover { color: var(--secondary); }
+/* The example card is reading text, not a panel: at the tool's full width its
+   source excerpt ran to about 145 characters a line and the eye lost the next
+   line's start. The measure is set once, on the #main rule further down, which
+   is the one that wins on every page: 560px leaves 45-90 characters a line
+   inside the card's padding at every screen size. */
 .a-q-example-figure { margin: 28px 0 0; text-align: left; }
+/* Under the tool, where everything else is centred, the card is centred too. */
+.a-q-tool-slot .a-q-example-figure { margin-inline: auto; }
 .a-q-example-figure figcaption { font-size: 14px; color: #E7EFE6; margin-bottom: 10px; }
 
 /* The tool's own sample output block (components/ToolResults.tsx): the input the
@@ -126,7 +133,9 @@ main { display: block; }
 .quiz-answer-label input { width: 100%; padding: 6px 12px; box-sizing: border-box; }
 .quiz-edit-fields { display: grid; gap: 10px; margin-bottom: 12px; }
 .quiz-edit-fields label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
-.quiz-source { margin-top: 8px; font-size: 14px; }
+/* The source excerpt is reading text: one measure (about 80 characters a line)
+   in the example card and in the tool's own result alike. */
+.quiz-source { margin-top: 8px; font-size: 14px; max-width: 80ch; }
 .quiz-source-label { display: block; font-weight: 600; color: var(--accent); margin-bottom: 2px; }
 .quiz-source mark { font-size: 14px; color: var(--ink); background: #FBDE6C; border-radius: 3px; padding: 2px 4px; }
 .quiz-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 12px; }
@@ -181,6 +190,30 @@ main { display: block; }
 @media (max-width: 560px) {
   .a-q-table-wrap table { table-layout: fixed; }
   .a-q-table-wrap th, .a-q-table-wrap td { overflow-wrap: anywhere; }
+}
+/* A label column squeezed to one word a line reads badly ("Revision mode" on
+   two lines in a 90px column). A two-column table's label column is never
+   narrower than its own words, and where the wrap has no room for two columns
+   (a half-width column on desktop, any phone) the table sets each row's term
+   above its value: the term keeps a line of its own and the value gets the
+   full width. The roles on the cells keep the table's semantics when its parts
+   are laid out as blocks. */
+.a-q-table-wrap { container-type: inline-size; }
+.a-q-table-two :is(th, td):first-child { white-space: nowrap; }
+@container (max-width: 640px) {
+  .a-q-table-two table, .a-q-table-two thead, .a-q-table-two tbody, .a-q-table-two tr, .a-q-table-two th, .a-q-table-two td { display: block; }
+  .a-q-table-two table { min-width: 0; }
+  /* With the table laid out as blocks its caption would be wrapped in an
+     anonymous shrink-to-fit table and squeezed to one word a line. */
+  .a-q-table-two caption { display: block; }
+  .a-q-table-two :is(th, td):first-child { white-space: normal; }
+  .a-q-table-two th, .a-q-table-two td { padding: 6px 0; border-bottom: 0; }
+  .a-q-table-two thead th:first-child { padding-top: 0; }
+  .a-q-table-two thead tr { border-bottom: 1.5px solid var(--line); }
+  .a-q-table-two tbody th { padding-bottom: 0; }
+  .a-q-table-two tbody td { padding-bottom: 14px; }
+  .a-q-table-two tbody tr { border-bottom: 1px solid var(--line); }
+  .a-q-table-two tbody tr:last-child { border-bottom: 0; }
 }
 .a-q-checked { font-size: 13px; color: #4A5748; margin-top: 8px; }
 .a-q-page-index { background: var(--surface-alt); border-radius: var(--radius-control); padding: 16px 20px; margin: 40px 0 0; }
@@ -315,7 +348,7 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 .a-q-hero-intro p, .a-q-container .a-q-prose p { color: var(--ink); line-height: 1.75; }
 .a-q-hero-intro .a-q-hero-links { justify-content: flex-start; flex-wrap: wrap; margin-bottom: 32px; }
 .a-q-hero-intro .a-q-hero-links a, .a-q-hero-intro .a-q-hero-links a:hover { color: var(--accent); }
-#main .a-q-example-figure { margin: 20px auto; max-width: none; text-align: left; color: var(--ink); }
+#main .a-q-example-figure { margin: 20px auto; max-width: 560px; text-align: left; color: var(--ink); }
 #main .a-q-example-figure figcaption { color: #475947; margin-bottom: 12px; }
 /* The hero band paints the dark accent ground, so its example figure keeps the
    hero's own light ink instead of the light-section ink above. */

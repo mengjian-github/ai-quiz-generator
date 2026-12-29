@@ -15,13 +15,13 @@ export { SAMPLE };
  * shown next to the tool before any input so a visitor can verify what comes back.
  * It is a static preview: no customer action, no result state of its own.
  */
-export function QuizExampleOutput({ strings, toolId = "quiz", sample = SAMPLE, cloze = false }: { strings: UiStrings; toolId?: string; sample?: string; cloze?: boolean }) {
+export function QuizExampleOutput({ strings, toolId = "quiz", sample = SAMPLE, cloze = false, exampleIndex }: { strings: UiStrings; toolId?: string; sample?: string; cloze?: boolean; exampleIndex?: number }) {
   const t = strings.tool;
   const pool = generateQuiz(sample, 4).questions;
-  const example = (cloze ? pool.find((q) => q.type === "cloze") : undefined) ?? pool[0];
+  const example = (exampleIndex === undefined ? (cloze ? pool.find((q) => q.type === "cloze") : undefined) : pool[exampleIndex]) ?? pool[0];
   const [before, after] = example.prompt.split("_____");
-  const first = sample.trim().split(/\n/)[0];
-  const source = /[.!?]$/.test(first) ? first : `${first}.`;
+  // The excerpt is the one the engine quotes for this question, exactly as a result card shows it.
+  const source = example.source;
   return (
     <figure className="a-q-example-figure quiz-example-output">
       <figcaption><strong>{t.sample}</strong> · {t.resultTitle}</figcaption>

@@ -434,6 +434,23 @@
     /* A wide first-screen tool: the upload area grows with the screen. */
     .ss-hero-tool .ss-drop { min-block-size: clamp(14rem, 40svh, 26rem); }
   }
+  /* A drag handler can wrap each picker in a plain div. Keep both targets
+     intact. A mixed input, a third upload or a separate result has its own layout. */
+  .ss-hero-tool .ss-tool-body:not([data-split]) > .ss-tool-part:first-child:has(
+    > div:first-child:not([hidden]) > .ss-drop:only-child > .ss-file > input[type="file"]
+  ):has(
+    > div:nth-child(2):not([hidden]) > .ss-drop:only-child > .ss-file > input[type="file"]
+  ):not(:has(> :nth-child(n+3) .ss-drop, > .ss-drop)) {
+    @container ss-tool (min-width: 46rem) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      & > :nth-child(n+3) { grid-column: 1 / -1; }
+      & > :nth-child(-n+2) > .ss-drop { block-size: 100%; }
+    }
+    @container ss-tool (width < 46rem) {
+      & > :nth-child(-n+2) > .ss-drop { min-block-size: clamp(8rem, 19svh, 14rem); }
+    }
+  }
   /* The settings most visitors leave alone: one closed fold after the tool's content, labelled in the page's language. */
   .ss-tool-more { margin-block-start: var(--ss-related); }
   .ss-tool-more > summary { display: inline-flex; align-items: center; gap: var(--space-2xs); min-block-size: var(--ss-control); cursor: pointer; font-weight: 600; }

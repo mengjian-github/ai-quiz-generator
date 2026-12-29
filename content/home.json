@@ -2,7 +2,7 @@
   "h1": "AI Quiz Generator",
   "title": "AI Quiz Generator – Free, Offline, from Your Notes",
   "description": "Make a quiz from your notes, a text PDF or a TXT file. Free, rule-based and on-device — works offline after the first load, and nothing is uploaded.",
-  "heroText": "Paste your notes, open a text-based PDF or a TXT file, and this AI quiz generator turns them into an editable quiz right in your browser: cloze questions and term-definition questions with an answer key that quotes the source excerpt every answer comes from. The free mode is rule-based and runs on your device — no account, nothing uploaded — and it keeps working offline after the first page load. From there you grade answers, retry your mistakes, flip through flashcards or print the whole quiz.",
+  "heroText": "Paste your notes, open a text-based PDF or a TXT file, and this AI quiz generator turns them into an editable quiz right in your browser:\n\nCloze questions and term-definition questions with an answer key that quotes the source excerpt every answer comes from.\nThe free mode is rule-based and runs on your device — no account, nothing uploaded — and it keeps working offline after the first page load.\nFrom there you grade answers, retry your mistakes, flip through flashcards or print the whole quiz.",
   "ctas": [
     {
       "label": "Try a sample",

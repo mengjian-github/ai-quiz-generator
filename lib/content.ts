@@ -166,18 +166,25 @@ function sanitizeProse(value: string): string {
   // clean each block's sentences and rejoin blocks with a paragraph break.
   // Newlines inside a block are the list break `Prose` renders; they must
   // survive sanitizing or a paragraph broken for scannability collapses back
-  // into one long line (finding 1).
+  // into one long line.
   const blocks = String(value ?? "").split(/\n\s*\n/);
   return blocks
     .map((block) => {
       const normalized = stripEvidenceMarkers(block).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
       if (!normalized) return "";
-      return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-        .map((sentence) => sentence.trim())
+      // Each line is cleaned on its own and put back on its own line, so
+      // sentence cleaning never joins the lines of a scannable list into one
+      // paragraph. A block with no line breaks is cleaned exactly as before.
+      return normalized
+        .split(/\n/)
+        .map((line) => (line.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+          .map((sentence) => sentence.trim())
+          .filter(Boolean)
+          .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+          .join(" ")
+          .trim())
         .filter(Boolean)
-        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-        .join(" ")
-        .trim();
+        .join("\n");
     })
     .filter(Boolean)
     .join("\n\n")
