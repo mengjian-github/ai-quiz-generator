@@ -44,6 +44,9 @@
       outline: 2px solid currentColor;
     }
   }
+  /* A long source can widen its enclosing grid track. Keep navigation,
+     tool results and tabular values under their own wrapping rules. */
+  :where(main :is(p, article li > a[href]):not(nav *, table *, .ss-tool *, [data-operation] *)) { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 480px) {
@@ -351,6 +354,9 @@
   .ss-hero > .ss-tool-examples { grid-column: feature; order: 2; min-inline-size: 0; }
   .ss-hero > .ss-hero-intro { grid-column: content; order: 3; display: flex; flex-direction: column; gap: var(--ss-related); }
   .ss-hero-intro > * { margin-block: 0; max-inline-size: var(--ss-measure); }
+  /* Centre the group against the tool when a site sets justify-self: center.
+     Keep the original reading width and start edge for ordinary copy. */
+  .ss-hero > .ss-hero-intro:where(:has(> :nth-child(2))) { grid-column: feature; max-inline-size: var(--ss-measure); }
   /* A centred caption should follow the tool's centre, not the middle of
      the left prose track. Ordinary start-aligned copy keeps the same edge. */
   .ss-hero > .ss-hero-intro:has(> p:only-child) { grid-column: feature; display: block; }
@@ -936,10 +942,11 @@ header:where(.ss-header) a:where(:not(.ss-primary, .ss-secondary, .ss-header-dro
     display: block;
   }
 }
-/* Some older headers pair a logo with bare text. The text has no span to
-   shrink, and a site's unlayered .brand rule can push it into the account. */
+/* Bare text beside the logo is an anonymous flex item. Match
+   the link by structure, since recipes can pin its width under any class. */
 @container ss-nav (width < 26rem) {
-  .ss-header-row:has(> .ss-header-actions > [data-shipsite-account]) > a.brand:first-child:has(> img:only-child) {
+  .ss-header-row:has(> .ss-header-actions > [data-shipsite-account]) > a:first-child:has(> img:only-child) {
+    flex-shrink: 1; min-inline-size: 0;
     gap: 4px; font-size: clamp(.875rem, 4.5cqi, 1rem); line-height: 1.2; white-space: normal; overflow-wrap: anywhere;
   }
 }

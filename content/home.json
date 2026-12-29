@@ -38,7 +38,7 @@
       "steps": [
         {
           "title": "Choose one source",
-          "body": "Paste your notes or choose a TXT, Markdown or text-based PDF file up to 10 MB. Choosing a file clears the pasted text. Typing in the notes box removes the file selection. Keep the original nearby, especially if you are comparing two drafts. For a handout, [check whether your PDF has readable text](/pdf-quiz-generator/) before making the quiz."
+          "body": "Give the generator one source at a time. Choosing a file clears the pasted text. Typing in the notes box removes the file selection. Keep the original nearby, especially if you are comparing two drafts. For a handout, [check whether your PDF has readable text](/pdf-quiz-generator/) before making the quiz."
         },
         {
           "title": "Pick a small number",
