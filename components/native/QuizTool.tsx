@@ -34,7 +34,7 @@ export function QuizExampleOutput({ strings, toolId = "quiz", sample = SAMPLE, c
         </details>
       </div>
       <p className="quiz-example-note">
-        <a href={`#${toolId}-notes`}>{t.pasteNotes}</a> · <a href={`#${toolId}`}>{t.sample}</a>
+        <a href={`#${toolId}-notes`}>{t.pasteNotes}</a> · <SampleLink label={t.sample} toolId={toolId} />
       </p>
     </figure>
   );
@@ -94,8 +94,14 @@ async function makePdf(questions: QuizQuestion[], title: string, answerHeading: 
   doc.save(fileName);
 }
 
-export function SampleLink({label}: {label: string}) {
-  return <a href="#quiz" className="a-q-cta-strong" onClick={() => document.querySelector<HTMLButtonElement>("#quiz [data-shipsite-example]")?.click()}>{label}</a>;
+export function SampleLink({ label, toolId }: { label: string; toolId?: string }) {
+  const target = toolId ?? "quiz";
+  const show = () => {
+    // A link outside the editor can open an empty example, never overwrite a draft.
+    const area = document.getElementById(target);
+    area?.querySelector<HTMLButtonElement>("button[data-shipsite-example][data-empty-quiz]")?.click();
+  };
+  return <a href={`#${target}`} data-shipsite-sample="" className={toolId ? undefined : "a-q-cta-strong"} onClick={show}>{label}</a>;
 }
 
 export function QuizTool({ strings, toolId = "quiz", sample = SAMPLE, clozePreset = false }: { strings: UiStrings; toolId?: string; sample?: string; clozePreset?: boolean }) {
@@ -213,7 +219,7 @@ export function QuizTool({ strings, toolId = "quiz", sample = SAMPLE, clozePrese
         <div className="quiz-notes-field">
           <div className="ss-repel">
             <label htmlFor={`${toolId}-notes`}>{t.pasteNotes}</label>
-            <div className="quiz-field-under"><span id={`${toolId}-notes-hint`}>{t.pasteHint}</span><button className={!ready && stage !== "working" ? "primary-button" : "quiet-action"} type="button" data-shipsite-example data-shipsite-example-credit="Original sample text © AI Quiz Generator" onClick={() => { setNotes(sample); setQuestions([]); setFile(null); setError(""); setStage("idle"); void run(sample); }}>{t.sample}</button></div>
+            <div className="quiz-field-under"><span id={`${toolId}-notes-hint`}>{t.pasteHint}</span><button className={!ready && stage !== "working" ? "primary-button" : "quiet-action"} type="button" data-shipsite-example data-empty-quiz={!notes && !file && stage === "idle" && !questions.length ? "" : undefined} data-shipsite-example-credit="Original sample text © AI Quiz Generator" onClick={() => { setNotes(sample); setQuestions([]); setFile(null); setError(""); setStage("idle"); void run(sample); }}>{t.sample}</button></div>
           </div>
           <textarea id={`${toolId}-notes`} ref={notesRef} data-tool-input="notes" value={notes} onChange={(event) => { setNotes(event.target.value); setFile(null); setQuestions([]); setError(""); setStage("idle"); }} placeholder="Paste your notes here…" rows={6} aria-describedby={`${toolId}-notes-hint`} />
         </div>

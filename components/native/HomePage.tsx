@@ -11,7 +11,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <SkipLink label="Skip to main content" />
       <SiteHeader config={config} route={route} />
       <main id="main">
-        <section id="home" className="a-q-hero" aria-labelledby="page-title">
+        <section id="quiz" className="a-q-hero" aria-labelledby="page-title">
           <h1 id="page-title">{content.h1}</h1>
           <div className="a-q-tool-slot">
             <QuizTool strings={strings} toolId="home" />
