@@ -373,7 +373,7 @@ export function Points({ items: supplied, ordered, className }: { items: readonl
   // An authored sequence like "1 — Read", "2 — Reply" already has its markers.
   // Require the entire visible run so ranges, amounts and partial lists keep their counters.
   const numbered = ordered && items.length > 1 && items.every(({ title }, index) =>
-    typeof title === "string" && /^\s*(\d+)(?:\s+[—–]|[.)])\s+\p{L}/u.exec(title)?.[1] === String(index + 1));
+    typeof title === "string" && /^\s*0?(\d+)(?:\s+[—–]|[.)])\s+\p{L}/u.exec(title)?.[1] === String(index + 1));
   return (
     <div className="ss-set">
       <List className={join("ss-points", className)} data-columns={String(pointColumns(items.length))} data-trio={pointTrio(items)} data-numbered={numbered || undefined}>

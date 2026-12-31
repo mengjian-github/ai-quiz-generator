@@ -33,7 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pdf-quiz-generator/": PdfQuizGeneratorPage,
   "/vocabulary-quiz-generator/": VocabularyQuizGeneratorPage,
   "/fill-in-the-blank-quiz-generator/": FillInTheBlankQuizGeneratorPage,
-  "/new-page/": TrueFalseQuizGeneratorPage,
+  "/true-false-quiz-generator/": TrueFalseQuizGeneratorPage,
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

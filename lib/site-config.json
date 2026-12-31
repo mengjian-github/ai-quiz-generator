@@ -302,7 +302,7 @@
       "canonical": "/fill-in-the-blank-quiz-generator/"
     },
     {
-      "path": "/new-page/",
+      "path": "/true-false-quiz-generator/",
       "contentKey": "new-page",
       "role": "tool_variant",
       "title": "True or False Quiz Generator – From Notes, with Answers and Source Sentences",
@@ -310,7 +310,7 @@
       "index": true,
       "navLabel": "True or False",
       "lastModified": "2026-12-30",
-      "canonical": "/new-page/"
+      "canonical": "/true-false-quiz-generator/"
     }
   ],
   "nav": [
@@ -336,7 +336,7 @@
     },
     {
       "label": "True or False",
-      "href": "/new-page/"
+      "href": "/true-false-quiz-generator/"
     }
   ],
   "navGroups": [],
