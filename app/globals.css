@@ -690,3 +690,15 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
     display: none;
   }
 }
+
+/* True or false statements: two choices per item, the proof sentence, the answer key. */
+.tf-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.tf-item { display: grid; gap: 10px; }
+.tf-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.tf-choice { font: inherit; font-size: 16px; font-weight: 650; min-height: 44px; padding: 8px 22px; border: 1.5px solid var(--line); border-radius: var(--radius-control); background: #fff; color: var(--ink); cursor: pointer; }
+.tf-choice:hover { background: var(--surface-alt); }
+.tf-choice:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tf-choice[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tf-note, .tf-change { margin: 6px 0 0; font-size: 14px; color: var(--ink); }
+.tf-key { margin-top: 22px; }
+body > .quiz-print .tf-print-choices { margin-top: 4pt; font-size: 10pt; }

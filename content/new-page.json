@@ -1,0 +1,65 @@
+{
+  "title": "True or False Quiz Generator – From Notes, with Answers and Source Sentences",
+  "description": "Turn your notes or a text file into true or false questions. Every statement comes with its answer and the sentence from your text that proves it. Editable, printable, free and local.",
+  "h1": "True or False Quiz Generator",
+  "heroText": "Paste your notes or open a text file. Every statement comes with its answer and the sentence from your text that proves it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Make a true or false quiz from your notes",
+      "body": "This true or false quiz generator reads your own text and turns its sentences into statements to judge. Paste a lesson, an article or study notes into the notes box, or choose a TXT, Markdown or text-based PDF file instead. The text is read in this browser: it is not uploaded, and no account is needed.\n\nSelect the generate control and the tool writes one statement for each sentence it can use, up to the number you choose under More options. A true statement is a sentence of your notes, kept word for word. A false statement is that sentence with exactly one fact changed. Every statement keeps its source sentence, so each answer can be proved from your own text rather than taken on the tool's word.\n\nUnder the statements, the answer key lists each answer beside the sentence that proves it. You can open the source sentence of any statement to check it before you answer, or leave it closed if you want the quiz to be a real test. Select Check answers to see which statements you judged correctly and which you missed.\n\nEverything is editable. Select Edit statement to reword a statement, switch its answer between True and False, or correct the source sentence. Select Delete statement to drop an item you do not want. Your edits apply to the quiz and to the printed sheet. Select Print quiz and answer key to print the statements on one page and the answer key on the next.\n\nIf you would rather see the result before using your own material, select Try a sample. It loads a short note about Jupiter and generates its statements at once. When you already have notes, a file or a quiz on screen, the sample link leaves them alone.\n\nThe input box and the file control stay visible on this screen, including on a narrow phone, so you never have to scroll past an introduction to begin."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: one statement, one answer, one source sentence",
+      "body": "The figure below is real output from the sample note, computed by the same rules the tool runs. It shows the three parts of an item.\n\n**The statement** is what the learner judges.\n**The answer** says whether the statement matches the notes.\n**The source sentence** is the sentence from the notes that proves the answer. It is highlighted so you can find it again in the original text.\n\nThis statement is false, and the line under the card names the single change that made it false. Nothing else in the sentence was altered, which is why the source sentence alone is enough to settle the item. Select the link under the card to load the note into the tool, then edit it: change a number, regenerate, and see which statements flip."
+    },
+    {
+      "id": "source-check",
+      "title": "How each statement is checked against its source",
+      "body": "This is a true false quiz generator from notes, so the notes are the only authority. The tool does not decide what is true in the world; it decides what your text says. That is why every item carries its source sentence, and why a statement is always built from exactly one sentence.\n\nThree kinds of change turn a sentence into a false statement. Each one leaves the rest of the sentence untouched.\n\n| Change | In your notes | In the statement |\n| --- | --- | --- |\n| Number | Jupiter rotates faster than any other planet, completing one day in just under ten hours. | Jupiter rotates faster than any other planet, completing one day in just under five hours. |\n| Direction or comparison | The planet Jupiter is the largest planet in our solar system. | The planet Jupiter is the smallest planet in our solar system. |\n| Negation | It is a gas giant with a diameter of about 139,820 kilometres. | It is not a gas giant with a diameter of about 139,820 kilometres. |\n| True statement, no change | Europa has an icy surface and may hold a salty ocean underneath. | The same sentence, word for word. |\n\nCheck each item in the order the tool builds it. First, find the source sentence in your notes: it is copied word for word, so a search for a few of its words will locate it. Second, compare the statement with that sentence. If every fact matches, the answer is True. If one number, direction or verb has changed, the answer is False. Third, read the changed word in context. A sentence such as “at least 95 recognised moons” becomes “at least 105 recognised moons”. Your notes contradict that, so the item is fair for a quiz on these notes, but a reader who knows the latest moon count could argue about it. Delete the item if your class needs the real figure.\n\nTwo limits are worth knowing. A sentence with no number, no direction word and no verb the tool can turn is always used as a true statement, because a false version would have to invent a fact. And when you edit a statement or its source sentence by hand, the tool stops comparing it with your notes and shows a note under the item instead: the sentence is yours now, so read it once more before printing."
+    },
+    {
+      "id": "fair-notes",
+      "title": "Writing notes that turn into fair true or false items",
+      "body": "You do not need special formatting. Notes that already state facts in whole sentences make the best items, and a few habits make almost every sentence usable.\n\n- **One fact per sentence.** “Jupiter is a gas giant, and it has at least 95 moons” gives a statement with two facts to change, or none. Two sentences give two items.\n- **Keep sentences between six and forty-five words.** Shorter lines such as “Photosynthesis” and very long paragraphs are skipped rather than cut in half.\n- **End each sentence with a full stop, question mark or exclamation mark.** A line without one is read as a heading and left out.\n- **Bullets and numbered lists are fine.** The marker is removed and each bullet is read as its own sentence.\n- **Leave the wording alone.** The tool never paraphrases a true statement, so the source sentence is always a sentence you wrote.\n- **Write numbers the way you say them.** “ten hours”, “10 hours” and “139,820 kilometres” all work.\n\nHere is a short note written for fair items.\n\nJupiter is the largest planet in our solar system. It rotates once in just under ten hours. Europa has an icy surface and may hold a salty ocean underneath. Jupiter\n\nThe one-word line at the end has no full stop and is left out. Each complete sentence becomes one statement.\n\nIf you ask for more statements than there are usable sentences, the tool makes one statement per usable sentence and no more. Statements take turns being true and false, so a set of eight usually holds about four of each. When a sentence cannot be changed fairly it is used as a true statement, which can make a set lean towards True. Read the answer key once before you print: delete any item that asks about a detail your class does not need."
+    },
+    {
+      "id": "free-local-mode",
+      "title": "What the free local mode can and cannot do",
+      "body": "If you came looking for an AI true false quiz generator, the honest answer is that this page is not one. Its free mode is rule-based: it applies the three changes above to your own sentences. It never invents a fact, never paraphrases and never sends your text anywhere. That is also its limit, because it cannot tell whether a changed number would be true outside your notes.\n\n- **What it can do.** Turn pasted text, a TXT or Markdown file, or a text-based PDF into statements with answers and source sentences. Check your answers. Let you edit or delete any item. Print the quiz and its key.\n- **What it cannot do.** Read scanned pages, judge meaning, or write new sentences. A PDF made of images has no text to read, and a text that yields no usable sentence shows a message instead of an empty quiz.\n- **Where your text goes.** Nowhere. Generation, checking, editing and printing run in this browser tab. Your notes, the statements and your answers are held in the page only: refreshing or closing the tab clears them.\n- **Working offline.** Once this page has loaded, pasted text and TXT or Markdown files keep working without a connection. A PDF is read by a separate part of the page that loads the first time you open one, so open a PDF once while you are online if you plan to use one offline.\n- **What is stored.** Nothing on a server and nothing in an account. There is no sign-in step in the tool and no upload to wait for.\n\nA true or false quiz maker is only as good as the sentences it is given. Keep the notes factual, keep one fact in each sentence, and the statements will be ones you can defend in class."
+    },
+    {
+      "id": "faq",
+      "title": "Questions about this true or false quiz maker",
+      "body": ""
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this true or false quiz maker free?",
+      "answer": "Yes. The generator, the answer key with source sentences, editing, checking and printing are free, and no account is needed."
+    },
+    {
+      "question": "Does it upload my notes or files?",
+      "answer": "No. The text is read in this browser and stays there. Closing the tab discards it."
+    },
+    {
+      "question": "How many statements will I get?",
+      "answer": "One for each sentence the tool can use, up to the number you chose, which runs from 4 to 20. Notes with fewer usable sentences give fewer statements."
+    },
+    {
+      "question": "Can I change a statement or its answer?",
+      "answer": "Yes. Select Edit statement to reword the statement, switch its answer between True and False, or correct the source sentence. Select Delete statement to remove it. The printed sheet uses your edits."
+    },
+    {
+      "question": "Why are all my statements true?",
+      "answer": "Because none of those sentences held a number, a direction word or a verb the tool can turn. Write the fact with a figure or a comparison, such as “ten hours” or “the largest”, and the next sentence can become a false statement."
+    },
+    {
+      "question": "Is it an AI quiz generator?",
+      "answer": "No. The statements are made by fixed rules from your own sentences, and this page says so. The source sentence under each item is your proof."
+    }
+  ]
+}

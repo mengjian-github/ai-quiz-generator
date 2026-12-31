@@ -300,6 +300,17 @@
       "navLabel": "Fill in the Blank",
       "lastModified": "2026-12-27",
       "canonical": "/fill-in-the-blank-quiz-generator/"
+    },
+    {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "role": "tool_variant",
+      "title": "True or False Quiz Generator – From Notes, with Answers and Source Sentences",
+      "description": "Turn your notes or a text file into true or false questions. Every statement comes with its answer and the sentence from your text that proves it. Editable, printable, free and local.",
+      "index": true,
+      "navLabel": "True or False",
+      "lastModified": "2026-12-30",
+      "canonical": "/new-page/"
     }
   ],
   "nav": [
@@ -322,6 +333,10 @@
     {
       "label": "Fill in the Blank",
       "href": "/fill-in-the-blank-quiz-generator/"
+    },
+    {
+      "label": "True or False",
+      "href": "/new-page/"
     }
   ],
   "navGroups": [],
