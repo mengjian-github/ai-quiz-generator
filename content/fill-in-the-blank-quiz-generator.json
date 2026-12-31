@@ -54,7 +54,17 @@
           "title": "Cloze quality checklist",
           "body": "Before classroom practice or printing, review each item: Is its source excerpt present? Is the keyed answer written exactly as it appears there? Is only one term blanked? Does the sentence read naturally with a single blank? Are the remaining words enough to support recall? Is the item different in purpose from the others? Have you deleted trivia or accidental word choices that do not test the lesson? Fix or remove any item that fails a check, then run the checklist again on your edits."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The four cards those sentences produce with the default settings",
+        "columns": ["Card", "Question the learner sees", "Answer", "Sentence it came from"],
+        "rows": [
+          { "cells": ["1", "Complete the passage: The _____ arranges illustrated atlases on the upper shelf.", "librarian", "The librarian arranges illustrated atlases on the upper shelf."] },
+          { "cells": ["2", "Complete the passage: The gardener collects _____ in a covered barrel.", "rainwater", "The gardener collects rainwater in a covered barrel."] },
+          { "cells": ["3", "Complete the passage: _____ morning our ferry carries bicycles across the harbor.", "Every", "Every morning our ferry carries bicycles across the harbor."] },
+          { "cells": ["4", "Complete the passage: The _____ rehearses quietly before the audience arrives.", "orchestra", "The orchestra rehearses quietly before the audience arrives."] }
+        ]
+      }
     },
     {
       "id": "cloze-ready-notes",

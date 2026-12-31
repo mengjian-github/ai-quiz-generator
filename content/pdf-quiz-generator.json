@@ -59,12 +59,107 @@
     {
       "id": "text-layer-check",
       "title": "A two-page check you can reproduce",
-      "body": "Here is a small exercise for checking a quiz generator from PDF input to answer key. Make a blank document and put the first two sentences below on page one. Insert a page break and put the other two on page two. Save as a PDF that keeps the text selectable. Use a wide enough line for each complete sentence.\n\nLantern Room is the upstairs space reserved for the drawing class.\nJuniper Hall is the downstairs meeting place for the garden club.\nThe blue ticket is the pass that admits one visitor to the print studio.\nCedar Gate is the starting point for the walking tour just before noon.\n\nChoose that file and request four questions with shuffle off. In our two-page exercise the answers, in order, are Lantern Room, Juniper Hall, blue ticket and Cedar Gate. The first two come from the first page and the last two from the second. Open Source passage under Cedar Gate to check the time of the walking tour.\n\nNow imagine someone sends a replacement handout with the same first page and a photo of the second. In that version our quiz generator from PDF text still produced four questions. The last two answers changed to Lantern and Juniper. Both came from the first page. A learner who simply checked the question count would miss the print studio and the meeting point.\n\nTreat that as a reason to investigate. A missing answer can also mean the generator selected other material. Copy the two sentences about the ticket and gate into the notes box on their own and try again. If the expected terms appear, you have a usable two-question check and a starting point for finding the coverage gap.\n\nFor your real handout, choose one distinctive phrase from each section that matters. Find it in the PDF, then follow the answers back to their excerpts. The excerpts contain words from the source without page numbers. Keep a separate note of page references if someone else will need to verify the material."
+      "body": "Here is a small exercise for checking a quiz generator from PDF input to answer key. Make a blank document and put the first two sentences below on page one. Insert a page break and put the other two on page two. Save as a PDF that keeps the text selectable. Use a wide enough line for each complete sentence.\n\nLantern Room is the upstairs space reserved for the drawing class.\nJuniper Hall is the downstairs meeting place for the garden club.\nThe blue ticket is the pass that admits one visitor to the print studio.\nCedar Gate is the starting point for the walking tour just before noon.\n\nChoose that file and request four questions with shuffle off. In our two-page exercise the answers, in order, are Lantern Room, Juniper Hall, blue ticket and Cedar Gate. The first two come from the first page and the last two from the second. Open Source passage under Cedar Gate to check the time of the walking tour.\n\nNow imagine someone sends a replacement handout with the same first page and a photo of the second. In that version our quiz generator from PDF text still produced four questions. The last two answers changed to Lantern and Juniper. Both came from the first page. A learner who simply checked the question count would miss the print studio and the meeting point.\n\nTreat that as a reason to investigate. A missing answer can also mean the generator selected other material. Copy the two sentences about the ticket and gate into the notes box on their own and try again. If the expected terms appear, you have a usable two-question check and a starting point for finding the coverage gap.\n\nFor your real handout, choose one distinctive phrase from each section that matters. Find it in the PDF, then follow the answers back to their excerpts. The excerpts contain words from the source without page numbers. Keep a separate note of page references if someone else will need to verify the material.",
+      "table": {
+        "caption": "Four questions from the two-page handout, with and without the second page's text",
+        "columns": [
+          "Question",
+          "Page",
+          "Answer with both pages",
+          "Answer with page two as a photo"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Which term matches this definition? the upstairs space reserved for the drawing class",
+              "1",
+              "Lantern Room",
+              "Lantern Room"
+            ]
+          },
+          {
+            "cells": [
+              "Which term matches this definition? the downstairs meeting place for the garden club",
+              "1",
+              "Juniper Hall",
+              "Juniper Hall"
+            ]
+          },
+          {
+            "cells": [
+              "Which term matches this definition? the pass that admits one visitor to the print studio",
+              "2",
+              "blue ticket",
+              "Lantern, from a blank on page one"
+            ]
+          },
+          {
+            "cells": [
+              "Which term matches this definition? the starting point for the walking tour just before noon",
+              "2",
+              "Cedar Gate",
+              "Juniper, from a blank on page one"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "scanned-pdfs",
       "title": "When a scan, columns or broken lines change the text",
-      "body": "A PDF is a container. One page may hold ordinary text, a second may be a photograph and a third may have a hidden layer of recognised words. Before using a quiz generator from PDF scans, select one word in the middle of a sentence. Paste it into a blank text editor. If the selection is a rectangle covering the page, look for a selectable version from the source.\n\nFor an image-only handout, use text recognition in a tool you are allowed to use or transcribe a short passage yourself. The reader here has no built-in optical character recognition step. An image-only copy of the two-page exercise produced an “Add more text” message in our test. Adding more pages of the same kind would leave the problem in place.\n\nPay special attention to small words. A missed “no” reverses a rule. A misread digit changes a date. Compare names, numbers and negative statements against the image before generating questions. After correcting the text, paste your clean version directly. This also gives you a way to test the wording before rebuilding a longer document.\n\nColumns need a different check. PDF.js reads text fragments from each page, and the quiz maker joins those fragments for processing. If a clue begins with Lantern Room and abruptly switches to Juniper Hall, the two columns may have been read across the page. Copy one column at a time, put a full stop after each fact and check the result in the notes box.\n\nA list split by a page break can leave the term on one page and the definition on the next. Join them into a single line before trying again. For paragraph text, remove page headers, running footers and stray page numbers. Keep the punctuation that separates complete thoughts.\n\nIf an authorised file still fails to open, try a short selection you can already read. A protected document may disallow copying. Ask the person who supplied it for an accessible study version if you need one. The quickest way to resume is often a few sentences of your own notes."
+      "body": "A PDF is a container. One page may hold ordinary text, a second may be a photograph and a third may have a hidden layer of recognised words. Before using a quiz generator from PDF scans, select one word in the middle of a sentence. Paste it into a blank text editor. If the selection is a rectangle covering the page, look for a selectable version from the source.\n\nFor an image-only handout, use text recognition in a tool you are allowed to use or transcribe a short passage yourself. The reader here has no built-in optical character recognition step. An image-only copy of the two-page exercise produced an “Add more text” message in our test. Adding more pages of the same kind would leave the problem in place.\n\nPay special attention to small words. A missed “no” reverses a rule. A misread digit changes a date. Compare names, numbers and negative statements against the image before generating questions. After correcting the text, paste your clean version directly. This also gives you a way to test the wording before rebuilding a longer document.\n\nColumns need a different check. PDF.js reads text fragments from each page, and the quiz maker joins those fragments for processing. If a clue begins with Lantern Room and abruptly switches to Juniper Hall, the two columns may have been read across the page. Copy one column at a time, put a full stop after each fact and check the result in the notes box.\n\nA list split by a page break can leave the term on one page and the definition on the next. Join them into a single line before trying again. For paragraph text, remove page headers, running footers and stray page numbers. Keep the punctuation that separates complete thoughts.\n\nIf an authorised file still fails to open, try a short selection you can already read. A protected document may disallow copying. Ask the person who supplied it for an accessible study version if you need one. The quickest way to resume is often a few sentences of your own notes.",
+      "table": {
+        "caption": "What the reader gets from each kind of page",
+        "columns": [
+          "What the page holds",
+          "What the reader gets",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Ordinary text you can select",
+              "Words in reading order",
+              "Use the file as it is"
+            ]
+          },
+          {
+            "cells": [
+              "A photograph of a page, with no text",
+              "Nothing: an “Add more text” message",
+              "Run text recognition, or transcribe a short passage"
+            ]
+          },
+          {
+            "cells": [
+              "A hidden layer of recognised words",
+              "Words that can miss a small “no” or a digit",
+              "Compare names, numbers and negative statements against the image"
+            ]
+          },
+          {
+            "cells": [
+              "Two columns",
+              "Fragments joined across the page",
+              "Copy one column at a time and put a full stop after each fact"
+            ]
+          },
+          {
+            "cells": [
+              "A list split by a page break",
+              "The term on one page and its definition on the next",
+              "Join them into a single line"
+            ]
+          },
+          {
+            "cells": [
+              "Headers, footers and page numbers",
+              "Stray words inside the paragraph text",
+              "Remove them before generating questions"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "practice-loop",

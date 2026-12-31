@@ -33,7 +33,8 @@ export function SectionBody({ section }: { section: PageSection }) {
     {section.body && <Prose text={section.body} />}
     {section.items?.length ? <Points items={section.items.map(item => ({ title: item.title, text: item.body }))} /> : null}
     {section.steps?.length ? <ol className="a-q-steps">{section.steps.map((step, index) => <li key={step.title}>
-      <span className="a-q-step-number" aria-hidden="true">{index + 1}</span><div><h3>{step.title}</h3><p><InlineCopy text={step.body} /></p></div>
+      {/* The body is rendered as prose so a step written in short lines lists them: one idea per line. */}
+      <span className="a-q-step-number" aria-hidden="true">{index + 1}</span><div><h3>{step.title}</h3><Prose text={step.body} /></div>
     </li>)}</ol> : null}
     {section.table ? <div className={`ss-scroll a-q-table-wrap${section.table.columns.length === 2 ? " a-q-table-two" : ""}`}>
       {/* The roles stay when a narrow two-column table lays its parts out as blocks. */}

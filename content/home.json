@@ -38,23 +38,23 @@
       "steps": [
         {
           "title": "Choose one source",
-          "body": "Give the generator one source at a time. Choosing a file clears the pasted text. Typing in the notes box removes the file selection. Keep the original nearby, especially if you are comparing two drafts. For a handout, [check whether your PDF has readable text](/pdf-quiz-generator/) before making the quiz."
+          "body": "Give the generator one source at a time.\nChoosing a file clears the pasted text.\nTyping in the notes box removes the file selection.\nKeep the original nearby, especially if you are comparing two drafts.\nFor a handout, [check whether your PDF has readable text](/pdf-quiz-generator/) before making the quiz."
         },
         {
           "title": "Pick a small number",
-          "body": "More options starts at eight questions. Choose four for a first pass through a short excerpt. Read the questions in order so you can find the exact spot where the AI quiz generator switches from definitions to blanks. If a passage appears twice, decide whether the second item tests anything new."
+          "body": "More options starts at eight questions.\nChoose four for a first pass through a short excerpt.\nRead the questions in order so you can find the exact spot where the AI quiz generator switches from definitions to blanks.\nIf a passage appears twice, decide whether the second item tests anything new."
         },
         {
           "title": "Test the prompt without the hint",
-          "body": "Read each question once with the source closed. Write down a plausible answer. If two choices seem equally defensible, open Hint and compare them with the source passage. Look for the one detail that singles out the answer, such as the measured quantity on the map."
+          "body": "Read each question once with the source closed.\nWrite down a plausible answer.\nIf two choices seem equally defensible, open Hint and compare them with the source passage.\nLook for the one detail that singles out the answer, such as the measured quantity on the map."
         },
         {
           "title": "Edit what the learner will see",
-          "body": "Choose Edit question and change the prompt or correct answer. Save question returns you to the quiz. Verify both fields in Answer key and expand Source passage. Editing a question leaves its original excerpt intact. If the source itself is wrong, correct the notes and generate again."
+          "body": "Choose Edit question and change the prompt or correct answer.\nSave question returns you to the quiz.\nVerify both fields in Answer key and expand Source passage.\nEditing a question leaves its original excerpt intact.\nIf the source itself is wrong, correct the notes and generate again."
         },
         {
           "title": "Inspect the PDF before sharing",
-          "body": "Download PDF puts the questions first and starts the answer key on a new page. Open the file and find that break. Print only the question pages for learners. Keep the rest with you so the original evidence is at hand when two students give different answers."
+          "body": "Download PDF puts the questions first and starts the answer key on a new page.\nOpen the file and find that break.\nPrint only the question pages for learners.\nKeep the rest with you so the original evidence is at hand when two students give different answers."
         }
       ]
     },
