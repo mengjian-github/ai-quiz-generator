@@ -9,6 +9,7 @@ import PdfQuizGeneratorPage from "./PdfQuizGeneratorPage";
 import VocabularyQuizGeneratorPage from "./VocabularyQuizGeneratorPage";
 import FillInTheBlankQuizGeneratorPage from "./FillInTheBlankQuizGeneratorPage";
 import TrueFalseQuizGeneratorPage from "./TrueFalseQuizGeneratorPage";
+import MatchingQuizGeneratorPage from "./MatchingQuizGeneratorPage";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
 import { CookiesPage } from "./LegalPage";
@@ -34,6 +35,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/vocabulary-quiz-generator/": VocabularyQuizGeneratorPage,
   "/fill-in-the-blank-quiz-generator/": FillInTheBlankQuizGeneratorPage,
   "/true-false-quiz-generator/": TrueFalseQuizGeneratorPage,
+  "/new-page/": MatchingQuizGeneratorPage,
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

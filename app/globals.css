@@ -705,3 +705,14 @@ body:has(.a-q-tool-slot) .a-q-header-action { display: none; }
 .tf-note, .tf-change { margin: 6px 0 0; font-size: 14px; color: var(--ink); }
 .tf-key { margin-top: 22px; }
 body > .quiz-print .tf-print-choices { margin-top: 4pt; font-size: 10pt; }
+
+/* Matching pairs: a definition as the prompt, the term written in, then checked. */
+.match-answer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.match-answer-row label { font-size: 14px; font-weight: 650; }
+.match-answer-input { flex: 1 1 200px; min-width: 0; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: var(--radius-control); background: #fff; color: var(--ink); box-sizing: border-box; }
+.match-answer-input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.match-flags { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink); }
+.match-print-line { margin-top: 4pt; font-size: 10pt; }
+.match-flags .is-correct { color: var(--ok, #16794a); }
+.match-flags .is-wrong { color: var(--danger, #b3261e); }
+.quiz-answer-state { font-size: 14px; font-weight: 650; }

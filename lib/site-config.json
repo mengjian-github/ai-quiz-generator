@@ -311,6 +311,17 @@
       "navLabel": "True or False",
       "lastModified": "2026-12-30",
       "canonical": "/true-false-quiz-generator/"
+    },
+    {
+      "path": "/new-page/",
+      "contentKey": "matching-quiz",
+      "role": "tool_variant",
+      "title": "Matching Quiz Generator – Term and Definition Pairs from Notes",
+      "description": "Turn notes into a matching quiz: definitions as prompts, terms as answers, with a source sentence for every item. Check, edit, delete and print offline.",
+      "index": true,
+      "navLabel": "Matching Quiz Generator",
+      "lastModified": "2026-12-30",
+      "canonical": "/new-page/"
     }
   ],
   "nav": [
@@ -1604,6 +1615,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Matching Quiz Generator",
+          "href": "/new-page/"
         },
         {
           "label": "Vocabulary Quiz Generator",
