@@ -305,7 +305,7 @@
       "path": "/true-false-quiz-generator/",
       "contentKey": "new-page",
       "role": "tool_variant",
-      "title": "True or False Quiz Generator – From Notes, with Answers and Source Sentences",
+      "title": "True or False Quiz Generator – From Notes, with Answers and Sources",
       "description": "Turn your notes or a text file into true or false questions. Every statement comes with its answer and the sentence from your text that proves it. Editable, printable, free and local.",
       "index": true,
       "navLabel": "True or False",
