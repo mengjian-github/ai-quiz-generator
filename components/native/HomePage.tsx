@@ -25,6 +25,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 cta.primary && cta.href === "/" ? <SampleLink key={cta.href} label={cta.label} /> : <a key={cta.href} href={cta.href}>{cta.label}</a>
               ))}
             </p>
+            <p className="a-q-hero-links">
+              For matching questions written as “Term: definition”, use the <a href="/new-page/">matching quiz generator</a>.
+            </p>
             <figure className="a-q-example-figure">
               <figcaption><h2>Try one question offline</h2></figcaption>
               <div className="quiz-card">
