@@ -40,7 +40,7 @@ export default function TrueFalseQuizGeneratorPage({ route, content, config }: N
             <Sections content={{ ...content, sections: rest }} />
             <section className="a-q-closing">
               <h2>Start with your notes</h2>
-              <p>Paste a paragraph of your own and judge the statements it makes. Want a different question type for the same text? The <a href="/">AI quiz generator</a> makes cloze and term-definition questions, and the <a href="/fill-in-the-blank-quiz-generator/">fill in the blank quiz generator</a> is preset for cloze sentences.</p>
+              <p>Paste a paragraph of your own and judge the statements it makes. Want a different question type for the same text? The <a href="/">AI quiz generator</a> makes cloze and term-definition questions, the <a href="/fill-in-the-blank-quiz-generator/">fill in the blank quiz generator</a> is preset for cloze sentences, and the <a href="/new-page/">matching quiz generator</a> turns term-definition pairs into a matching quiz.</p>
               <a className="a-q-button a-q-button-primary" href="#quiz">Paste your notes or try the sample</a>
             </section>
           </div>
