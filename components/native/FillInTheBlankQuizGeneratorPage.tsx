@@ -33,7 +33,7 @@ export default function FillInTheBlankQuizGeneratorPage({ route, content, config
             <Sections content={{ ...content, sections: rest }} />
             <section className="a-q-closing">
               <h2>Make your first fill-in-the-blank quiz</h2>
-              <p>Everything on this page is free and stays on your device. Working from a PDF or a term list instead? The <a href="/pdf-quiz-generator/">PDF quiz generator</a> and the <a href="/vocabulary-quiz-generator/">Vocabulary Quiz Generator</a> cover those routes.</p>
+              <p>Everything on this page is free and stays on your device. Working from a PDF or a term list instead? The <a href="/pdf-quiz-generator/">PDF quiz generator</a> and the <a href="/vocabulary-quiz-generator/">Vocabulary Quiz Generator</a> cover those routes. Pairing terms with definitions? Try the <a href="/new-page/">matching quiz generator</a>.</p>
               <a className="a-q-button a-q-button-primary" href="#quiz">Paste your notes or try the sample</a>
             </section>
           </div>
