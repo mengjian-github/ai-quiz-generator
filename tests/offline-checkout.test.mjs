@@ -702,6 +702,134 @@ await test("/api/auth/logout revokes the row and clears the cookies", async () =
   assert.equal(after.status, 401, "a revoked session no longer answers 200");
 });
 
+// ---------- end-to-end signed webhook: order -> callback -> receipt -> grant ----------
+// The event is signed exactly as Stripe signs it (HMAC-SHA256 over
+// "t=<ts>.<raw body>" with this endpoint's webhook secret) and posted to the
+// router's /api/pay/webhook, so verifyStripeSignature runs on the real path.
+// No network is used: the only writes are this harness's in-memory D1.
+
+const WEBHOOK_SECRET = "whsec_offline_harness";
+const webhookUtf8 = (value) => new TextEncoder().encode(value);
+
+async function stripeSignatureHeader(secret, body, timestamp = Math.floor(Date.now() / 1000)) {
+  const key = await crypto.subtle.importKey("raw", webhookUtf8(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const digest = await crypto.subtle.sign("HMAC", key, webhookUtf8(`${timestamp}.${body}`));
+  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return `t=${timestamp},v1=${hex}`;
+}
+
+async function postWebhook(db, body, header) {
+  return router.handle(new Request("https://aiquizgenerator.test/api/pay/webhook", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...(header ? { "stripe-signature": header } : {}),
+    },
+    body,
+  }), { ...env, DB: db, STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET }, {
+    waitUntil: () => {},
+    passThroughOnException: () => {},
+  });
+}
+
+// The four approved test tiers: Pro $3 for the first month then $9/month,
+// Studio $29/month, and their annual counterparts. Amounts are not asserted
+// here (the contract file is the price source of truth); the assertions are
+// the receipt (order active), the grant's tier_id and the analytics record.
+const WEBHOOK_TIERS = [
+  { id: "pro", label: "入门 Pro（$3 首月，之后 $9/月）" },
+  { id: "pro-annual", label: "Pro 年付" },
+  { id: "studio", label: "Studio（$29/月）" },
+  { id: "studio-annual", label: "Studio 年付" },
+];
+
+const webhookSession = (orderId, tierId) => ({
+  id: `cs_test_${tierId.replace(/-/g, "_")}`,
+  metadata: {
+    shipsite_project_id: "prj_test_project",
+    order_id: orderId,
+    shipsite_tier_id: tierId,
+    buyer_email: "buyer@example.com",
+  },
+  payment_status: "paid",
+  mode: "payment",
+});
+
+for (const tier of WEBHOOK_TIERS) {
+  await test(`signed webhook fulfills ${tier.id}: order active, receipt recorded, grant issued`, async () => {
+    const db = createHarnessDb({ entitlement_grants: [], pay_checkout_orders: [], site_events: [] });
+    const orderId = `ord_${tier.id.replace(/-/g, "_")}`;
+    seedOrder(db, orderId, tier.id);
+    const body = JSON.stringify({
+      id: `evt_offline_${tier.id.replace(/-/g, "_")}`,
+      type: "checkout.session.completed",
+      livemode: false,
+      data: { object: webhookSession(orderId, tier.id) },
+    });
+    const header = await stripeSignatureHeader(WEBHOOK_SECRET, body);
+
+    const res = await postWebhook(db, body, header);
+    assert.equal(res.status, 200, `webhook status ${res.status}`);
+    assert.deepEqual(await res.json(), { received: true }, "acknowledged only after the writes commit");
+
+    // /orders receipt: the site's own order row is the fulfillment record.
+    const order = db.tables.get("pay_checkout_orders").rows.find((r) => r.id === orderId);
+    assert.ok(order, "the persisted order exists");
+    assert.equal(order.status, "active", "the receipt shows the fulfilled order");
+    assert.ok(order.plan_expires_at, "the paid plan's window is recorded");
+
+    // entitlement: exactly one grant for this order, with the right tier.
+    const grants = db.tables.get("entitlement_grants").rows;
+    assert.equal(grants.length, 1, "exactly one grant for the fulfilled order");
+    assert.equal(grants[0].tier_id, tier.id, `the grant is the ${tier.id} tier`);
+    assert.equal(grants[0].idempotency_key, `stripe:grant:prj_test_project:${orderId}`);
+    assert.equal(grants[0].customer_email, "buyer@example.com");
+
+    // the fulfillment receipt is also recorded for Studio attribution
+    const completions = db.tables.get("site_events").rows.filter((r) => r.name === "checkout_completed");
+    assert.equal(completions.length, 1, "one checkout_completed record");
+    assert.equal(completions[0].order_id_digest, orderId);
+    assert.equal(completions[0].provider, "stripe");
+  });
+}
+
+await test("a wrongly signed webhook is refused and grants nothing", async () => {
+  const db = createHarnessDb({ entitlement_grants: [], pay_checkout_orders: [], site_events: [] });
+  seedOrder(db, "ord_bad_sig", "studio");
+  const body = JSON.stringify({
+    id: "evt_offline_bad_sig",
+    type: "checkout.session.completed",
+    livemode: false,
+    data: { object: webhookSession("ord_bad_sig", "studio") },
+  });
+  const forged = await stripeSignatureHeader("whsec_wrong_secret", body);
+
+  const res = await postWebhook(db, body, forged);
+  assert.equal(res.status, 400, "a wrong signature is refused");
+  assert.deepEqual(await res.json(), { received: false, error: "invalid_signature" });
+
+  const order = db.tables.get("pay_checkout_orders").rows.find((r) => r.id === "ord_bad_sig");
+  assert.equal(order.status, "pending", "the order is untouched");
+  assert.equal(db.tables.get("entitlement_grants").rows.length, 0, "no entitlement for an unverified event");
+  assert.equal(db.tables.get("site_events").rows.length, 0, "no receipt event for an unverified event");
+});
+
+await test("a webhook with no signature header is refused and grants nothing", async () => {
+  const db = createHarnessDb({ entitlement_grants: [], pay_checkout_orders: [], site_events: [] });
+  seedOrder(db, "ord_no_sig", "pro");
+  const body = JSON.stringify({
+    id: "evt_offline_no_sig",
+    type: "checkout.session.completed",
+    livemode: false,
+    data: { object: webhookSession("ord_no_sig", "pro") },
+  });
+
+  const res = await postWebhook(db, body, null);
+  assert.equal(res.status, 400);
+  assert.equal(db.tables.get("entitlement_grants").rows.length, 0);
+  assert.equal(db.tables.get("pay_checkout_orders").rows.find((r) => r.id === "ord_no_sig").status, "pending");
+});
+
 if (failures) {
   console.error(`\n${failures} offline checkout test(s) failed`);
   process.exit(1);
