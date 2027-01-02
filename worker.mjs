@@ -204,6 +204,116 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// ---------- Stripe webhook signature verification ----------
+
+// The site's own Stripe webhook: POST /api/pay/webhook — the path the Stripe
+// dashboard and the platform's webhook registration name for this project, and
+// the one backend/pay-fulfill.mjs documents. The signature is checked over the
+// exact raw UTF-8 body with this endpoint's webhook secret (the TEST endpoint's
+// whsec_… secret while the site runs Stripe test mode); a missing, malformed,
+// wrong or stale signature is answered 400 and the event never reaches
+// fulfillStripeEvent, so no entitlement, order update or Studio event is
+// written for it. A missing secret is a configuration gap (503), never a
+// reason to process unverified events.
+const STRIPE_WEBHOOK_PATH = "/api/pay/webhook";
+const STRIPE_SIGNATURE_HEADER = "stripe-signature";
+// Stripe's default webhook tolerance: a signed request older than this is
+// a replay and is refused.
+const STRIPE_TOLERANCE_SECONDS = 300;
+
+const stripeUtf8 = (value) => new TextEncoder().encode(value);
+
+const stripeTimingSafeEqual = (a, b) => {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) diff |= a[i] ^ b[i];
+  return diff === 0;
+};
+
+const isLowerHex = (value) => /^[0-9a-f]+$/.test(value);
+
+/**
+ * Verify a Stripe-Signature header ("t=…,v1=…") over the exact raw body.
+ * Returns { ok: true, timestamp } or { ok: false, status, reason } — never
+ * throws, and never touches business data.
+ */
+export async function verifyStripeSignature({ secret, header, body }) {
+  if (!secret) return { ok: false, status: 503, reason: "STRIPE_WEBHOOK_SECRET is not set; the webhook cannot be verified" };
+  if (typeof header !== "string" || header.length === 0) return { ok: false, status: 400, reason: "signature missing" };
+
+  const parts = new Map();
+  for (const chunk of header.split(",")) {
+    const at = chunk.indexOf("=");
+    if (at < 1) continue;
+    const key = chunk.slice(0, at).trim();
+    const value = chunk.slice(at + 1).trim();
+    if (!parts.has(key)) parts.set(key, value);
+  }
+  const t = parts.get("t");
+  const v1 = parts.get("v1");
+  if (!t || !/^\d{1,15}$/.test(t)) return { ok: false, status: 400, reason: "signature malformed" };
+  if (!v1 || !isLowerHex(v1) || v1.length !== 64) return { ok: false, status: 400, reason: "signature malformed" };
+
+  const key = await crypto.subtle.importKey("raw", stripeUtf8(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const digest = await crypto.subtle.sign("HMAC", key, stripeUtf8(`${t}.${body}`));
+  const expected = new Uint8Array(digest);
+  const provided = new Uint8Array(v1.match(/.{2}/g).map((byte) => parseInt(byte, 16)));
+  if (!stripeTimingSafeEqual(expected, provided)) return { ok: false, status: 400, reason: "signature mismatch" };
+
+  const seconds = Number(t);
+  const skew = Math.abs(Math.floor(Date.now() / 1000) - seconds);
+  if (skew > STRIPE_TOLERANCE_SECONDS) return { ok: false, status: 400, reason: "stale signature" };
+  return { ok: true, timestamp: seconds };
+}
+
+const webhookResponse = (status, payload) => new Response(JSON.stringify(payload), {
+  status,
+  headers: { "content-type": "application/json; charset=utf-8" },
+});
+
+/**
+ * POST /api/pay/webhook: verify the signature first, then hand the verified
+ * event to fulfillStripeEvent. { received: true } is answered only after the
+ * D1 writes commit; a fulfillment failure throws so the provider retries and
+ * the event is never falsely acknowledged. An event that carries nothing to
+ * fulfill for this project still answers { received: true } so it is not
+ * retried.
+ */
+export async function handleStripeWebhook(request, env) {
+  if (request.method.toUpperCase() !== "POST") return webhookResponse(405, { received: false, error: "method_not_allowed" });
+
+  const secret = typeof env?.STRIPE_WEBHOOK_SECRET === "string" && env.STRIPE_WEBHOOK_SECRET ? env.STRIPE_WEBHOOK_SECRET : null;
+  if (!secret) return webhookResponse(503, { received: false, error: "webhook_not_configured" });
+
+  // The raw body is what the signature covers; it is never re-serialised.
+  const body = await request.text();
+  const verified = await verifyStripeSignature({
+    secret,
+    header: request.headers.get(STRIPE_SIGNATURE_HEADER) ?? "",
+    body,
+  });
+  if (!verified.ok) {
+    return webhookResponse(verified.status ?? 400, {
+      received: false,
+      error: verified.status === 503 ? "webhook_not_configured" : "invalid_signature",
+      detail: verified.reason,
+    });
+  }
+
+  let event;
+  try {
+    event = JSON.parse(body);
+  } catch {
+    return webhookResponse(400, { received: false, error: "invalid_payload" });
+  }
+  if (!event || typeof event !== "object" || Array.isArray(event) || typeof event.type !== "string" || !event.type) {
+    return webhookResponse(400, { received: false, error: "invalid_payload" });
+  }
+
+  await fulfillStripeEvent(event, env);
+  return webhookResponse(200, { received: true });
+}
+
 // Test-facing router (offline checkout harness): the same API path the live
 // fetch uses — platform auth mount, relay mount, then the site's handleApi —
 // without static assets or redirect layers. Injected env supplies bindings.
@@ -215,6 +325,7 @@ export function createRouter({ projectId } = {}) {
       const relayResponse = await handleShipsiteRelay(request, env, { projectId, fulfill: (event, e) => fulfillStripeEvent(event, e) });
       if (relayResponse) return relayResponse;
       const { pathname } = new URL(request.url);
+      if (pathname === STRIPE_WEBHOOK_PATH) return handleStripeWebhook(request, env);
       if (pathname === "/api" || pathname.startsWith("/api/")) return handleApi(request, env, ctx);
       return new Response("not found", { status: 404 });
     },
@@ -240,13 +351,20 @@ export default {
     // Platform-owned auth and relay kit: mounted before the static fallback,
     // the catch-all 404 and handleApi, so Google sign-in and relayed Stripe
     // events are handled by lib/shipsite-auth.mjs and lib/shipsite-relay.mjs.
-    // /api/auth/me, /api/auth/logout and /api/pay/webhook stay on the site's
-    // own handlers below these mounts (owner-accounts.md).
+    // /api/auth/me and /api/auth/logout stay on the site's own handlers below
+    // these mounts; /api/pay/webhook is handled by handleStripeWebhook below,
+    // which verifies Stripe-Signature before any event reaches fulfillment
+    // (owner-accounts.md).
     const authResponse = await handleShipsiteAuth(request, env, { projectId: "prj_4bb35255-bae" });
     if (authResponse) return authResponse;
 
     const relayResponse = await handleShipsiteRelay(request, env, { projectId: "prj_4bb35255-bae", fulfill: (event, e) => fulfillStripeEvent(event, e) });
     if (relayResponse) return relayResponse;
+
+    // The site's own Stripe webhook mount, before handleApi: the exact raw
+    // body is verified against STRIPE_WEBHOOK_SECRET first; an unverified
+    // event never reaches fulfillStripeEvent, so no entitlement write runs.
+    if (new URL(request.url).pathname === STRIPE_WEBHOOK_PATH) return handleStripeWebhook(request, env);
 
     const { pathname } = new URL(request.url);
     if (pathname === "/api" || pathname.startsWith("/api/")) return handleApi(request, env, ctx);
